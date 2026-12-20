@@ -1,5 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap');
 
+:root {
+    --doom-void: #05080b;
+    --doom-charcoal: #0b1116;
+    --doom-panel: #10181f;
+    --doom-surface: #16212b;
+    --doom-border: rgba(148, 163, 184, 0.24);
+    --doom-emerald: #10b981;
+    --doom-glow: #34d399;
+    --doom-cloak: #064e3b;
+    --doom-steel: #94a3b8;
+    --doom-silver: #e2e8f0;
+    --doom-gold: #f59e0b;
+    --doom-amber: #fbbf24;
+    --doom-crimson: #e62429;
+}
+
+.font-display {
+    font-family: 'Cinzel', 'Rajdhani', serif;
+}
 .font-arcade {
     font-family: 'Press Start 2P', monospace;
 }
@@ -7,83 +26,177 @@
     font-family: 'Rajdhani', sans-serif;
 }
 
-/* Retro CRT Scanline Overlay */
+/* Subtle Latverian Tactical Scanline Overlay */
 .scanlines {
     background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%,
-        rgba(0, 0, 0, 0.25) 50%
+        rgba(5, 8, 11, 0) 50%,
+        rgba(0, 0, 0, 0.22) 50%
     ), linear-gradient(
         90deg,
-        rgba(255, 0, 0, 0.03),
-        rgba(0, 255, 0, 0.01),
-        rgba(0, 0, 255, 0.03)
+        rgba(16, 185, 129, 0.025),
+        rgba(226, 232, 240, 0.01),
+        rgba(245, 158, 11, 0.02)
     );
     background-size: 100% 3px, 6px 100%;
     pointer-events: none;
 }
 
-/* Neon Glow Utility Effects */
+/* =========================================================================
+   Marvel.com & Avengers: Doomsday Signature Geometric Bevels & Metallic UI
+   ========================================================================= */
+.marvel-bevel {
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.marvel-bevel-sm {
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.marvel-bevel-lg {
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+}
+
+/* Diagonal Marvel Editorial Hero Bottom Cut */
+.doomsday-hero-slash {
+    position: relative;
+}
+
+.doomsday-hero-slash::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 44px;
+    background: linear-gradient(180deg, rgba(5, 8, 11, 0) 0%, #05080b 100%);
+    clip-path: polygon(0 100%, 100% 15%, 100% 100%);
+    pointer-events: none;
+    z-index: 15;
+}
+
+/* Brushed Steel / Forged Iron Metallic Typography */
+.metallic-steel-text {
+    background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 46%, #64748b 54%, #e2e8f0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 14px rgba(148, 163, 184, 0.28));
+}
+
+.metallic-doom-text {
+    background: linear-gradient(180deg, #ecfdf5 0%, #34d399 42%, #059669 65%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.55));
+}
+
+/* Editorial Marvel Section Bar */
+.marvel-section-bar {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.marvel-section-bar::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    width: 4px;
+    background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #f59e0b 100%);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.65);
+}
+
+/* Doomsday Atmospheric Panel Surface */
+.doom-panel {
+    background: linear-gradient(180deg, rgba(18, 28, 36, 0.94) 0%, rgba(10, 15, 20, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(226, 232, 240, 0.08);
+}
+
+.doom-panel-emerald {
+    background: linear-gradient(180deg, rgba(12, 28, 26, 0.94) 0%, rgba(8, 14, 18, 0.97) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(16, 185, 129, 0.14),
+        inset 0 1px 0 rgba(52, 211, 153, 0.2);
+}
+
+/* Glow Utility Effects (Harmonized to Latverian Emerald, Forged Steel & Incursion Gold) */
+.glow-emerald,
 .glow-pink {
-    box-shadow: 0 0 15px rgba(255, 0, 127, 0.6), inset 0 0 15px rgba(255, 0, 127, 0.3);
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.45), inset 0 0 12px rgba(16, 185, 129, 0.2);
 }
+.glow-steel,
 .glow-cyan {
-    box-shadow: 0 0 15px rgba(0, 243, 255, 0.6), inset 0 0 15px rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.38), inset 0 0 12px rgba(226, 232, 240, 0.14);
 }
+.glow-gold,
 .glow-yellow {
-    box-shadow: 0 0 15px rgba(255, 230, 0, 0.6), inset 0 0 15px rgba(255, 230, 0, 0.3);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.48), inset 0 0 12px rgba(251, 191, 36, 0.2);
 }
+.text-glow-emerald,
 .text-glow-cyan {
-    text-shadow: 0 0 8px rgba(0, 243, 255, 0.8);
+    text-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
 }
+.text-glow-steel,
 .text-glow-pink {
-    text-shadow: 0 0 10px rgba(255, 0, 127, 0.8);
+    text-shadow: 0 0 12px rgba(16, 185, 129, 0.72);
 }
+.text-glow-gold,
 .text-glow-yellow {
-    text-shadow: 0 0 10px rgba(255, 230, 0, 0.8);
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.72);
 }
 
-/* Mid-Autumn & November Cyber-Autumn Celestial Motifs */
-.moon-glow-bg {
-    background: radial-gradient(circle, rgba(255, 230, 0, 0.22) 0%, rgba(255, 183, 0, 0.12) 40%, transparent 70%);
+/* =========================================================================
+   Multiversal Incursion & Latverian Energy Animations
+   ========================================================================= */
+@keyframes incursionPulse {
+    0%, 100% {
+        opacity: 0.32;
+        transform: scaleX(0.95);
+    }
+    50% {
+        opacity: 0.85;
+        transform: scaleX(1.04);
+    }
 }
 
-.festive-border {
-    border-color: #ffe600;
-    box-shadow: 0 0 20px rgba(255, 230, 0, 0.35), inset 0 0 15px rgba(255, 183, 0, 0.15);
-}
-
-/* November Leonid Meteor Shower Animations */
-@keyframes meteorShower {
+@keyframes doomStreak {
     0% {
-        transform: translate3d(0, 0, 0) rotate(-35deg) scaleX(0.4);
+        transform: translate3d(0, 0, 0) rotate(-28deg) scaleX(0.35);
         opacity: 0;
     }
-    10% {
-        opacity: 1;
-    }
-    70% {
+    12% {
         opacity: 0.9;
     }
+    70% {
+        opacity: 0.75;
+    }
     100% {
-        transform: translate3d(-520px, 360px, 0) rotate(-35deg) scaleX(1.15);
+        transform: translate3d(-460px, 280px, 0) rotate(-28deg) scaleX(1.1);
         opacity: 0;
     }
 }
 
-.meteor-streak {
+.incursion-streak {
     position: absolute;
-    width: 140px;
+    width: 170px;
     height: 2px;
-    background: linear-gradient(90deg, rgba(0, 243, 255, 1) 0%, rgba(255, 0, 127, 0.75) 45%, transparent 100%);
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.95) 0%, rgba(16, 185, 129, 0.65) 45%, transparent 100%);
     border-radius: 9999px;
-    filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.9)) drop-shadow(0 0 16px rgba(255, 0, 127, 0.6));
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.9)) drop-shadow(0 0 16px rgba(6, 78, 59, 0.7));
     pointer-events: none;
-    z-index: 1;
+    z-index: 2;
     opacity: 0;
-    animation: meteorShower 4.2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+    animation: doomStreak 5.2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 
-.meteor-streak::before {
+.incursion-streak::before {
     content: '';
     position: absolute;
     left: 0;
@@ -92,122 +205,60 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px #00f3ff, 0 0 20px #ffe600;
+    background: #ecfdf5;
+    box-shadow: 0 0 10px #34d399, 0 0 18px #f59e0b;
 }
 
-.meteor-streak-gold {
-    background: linear-gradient(90deg, rgba(255, 230, 0, 1) 0%, rgba(255, 0, 127, 0.8) 50%, transparent 100%);
-    filter: drop-shadow(0 0 8px rgba(255, 230, 0, 0.95));
+.incursion-streak-gold {
+    background: linear-gradient(90deg, rgba(251, 191, 36, 0.95) 0%, rgba(16, 185, 129, 0.6) 50%, transparent 100%);
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.9));
 }
 
-.meteor-delay-1 {
-    animation-delay: 0.5s;
-    animation-duration: 3.8s;
+.streak-delay-1 {
+    animation-delay: 0.6s;
+    animation-duration: 4.8s;
 }
 
-.meteor-delay-2 {
-    animation-delay: 1.9s;
-    animation-duration: 4.6s;
+.streak-delay-2 {
+    animation-delay: 2.3s;
+    animation-duration: 5.6s;
 }
 
-.meteor-delay-3 {
-    animation-delay: 3.1s;
-    animation-duration: 4.0s;
+.streak-delay-3 {
+    animation-delay: 3.8s;
+    animation-duration: 5.0s;
 }
 
-.meteor-delay-4 {
-    animation-delay: 2.4s;
-    animation-duration: 5.2s;
-}
-
-@keyframes interceptorFlight {
+@keyframes doomCrestFloat {
     0%, 100% {
-        transform: translateY(0px) translateX(0px) rotate(-2deg);
+        transform: translateY(0px);
     }
     50% {
-        transform: translateY(-10px) translateX(-4px) rotate(1.5deg);
+        transform: translateY(-6px);
     }
 }
 
-.animate-interceptor-flight {
-    animation: interceptorFlight 3.8s ease-in-out infinite;
+.animate-doom-float {
+    animation: doomCrestFloat 4.8s ease-in-out infinite;
 }
 
-@keyframes moonFloat {
-    0% {
-        transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-        transform: translateY(-8px) rotate(1.5deg);
-    }
-    100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-}
-
-.animate-moon-float {
-    animation: moonFloat 5s ease-in-out infinite;
-}
-
-@keyframes rabbitGlowPulse {
+@keyframes doomAuraPulse {
     0%, 100% {
-        filter: drop-shadow(0 0 18px rgba(0, 243, 255, 0.7)) drop-shadow(0 0 35px rgba(255, 0, 127, 0.4));
+        box-shadow: 0 0 22px rgba(16, 185, 129, 0.26), 0 22px 50px rgba(0, 0, 0, 0.72);
     }
     50% {
-        filter: drop-shadow(0 0 28px rgba(255, 230, 0, 0.95)) drop-shadow(0 0 50px rgba(0, 243, 255, 0.6));
+        box-shadow: 0 0 38px rgba(16, 185, 129, 0.45), 0 0 60px rgba(245, 158, 11, 0.16), 0 22px 50px rgba(0, 0, 0, 0.78);
     }
 }
 
-.animate-rabbit-glow {
-    animation: rabbitGlowPulse 4s ease-in-out infinite;
-}
-
-@keyframes starTwinkle {
-    0%, 100% { opacity: 0.3; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.2); }
-}
-
-.animate-star-twinkle {
-    animation: starTwinkle 2.5s ease-in-out infinite;
-}
-
-.animate-star-twinkle-delayed {
-    animation: starTwinkle 3.2s ease-in-out 1.2s infinite;
-}
-
-@keyframes floatLantern {
-    0% {
-        transform: translateY(0px) rotate(0deg);
-        opacity: 0.75;
-    }
-    50% {
-        transform: translateY(-12px) rotate(3deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(0px) rotate(0deg);
-        opacity: 0.75;
-    }
-}
-
-.animate-float-lantern {
-    animation: floatLantern 4s ease-in-out infinite;
-}
-
-.animate-float-lantern-delayed {
-    animation: floatLantern 5s ease-in-out 2s infinite;
+.animate-doom-aura {
+    animation: doomAuraPulse 4.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .animate-float-lantern,
-    .animate-float-lantern-delayed,
-    .animate-moon-float,
-    .animate-rabbit-glow,
-    .animate-star-twinkle,
-    .animate-star-twinkle-delayed,
-    .animate-interceptor-flight,
-    .meteor-streak,
+    .incursion-streak,
+    .animate-doom-float,
+    .animate-doom-aura,
     .genre-icon-shooter,
     .genre-icon-platformer,
     .genre-icon-strategy,
@@ -222,7 +273,7 @@
 
 /* =========================================================================
    Responsive Genre Sidebar Menu with Animated Dropdowns
-   (Inspired by Coding2GO Responsive Sidebar + Neon Synthwave Arcade Theme)
+   (Latverian Tactical Dossier & Marvel Doomsday Steel Aesthetic)
    ========================================================================= */
 .portal-shell {
     display: grid;
@@ -242,10 +293,10 @@
     position: sticky;
     top: 5rem;
     align-self: start;
-    background: linear-gradient(180deg, rgba(14, 14, 30, 0.98) 0%, rgba(10, 10, 18, 0.98) 100%);
-    backdrop-filter: blur(12px);
-    border-right: 1px solid rgba(0, 243, 255, 0.28);
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45), inset -1px 0 0 rgba(157, 0, 255, 0.18);
+    background: linear-gradient(180deg, rgba(11, 17, 22, 0.98) 0%, rgba(5, 8, 11, 0.99) 100%);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 4px 0 28px rgba(0, 0, 0, 0.6), inset -1px 0 0 rgba(16, 185, 129, 0.18);
     padding: 0.75rem 0.65rem 1.25rem;
     z-index: 35;
     overflow-y: auto;
@@ -276,13 +327,13 @@
     gap: 0.5rem;
     margin-bottom: 0.75rem;
     padding: 0.25rem 0.25rem 0.75rem;
-    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 #sidebar .sidebar-brand {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     white-space: nowrap;
     overflow: hidden;
     transition: opacity 200ms ease, width 300ms ease;
@@ -302,18 +353,19 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 0.5rem;
-    border: 1px solid rgba(0, 243, 255, 0.4);
-    background: rgba(18, 18, 37, 0.9);
-    color: #00f3ff;
+    border-radius: 0.25rem;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    background: rgba(16, 24, 31, 0.95);
+    color: #34d399;
     cursor: pointer;
     transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
 }
 
 #toggle-btn:hover {
-    background: rgba(0, 243, 255, 0.14);
-    border-color: #00f3ff;
-    box-shadow: 0 0 12px rgba(0, 243, 255, 0.45);
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #34d399;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.42);
+    color: #ecfdf5;
 }
 
 #toggle-btn i {
@@ -335,11 +387,12 @@
 
 /* Section Divider Label inside Sidebar */
 #sidebar .sidebar-section-label {
-    font-family: 'Press Start 2P', monospace;
-    font-size: 8px;
-    letter-spacing: 0.08em;
-    color: rgba(156, 163, 175, 0.75);
-    padding: 0.65rem 0.75rem 0.25rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #64748b;
+    padding: 0.7rem 0.75rem 0.25rem;
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
@@ -361,11 +414,11 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.55rem;
+    padding: 0.62rem 0.75rem;
+    border-radius: 0.25rem;
     border: 1px solid transparent;
     background: transparent;
-    color: #d1d5db;
+    color: #cbd5e1;
     text-decoration: none;
     text-align: left;
     cursor: pointer;
@@ -376,23 +429,23 @@
 
 #sidebar .sidebar-link:hover,
 #sidebar .dropdown-btn:hover {
-    background: rgba(0, 243, 255, 0.09);
-    border-color: rgba(0, 243, 255, 0.35);
-    color: #ffffff;
-    box-shadow: 0 0 12px rgba(0, 243, 255, 0.16);
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.38);
+    color: #f8fafc;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.14);
 }
 
 #sidebar .sidebar-link:focus-visible,
 #sidebar .dropdown-btn:focus-visible,
 #toggle-btn:focus-visible {
-    outline: 2px solid #00f3ff;
+    outline: 2px solid #34d399;
     outline-offset: 2px;
 }
 
 #sidebar .sidebar-icon {
     width: 1.35rem;
     text-align: center;
-    font-size: 1rem;
+    font-size: 0.95rem;
     flex-shrink: 0;
     transition: transform 200ms ease, filter 200ms ease;
 }
@@ -400,9 +453,9 @@
 #sidebar .sidebar-label {
     flex-grow: 1;
     font-family: 'Rajdhani', sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -413,10 +466,10 @@
     font-size: 0.7rem;
     font-weight: 700;
     padding: 0.1rem 0.42rem;
-    border-radius: 9999px;
-    background: rgba(18, 18, 37, 0.95);
-    border: 1px solid rgba(157, 0, 255, 0.45);
-    color: #00f3ff;
+    border-radius: 0.2rem;
+    background: rgba(16, 24, 31, 0.95);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #34d399;
     flex-shrink: 0;
 }
 
@@ -424,40 +477,40 @@
     font-family: 'Press Start 2P', monospace;
     font-size: 6px;
     padding: 0.18rem 0.35rem;
-    border-color: rgba(107, 114, 128, 0.45);
-    color: #9ca3af;
+    border-color: rgba(100, 116, 139, 0.4);
+    color: #64748b;
 }
 
 #sidebar .sidebar-chevron {
     font-size: 0.72rem;
-    color: #9ca3af;
+    color: #94a3b8;
     flex-shrink: 0;
     transition: transform 300ms ease-in-out, color 200ms ease;
 }
 
 #sidebar .dropdown-btn.rotate .sidebar-chevron {
     transform: rotate(180deg);
-    color: #00f3ff;
+    color: #34d399;
 }
 
 /* Active Genre State */
 #sidebar .sidebar-link.active {
-    background: linear-gradient(90deg, rgba(255, 0, 127, 0.22) 0%, rgba(157, 0, 255, 0.14) 100%);
-    border-color: rgba(255, 0, 127, 0.75);
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.16) 100%);
+    border-color: rgba(52, 211, 153, 0.65);
     color: #ffffff;
-    box-shadow: 0 0 14px rgba(255, 0, 127, 0.28), inset 3px 0 0 #ff007f;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.24), inset 3px 0 0 #34d399;
 }
 
 #sidebar .sidebar-link.active .genre-count-badge {
-    background: #ff007f;
-    border-color: #ff007f;
-    color: #ffffff;
+    background: #10b981;
+    border-color: #34d399;
+    color: #05080b;
 }
 
 #sidebar .dropdown-btn.has-active-child {
-    background: rgba(0, 243, 255, 0.08);
-    border-color: rgba(0, 243, 255, 0.45);
-    color: #00f3ff;
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.42);
+    color: #34d399;
 }
 
 /* Collapsed Icon-Rail Adjustments (Desktop) */
@@ -475,7 +528,7 @@
     display: none;
 }
 
-/* Coding2GO Signature Animated Dropdown (CSS Grid 0fr -> 1fr) */
+/* Animated Dropdown (CSS Grid 0fr -> 1fr) */
 #sidebar .sub-menu {
     display: grid;
     grid-template-rows: 0fr;
@@ -497,7 +550,7 @@
     list-style: none;
     margin: 0.2rem 0 0.35rem 1.05rem;
     padding: 0.2rem 0 0.2rem 0.65rem;
-    border-left: 1px dashed rgba(0, 243, 255, 0.3);
+    border-left: 1px dashed rgba(16, 185, 129, 0.35);
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
@@ -514,10 +567,11 @@
 
 #sidebar .sidebar-footer-tip {
     margin-top: 0.85rem;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.6rem;
-    background: rgba(18, 18, 37, 0.85);
-    border: 1px solid rgba(157, 0, 255, 0.35);
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.25rem;
+    background: linear-gradient(180deg, rgba(16, 24, 31, 0.92) 0%, rgba(10, 16, 22, 0.95) 100%);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-left: 3px solid #10b981;
 }
 
 /* Micro-interaction triggers inside sidebar */
@@ -535,7 +589,6 @@
 
 /* =========================================================================
    Mobile Viewport Adaptation (< 768px): Bottom Icon Bar + Pop-Up Submenus
-   (Coding2GO Responsive Sidebar Pattern)
    ========================================================================= */
 @media (max-width: 767px) {
     body {
@@ -555,11 +608,11 @@
         bottom: 0;
         left: 0;
         padding: 0 0.25rem;
-        background: rgba(10, 10, 20, 0.98);
+        background: rgba(7, 11, 15, 0.98);
         backdrop-filter: none;
         border-right: none;
-        border-top: 1px solid rgba(0, 243, 255, 0.45);
-        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.7), 0 -1px 14px rgba(0, 243, 255, 0.22);
+        border-top: 1px solid rgba(16, 185, 129, 0.45);
+        box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.8), 0 -1px 14px rgba(16, 185, 129, 0.2);
         z-index: 45;
         overflow: visible;
         display: flex;
@@ -605,7 +658,7 @@
         align-items: center;
         gap: 0.22rem;
         padding: 0.25rem 0.2rem;
-        border-radius: 0.5rem;
+        border-radius: 0.25rem;
     }
 
     #sidebar > ul > li > .sidebar-link .sidebar-label,
@@ -620,7 +673,7 @@
     }
 
     #sidebar > ul > li > .sidebar-link.active {
-        box-shadow: 0 0 12px rgba(255, 0, 127, 0.35), inset 0 -2px 0 #ff007f;
+        box-shadow: 0 0 12px rgba(16, 185, 129, 0.35), inset 0 -2px 0 #34d399;
     }
 
     /* Mobile Upward Floating Submenu Tray (appears above the 62px bottom bar) */
@@ -631,10 +684,10 @@
         left: 0;
         right: 0;
         width: 100%;
-        background: rgba(12, 12, 26, 0.98);
+        background: rgba(11, 17, 22, 0.98);
         backdrop-filter: blur(14px);
-        border-top: 2px solid rgba(0, 243, 255, 0.55);
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.75), 0 -2px 16px rgba(255, 0, 127, 0.2);
+        border-top: 2px solid rgba(16, 185, 129, 0.55);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8), 0 -2px 16px rgba(16, 185, 129, 0.2);
         z-index: 46;
         padding: 0.65rem 0.75rem;
     }
@@ -662,9 +715,9 @@
         flex-direction: row;
         height: auto;
         padding: 0.5rem 0.75rem;
-        background: rgba(18, 18, 37, 0.95);
-        border: 1px solid rgba(157, 0, 255, 0.45);
-        border-radius: 9999px;
+        background: rgba(16, 24, 31, 0.96);
+        border: 1px solid rgba(16, 185, 129, 0.4);
+        border-radius: 0.25rem;
     }
 
     #sidebar .sub-menu .sidebar-label {
@@ -685,7 +738,7 @@
     }
 }
 
-/* Genre Navigation Micro-Interactions (GamesNostalgia Style) */
+/* Genre Navigation Micro-Interactions */
 @keyframes crosshairLock {
     0%, 100% { transform: scale(1) rotate(0deg); }
     50% { transform: scale(1.18) rotate(12deg); }
@@ -697,8 +750,8 @@
 }
 
 @keyframes strategyTacticalPulse {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 230, 0, 0.5)); }
-    50% { transform: scale(1.14) rotate(-8deg); filter: drop-shadow(0 0 12px rgba(255, 230, 0, 0.95)); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.5)); }
+    50% { transform: scale(1.14) rotate(-8deg); filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.95)); }
 }
 
 .genre-card:hover .genre-icon-shooter,
@@ -725,25 +778,26 @@
     scrollbar-width: none;
 }
 
-/* Synthwave Grid Background */
+/* Latverian Tactical Grid Background (Replaces Magenta/Cyan Synthwave Grid) */
+.doom-grid,
 .synth-grid {
     background-image:
-        linear-gradient(to right, rgba(0, 243, 255, 0.1) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 0, 127, 0.1) 1px, transparent 1px);
-    background-size: 40px 40px;
+        linear-gradient(to right, rgba(16, 185, 129, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
 }
 
-/* Custom Scrollbar */
+/* Custom Scrollbar (Obsidian & Latverian Emerald) */
 ::-webkit-scrollbar {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #0a0a12;
+    background: #05080b;
 }
 ::-webkit-scrollbar-thumb {
-    background: #ff007f;
-    border-radius: 4px;
+    background: #0f766e;
+    border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #00f3ff;
+    background: #10b981;
 }
