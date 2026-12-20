@@ -2,6 +2,7 @@ import { GAME_W, GAME_H, FIXED_DT } from './constants.js';
 import { GameEngine } from './engine.js';
 import { audio } from './audio.js';
 import { loadAssets, getLoadProgress } from './assets.js';
+import { initTouchControls } from './touch.js';
 
 const CRT_MODES = [
   { cls: 'crt-arcade', label: 'CRT: ARCADE', active: true },
@@ -72,6 +73,9 @@ function init() {
     engine.unlockAudio();
   };
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
+
+  // Bind multi-touch on-screen arcade controls (mobile/tablet)
+  initTouchControls(engine, canvas);
 
   // Wire CRT mode cycler: crt-arcade -> crt-scanlines -> crt-off
   const crtToggle = document.getElementById('crt-toggle');
