@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-input-mode="keyboard" data-game-screen="TITLE" data-touch-size="md" data-touch-opacity="mid">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#05080d" />
   <title>AVENGERS: DOOMSDAY // 16-Bit Multiverse Beat 'Em Up - RetroGames4.net</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307120e'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-weight='900' font-size='20' fill='%23fde047'%3EA%3C/text%3E%3C/svg%3E" />
   <style>
@@ -17,7 +20,17 @@
       --doom-gold-bright: #fde047;
       --text-main: #e2e8f0;
       --text-muted: #94a3b8;
+      --touch-scale: 1;
+      --touch-alpha: 0.72;
     }
+
+    html[data-touch-size="sm"] { --touch-scale: 0.86; }
+    html[data-touch-size="md"] { --touch-scale: 1; }
+    html[data-touch-size="lg"] { --touch-scale: 1.14; }
+
+    html[data-touch-opacity="ghost"] { --touch-alpha: 0.42; }
+    html[data-touch-opacity="mid"] { --touch-alpha: 0.72; }
+    html[data-touch-opacity="solid"] { --touch-alpha: 0.94; }
 
     * {
       box-sizing: border-box;
@@ -27,18 +40,19 @@
 
     html, body {
       width: 100%;
-      min-height: 100%;
-      min-height: 100dvh;
+      height: 100%;
+      height: 100dvh;
       background:
         radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
         radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
         linear-gradient(180deg, #06090f 0%, #0b111a 55%, #04070b 100%);
       color: var(--text-main);
       font-family: "Courier New", Consolas, "Lucida Console", monospace;
-      overflow-x: hidden;
+      overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
+      touch-action: manipulation;
     }
 
     body {
@@ -46,12 +60,13 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
-      padding-left: max(12px, env(safe-area-inset-left));
-      padding-right: max(12px, env(safe-area-inset-right));
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
 
+    /* =====================================================================
+       DESKTOP ARCADE CABINET (Preserved on >900px Fine Pointer)
+       ===================================================================== */
     .cabinet {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -68,7 +83,7 @@
       overflow: hidden;
     }
 
-    /* Top Arcade Marquee Header */
+    /* Top Arcade Marquee Header (Desktop) */
     .marquee {
       display: flex;
       align-items: center;
@@ -78,6 +93,7 @@
       background:
         linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.92) 32%, rgba(15, 23, 42, 0.92) 68%, rgba(245, 158, 11, 0.14) 100%);
       border-bottom: 2px solid #243447;
+      z-index: 20;
     }
 
     .marquee-brand {
@@ -137,6 +153,40 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+    }
+
+    .input-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(6, 28, 22, 0.85);
+      color: #6ee7b7;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .input-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    html[data-input-mode="gamepad"] .input-badge {
+      border-color: rgba(251, 191, 36, 0.65);
+      background: rgba(52, 28, 6, 0.88);
+      color: #fde68a;
+    }
+    html[data-input-mode="gamepad"] .input-badge-dot {
+      background: #fbbf24;
+      box-shadow: 0 0 6px #fbbf24;
     }
 
     .cab-btn {
@@ -217,6 +267,13 @@
       box-shadow: 0 0 6px #f87171;
     }
 
+    /* Mobile-only top floating HUD pills & drawer (hidden on desktop) */
+    .mobile-hud,
+    .mobile-drawer-backdrop,
+    .mobile-drawer {
+      display: none;
+    }
+
     /* Recessed CRT Bezel */
     .bezel {
       position: relative;
@@ -244,10 +301,10 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       background: #02040a;
-      touch-action: manipulation;
+      touch-action: none;
     }
 
-    /* Optional CRT Scanlines & Phosphor Vignette Modes: crt-arcade | crt-scanlines | crt-off */
+    /* Optional CRT Scanlines & Phosphor Vignette Modes */
     .crt-overlay {
       position: absolute;
       inset: 0;
@@ -294,7 +351,7 @@
       opacity: 0;
     }
 
-    /* Bottom Arcade Control Deck Strip (Desktop Keyboard Legend) */
+    /* Bottom Arcade Control Deck Strip (Desktop Keyboard / Gamepad Legend) */
     .controls-strip {
       display: flex;
       flex-wrap: wrap;
@@ -337,452 +394,748 @@
     }
 
     /* =====================================================================
-       Mobile Touch Arcade Controller Deck (Hidden on Desktop Keyboard View)
+       ADAPTIVE FLOATING TOUCH OVERLAY (Hidden on Desktop / Gamepad Mode)
        ===================================================================== */
-    .touch-controls {
+    .touch-overlay {
       display: none;
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px 14px 16px;
-      background:
-        radial-gradient(circle at 20% 60%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 80% 60%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, #0d1520 0%, #070b11 100%);
-      border-top: 2px solid #243447;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
     }
 
-    .touch-util-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+    /* Auto-hide touch overlay cleanly when physical controller or keyboard is active */
+    html[data-input-mode="gamepad"] .touch-overlay,
+    html[data-input-mode="keyboard"] .touch-overlay {
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
 
-    .touch-main-row {
+    /* Contextual Screen Visibility: Combat Controls ONLY during PLAYING / BONUS */
+    .touch-combat-layer {
+      position: absolute;
+      inset: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 12px;
-      padding: 4px 2px;
-    }
-
-    /* 8-Way Virtual D-Pad */
-    .touch-dpad {
-      position: relative;
-      width: 142px;
-      height: 142px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at center, #111c29 0%, #090f17 72%, #060a10 100%);
-      border: 2px solid rgba(16, 185, 129, 0.35);
-      box-shadow:
-        inset 0 0 18px rgba(0, 0, 0, 0.85),
-        0 4px 16px rgba(0, 0, 0, 0.55);
-      touch-action: none;
-    }
-
-    .dpad-arm {
-      position: absolute;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(180deg, #1f2d3f 0%, #111a26 100%);
-      border: 1px solid #3c4f68;
-      color: #94a3b8;
-      font-size: 14px;
-      font-weight: 900;
       pointer-events: none;
-      transition: background 0.06s ease, border-color 0.06s ease, color 0.06s ease, box-shadow 0.06s ease;
+      opacity: 0;
+      transition: opacity 0.18s ease;
     }
 
-    .dpad-up {
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 46px;
-      border-radius: 8px 8px 3px 3px;
+    html[data-game-screen="PLAYING"] .touch-combat-layer,
+    html[data-game-screen="BONUS"] .touch-combat-layer {
+      opacity: 1;
     }
 
-    .dpad-down {
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 44px;
-      height: 46px;
-      border-radius: 3px 3px 8px 8px;
-    }
-
-    .dpad-left {
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 44px;
-      border-radius: 8px 3px 3px 8px;
-    }
-
-    .dpad-right {
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 44px;
-      border-radius: 3px 8px 8px 3px;
-    }
-
-    .dpad-center {
+    /* Contextual Menu / Hero Select Controls (Zero Combat Clutter!) */
+    .touch-context-bar {
       position: absolute;
-      top: 50%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #27374b 0%, #0e1621 75%);
-      border: 1px solid #334155;
-      pointer-events: none;
-    }
-
-    .dpad-arm.pressed {
-      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
-      border-color: #a7f3d0;
-      color: #03150e;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
-    }
-
-    /* 4-Button Arcade Action Cluster */
-    .touch-actions {
-      display: grid;
-      grid-template-columns: repeat(2, 68px);
-      grid-template-rows: repeat(2, 62px);
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      justify-content: center;
       gap: 10px;
-      flex-shrink: 0;
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    html[data-game-screen="SELECT"] .touch-select-bar {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    html[data-game-screen="PAUSED"] .touch-pause-bar {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    html[data-game-screen="TITLE"] .touch-start-bar,
+    html[data-game-screen="MAP"] .touch-start-bar,
+    html[data-game-screen="STAGE_CLEAR"] .touch-start-bar,
+    html[data-game-screen="CONTINUE"] .touch-start-bar,
+    html[data-game-screen="GAME_OVER"] .touch-start-bar,
+    html[data-game-screen="VICTORY"] .touch-start-bar {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .ctx-pill-btn {
+      appearance: none;
+      border: 1.5px solid rgba(52, 211, 153, 0.75);
+      border-radius: 999px;
+      padding: 11px 22px;
+      background: rgba(6, 28, 22, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ecfdf5;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(16, 185, 129, 0.28);
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .ctx-pill-btn.primary {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(245, 158, 11, 0.85) 100%);
+      border-color: #fef08a;
+      color: #04110c;
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.42);
+    }
+
+    .ctx-pill-btn.pressed,
+    .ctx-pill-btn:active {
+      transform: scale(0.95);
+      filter: brightness(1.15);
+    }
+
+    /* Left Thumb Zone: Floating Dynamic Virtual Joystick */
+    .stick-zone {
+      position: relative;
+      width: 46%;
+      max-width: 260px;
+      height: 58%;
+      min-height: 170px;
+      pointer-events: none;
       touch-action: none;
     }
 
-    .touch-btn {
-      appearance: none;
-      border: 2px solid #3c4f68;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #1e2c3e 0%, #0f1722 100%);
-      color: #f1f5f9;
-      font-family: inherit;
-      font-size: 12px;
+    html[data-game-screen="PLAYING"] .stick-zone,
+    html[data-game-screen="BONUS"] .stick-zone {
+      pointer-events: auto;
+    }
+
+    .stick-base {
+      position: absolute;
+      left: max(22px, calc(env(safe-area-inset-left) + 18px));
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
+      width: calc(118px * var(--touch-scale));
+      height: calc(118px * var(--touch-scale));
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, rgba(7, 14, 22, 0.45) 68%, rgba(4, 8, 14, 0.65) 100%);
+      border: 2px solid rgba(148, 163, 184, 0.34);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+      opacity: var(--touch-alpha);
+      pointer-events: none;
+      transition: opacity 0.14s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .stick-base.active {
+      opacity: min(1, calc(var(--touch-alpha) + 0.25));
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow:
+        inset 0 0 16px rgba(16, 185, 129, 0.22),
+        0 0 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .stick-base.dashing {
+      border-color: #fde047;
+      box-shadow:
+        inset 0 0 20px rgba(250, 204, 21, 0.35),
+        0 0 22px rgba(250, 204, 21, 0.55);
+    }
+
+    .stick-dir-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.45);
+      transition: background 0.08s ease, transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .stick-dir-dot.up    { top: 7px; left: 50%; transform: translateX(-50%); }
+    .stick-dir-dot.down  { bottom: 7px; left: 50%; transform: translateX(-50%); }
+    .stick-dir-dot.left  { left: 7px; top: 50%; transform: translateY(-50%); }
+    .stick-dir-dot.right { right: 7px; top: 50%; transform: translateY(-50%); }
+    .stick-dir-dot.pressed {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      transform: translate(-50%, 0) scale(1.35);
+    }
+    .stick-dir-dot.left.pressed,
+    .stick-dir-dot.right.pressed {
+      transform: translate(0, -50%) scale(1.35);
+    }
+
+    .stick-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: calc(48px * var(--touch-scale));
+      height: calc(48px * var(--touch-scale));
+      margin-left: calc(-24px * var(--touch-scale));
+      margin-top: calc(-24px * var(--touch-scale));
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(167, 243, 208, 0.85) 0%, rgba(16, 185, 129, 0.65) 45%, rgba(6, 78, 59, 0.88) 100%);
+      border: 2px solid rgba(236, 253, 245, 0.72);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    .stick-base.dashing .stick-knob {
+      background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #f59e0b 55%, #b45309 100%);
+      border-color: #fef08a;
+    }
+
+    .stick-dash-tag {
+      position: absolute;
+      left: 50%;
+      top: -18px;
+      transform: translateX(-50%);
+      font-size: 9px;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 1.2px;
+      color: #fde047;
+      text-shadow: 0 1px 4px #000;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .stick-base.dashing .stick-dash-tag {
+      opacity: 1;
+    }
+
+    /* Right Thumb Zone: Ergonomic Curved Action Arc */
+    .action-arc {
+      position: relative;
+      width: calc(176px * var(--touch-scale));
+      height: calc(166px * var(--touch-scale));
+      margin-right: max(16px, calc(env(safe-area-inset-right) + 12px));
+      margin-bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px));
+      pointer-events: none;
+      opacity: var(--touch-alpha);
+      transition: opacity 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    html[data-game-screen="PLAYING"] .action-arc,
+    html[data-game-screen="BONUS"] .action-arc {
+      pointer-events: auto;
+    }
+
+    .arc-btn {
+      position: absolute;
+      appearance: none;
+      border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.48);
+      background: rgba(11, 19, 30, 0.68);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      color: #f8fafc;
+      font-family: inherit;
+      font-weight: 900;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      line-height: 1.1;
+      line-height: 1.05;
       cursor: pointer;
       touch-action: none;
-      box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.05s ease, box-shadow 0.05s ease, border-color 0.08s ease, background 0.08s ease;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.06s ease, box-shadow 0.08s ease, border-color 0.08s ease, background 0.08s ease;
     }
 
-    .touch-btn small {
-      font-size: 8px;
-      letter-spacing: 0.4px;
-      opacity: 0.82;
+    .arc-btn small {
+      font-size: calc(7.5px * var(--touch-scale));
+      opacity: 0.85;
       margin-top: 2px;
-      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
-    .touch-util {
-      padding: 8px 6px;
-      border-radius: 7px;
-      font-size: 11px;
-      border-width: 1px;
-      border-color: rgba(148, 163, 184, 0.45);
-      background: linear-gradient(180deg, #1b2838 0%, #0e1621 100%);
-      color: #e2e8f0;
-      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
-    }
-
-    .touch-util[data-touch-code="Enter"] {
-      border-color: rgba(16, 185, 129, 0.7);
-      color: #6ee7b7;
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.25) 0%, rgba(6, 78, 59, 0.55) 100%);
-    }
-
-    .touch-util[data-touch-code="ShiftLeft"] {
-      border-color: rgba(245, 158, 11, 0.65);
-      color: #fde68a;
-    }
-
-    .touch-atk {
-      border-color: #10b981;
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.36) 0%, rgba(6, 78, 59, 0.78) 100%);
+    /* Primary Attack Button (Bottom-Right Anchor, largest target + SVG Signature Charge Ring) */
+    .arc-atk {
+      right: 4px;
+      bottom: 6px;
+      width: calc(74px * var(--touch-scale));
+      height: calc(74px * var(--touch-scale));
+      font-size: calc(14px * var(--touch-scale));
+      border-color: rgba(16, 185, 129, 0.88);
+      background: radial-gradient(circle at 35% 30%, rgba(16, 185, 129, 0.46) 0%, rgba(6, 78, 59, 0.78) 100%);
       color: #ecfdf5;
     }
 
-    .touch-jump {
-      border-color: #38bdf8;
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.28) 0%, rgba(12, 74, 110, 0.72) 100%);
+    .charge-ring-svg {
+      position: absolute;
+      inset: -5px;
+      width: calc(100% + 10px);
+      height: calc(100% + 10px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .charge-ring-track {
+      fill: none;
+      stroke: rgba(16, 185, 129, 0.16);
+      stroke-width: 3.5;
+    }
+
+    .charge-ring-fill {
+      fill: none;
+      stroke: #34d399;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke 0.1s ease;
+    }
+
+    .arc-atk.sig-ready .charge-ring-fill {
+      stroke: #fde047;
+      filter: drop-shadow(0 0 6px #fde047);
+    }
+
+    /* Jump Button (Lower-Left of Thumb Arc) */
+    .arc-jump {
+      left: 10px;
+      bottom: 4px;
+      width: calc(60px * var(--touch-scale));
+      height: calc(60px * var(--touch-scale));
+      font-size: calc(11.5px * var(--touch-scale));
+      border-color: rgba(56, 189, 248, 0.85);
+      background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.38) 0%, rgba(12, 74, 110, 0.75) 100%);
       color: #e0f2fe;
     }
 
-    .touch-magic {
-      border-color: #f59e0b;
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.34) 0%, rgba(120, 53, 15, 0.78) 100%);
-      color: #fef3c7;
+    /* Magic Ultimate Button (Upper-Left of Thumb Arc with Live Orb Badge) */
+    .arc-magic {
+      left: 24px;
+      top: 14px;
+      width: calc(58px * var(--touch-scale));
+      height: calc(58px * var(--touch-scale));
+      font-size: calc(11px * var(--touch-scale));
+      border-color: rgba(245, 158, 11, 0.5);
+      background: radial-gradient(circle at 35% 30%, rgba(120, 53, 15, 0.45) 0%, rgba(28, 20, 12, 0.72) 100%);
+      color: rgba(254, 243, 199, 0.72);
     }
 
-    .touch-sweep {
-      border-color: #94a3b8;
-      background: linear-gradient(180deg, rgba(148, 163, 184, 0.24) 0%, rgba(30, 41, 59, 0.85) 100%);
-      color: #f1f5f9;
+    .arc-magic.magic-ready {
+      border-color: #fde047;
+      background: radial-gradient(circle at 35% 30%, rgba(245, 158, 11, 0.56) 0%, rgba(146, 64, 14, 0.82) 100%);
+      color: #fef9c3;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
-    .touch-btn.pressed {
-      transform: translateY(2px) scale(0.97);
-      box-shadow:
-        0 1px 0 rgba(0, 0, 0, 0.7),
-        0 0 16px rgba(52, 211, 153, 0.65),
-        inset 0 2px 6px rgba(0, 0, 0, 0.45);
+    .magic-orb-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1.5px solid #475569;
+      color: #94a3b8;
+      font-size: 9px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .arc-magic.magic-ready .magic-orb-badge {
+      background: #f59e0b;
       border-color: #fef08a;
-      filter: brightness(1.22);
+      color: #05080d;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+    }
+
+    /* Compact Rear Sweep Pill (Upper-Right of Thumb Arc) */
+    .arc-sweep {
+      right: 10px;
+      top: 12px;
+      width: calc(52px * var(--touch-scale));
+      height: calc(52px * var(--touch-scale));
+      font-size: calc(9.5px * var(--touch-scale));
+      border-color: rgba(148, 163, 184, 0.72);
+      background: radial-gradient(circle at 35% 30%, rgba(148, 163, 184, 0.28) 0%, rgba(15, 23, 42, 0.78) 100%);
+      color: #e2e8f0;
+    }
+
+    .arc-btn.pressed {
+      transform: scale(0.92);
+      border-color: #fef08a;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.75), inset 0 2px 8px rgba(0, 0, 0, 0.5);
+      filter: brightness(1.24);
+    }
+
+    /* Portrait Hint Pill (Non-intrusive, dismissible or 1-tap fullscreen) */
+    .portrait-rotate-hint {
+      display: none;
     }
 
     /* =====================================================================
-       Responsive Rules: Mobile / Tablet / Coarse Pointer
+       MOBILE & SMARTPHONE FULLSCREEN MAXIMIZED LAYOUT
+       (<= 900px OR Coarse Pointer)
        ===================================================================== */
     @media (max-width: 900px), (hover: none) and (pointer: coarse) {
-      .cabinet {
-        min-width: 0;
-        width: min(100%, 760px);
+      body {
+        padding: 0;
+        background: #020408;
+        align-items: center;
+        justify-content: center;
       }
 
+      /* Full-Viewport Edge-to-Edge Stage: Zero Cabinet Chrome Waste! */
+      .cabinet {
+        width: 100vw;
+        height: 100dvh;
+        min-width: 0;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        background: #020408;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Hide heavy desktop marquee & desktop keyboard legend */
+      .marquee,
       .controls-strip {
         display: none;
       }
 
-      .touch-controls {
-        display: flex;
-      }
-    }
-
-    /* Mobile Portrait Header Fix (Zero Overlap) */
-    @media (max-width: 680px) {
-      body {
-        padding: 8px;
-        align-items: flex-start;
-      }
-
-      .cabinet {
-        width: 100%;
-        border-radius: 10px;
-      }
-
-      .marquee {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 8px 10px;
-      }
-
-      .marquee-brand {
-        gap: 8px;
-        justify-content: flex-start;
-      }
-
-      .brand-title strong {
-        font-size: 13px;
-        letter-spacing: 1.2px;
-      }
-
-      .brand-title span {
-        display: none;
-      }
-
-      .marquee-actions {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-      }
-
-      .cab-btn {
-        font-size: 10px;
-        padding: 6px 6px;
-        letter-spacing: 0.4px;
-        gap: 4px;
-      }
-
-      .cab-btn.vault-link {
-        padding: 5px 8px;
-      }
-
+      /* Maximize game screen edge-to-edge */
       .bezel {
-        padding: 6px;
-      }
-
-      .touch-controls {
-        padding: 10px 10px 14px;
-        gap: 10px;
-      }
-
-      .touch-dpad {
-        width: 136px;
-        height: 136px;
-      }
-
-      .touch-actions {
-        grid-template-columns: repeat(2, 64px);
-        grid-template-rows: repeat(2, 58px);
-        gap: 8px;
-      }
-    }
-
-    /* Ultra-narrow screens (<= 360px) */
-    @media (max-width: 360px) {
-      .touch-dpad {
-        width: 122px;
-        height: 122px;
-      }
-
-      .dpad-up, .dpad-down {
-        width: 38px;
-        height: 40px;
-      }
-
-      .dpad-left, .dpad-right {
-        width: 40px;
-        height: 38px;
-      }
-
-      .touch-actions {
-        grid-template-columns: repeat(2, 58px);
-        grid-template-rows: repeat(2, 54px);
-        gap: 6px;
-      }
-
-      .touch-btn {
-        font-size: 11px;
-      }
-    }
-
-    /* Mobile Landscape Compact Layout (e.g., 844x390) */
-    @media (max-height: 500px) and (max-width: 960px) {
-      body {
-        padding: 4px 8px;
-        align-items: center;
-      }
-
-      .cabinet {
         width: 100%;
-        max-width: 920px;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        grid-template-rows: auto 1fr;
-        border-radius: 8px;
-      }
-
-      .marquee {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 4px 8px;
-        gap: 8px;
-      }
-
-      .brand-title span {
-        display: none;
-      }
-
-      .marquee-actions {
-        display: flex;
-        width: auto;
-        gap: 5px;
-      }
-
-      .cab-btn {
-        font-size: 9px;
-        padding: 4px 7px;
-      }
-
-      .bezel {
-        padding: 5px 6px;
+        height: 100%;
+        padding: 0;
+        background: #020408;
         display: flex;
         align-items: center;
         justify-content: center;
       }
 
       .screen-frame {
-        width: min(100%, calc((100dvh - 54px) * 16 / 9));
-        max-height: calc(100dvh - 54px);
+        width: min(100vw, calc(100dvh * 16 / 9));
+        height: min(100dvh, calc(100vw * 9 / 16));
+        max-width: 100vw;
+        max-height: 100dvh;
+        aspect-ratio: 16 / 9;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
       }
 
-      .touch-controls {
+      /* Enable Floating Touch Overlay */
+      .touch-overlay {
+        display: block;
+      }
+
+      /* Minimal Floating Top-Corner Micro-HUD */
+      .mobile-hud {
         display: flex;
-        border-top: none;
-        border-left: 2px solid #243447;
-        padding: 6px 8px;
-        gap: 6px;
-        justify-content: center;
-        width: 264px;
+        position: fixed;
+        top: max(6px, env(safe-area-inset-top));
+        left: max(8px, env(safe-area-inset-left));
+        right: max(8px, env(safe-area-inset-right));
+        align-items: center;
+        justify-content: space-between;
+        z-index: 40;
+        pointer-events: none;
       }
 
-      .touch-util-row {
+      .mobile-hud-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        pointer-events: auto;
+      }
+
+      .hud-icon-btn {
+        appearance: none;
+        height: 32px;
+        min-width: 32px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.32);
+        background: rgba(6, 12, 20, 0.58);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #e2e8f0;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition: border-color 0.12s ease, background 0.12s ease, transform 0.08s ease;
+      }
+
+      .hud-icon-btn:active,
+      .hud-icon-btn.pressed {
+        transform: scale(0.94);
+        border-color: #34d399;
+        background: rgba(16, 185, 129, 0.28);
+      }
+
+      .hud-icon-btn.vault-pill {
+        border-color: rgba(56, 189, 248, 0.45);
+        color: #7dd3fc;
+      }
+
+      .hud-icon-btn.mode-pill {
+        font-size: 9px;
+        letter-spacing: 0.9px;
+        color: #6ee7b7;
+        border-color: rgba(16, 185, 129, 0.4);
+        padding: 0 8px;
+      }
+
+      html[data-input-mode="gamepad"] .hud-icon-btn.mode-pill {
+        color: #fde68a;
+        border-color: rgba(251, 191, 36, 0.55);
+      }
+
+      /* Collapsible Settings & Controls Drawer (Zero Gameplay Clutter) */
+      .mobile-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 12, 0.65);
+        backdrop-filter: blur(3px);
+        z-index: 48;
+      }
+      .mobile-drawer-backdrop.open {
+        display: block;
+      }
+
+      .mobile-drawer {
+        position: fixed;
+        top: max(46px, calc(env(safe-area-inset-top) + 42px));
+        right: max(10px, env(safe-area-inset-right));
+        width: min(296px, calc(100vw - 20px));
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+        background: linear-gradient(180deg, rgba(12, 20, 30, 0.96) 0%, rgba(6, 10, 16, 0.98) 100%);
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82), 0 0 24px rgba(16, 185, 129, 0.16);
+        z-index: 50;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mobile-drawer.open {
+        display: flex;
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      }
+
+      .drawer-title {
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        color: #fde047;
+        text-transform: uppercase;
+      }
+
+      .drawer-close {
+        appearance: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: #cbd5e1;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .drawer-section {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .drawer-label {
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: #94a3b8;
+        text-transform: uppercase;
+      }
+
+      .drawer-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .drawer-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .drawer-chip {
+        appearance: none;
+        padding: 7px 6px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: #cbd5e1;
+        font-family: inherit;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         gap: 4px;
       }
 
-      .touch-util {
-        padding: 5px 4px;
-        font-size: 9px;
+      .drawer-chip.active {
+        border-color: #34d399;
+        background: rgba(16, 185, 129, 0.24);
+        color: #ecfdf5;
       }
 
-      .touch-main-row {
-        gap: 8px;
-        padding: 0;
+      .drawer-chip.muted {
+        border-color: #ef4444;
+        background: rgba(185, 28, 28, 0.25);
+        color: #fecaca;
       }
 
-      .touch-dpad {
-        width: 116px;
-        height: 116px;
-      }
-
-      .dpad-up, .dpad-down {
-        width: 34px;
-        height: 36px;
-      }
-
-      .dpad-left, .dpad-right {
-        width: 36px;
-        height: 34px;
-      }
-
-      .dpad-center {
-        width: 28px;
-        height: 28px;
-      }
-
-      .touch-actions {
-        grid-template-columns: repeat(2, 56px);
-        grid-template-rows: repeat(2, 52px);
-        gap: 6px;
-      }
-
-      .touch-btn {
+      .drawer-tip {
         font-size: 10px;
-        border-radius: 9px;
+        line-height: 1.4;
+        color: #94a3b8;
+        padding: 7px 8px;
+        border-radius: 6px;
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid rgba(52, 211, 153, 0.2);
       }
 
-      .touch-btn small {
-        font-size: 7px;
+      /* Portrait-Specific Ergonomics: Canvas Top-Anchored Edge-to-Edge, Lower Thumb Deck Never Obscures Gameplay! */
+      @media (orientation: portrait) {
+        .bezel {
+          align-items: flex-start;
+          padding-top: max(46px, calc(env(safe-area-inset-top) + 42px));
+          background:
+            radial-gradient(circle at 50% 78%, rgba(16, 185, 129, 0.10) 0%, transparent 55%),
+            linear-gradient(180deg, #020408 0%, #060b12 50%, #04080e 100%);
+        }
+
+        .screen-frame {
+          width: 100vw;
+          height: calc(100vw * 9 / 16);
+          border-top: 1px solid rgba(52, 211, 153, 0.28);
+          border-bottom: 1px solid rgba(52, 211, 153, 0.28);
+          box-shadow: 0 10px 32px rgba(0, 0, 0, 0.75);
+        }
+
+        .portrait-rotate-hint {
+          display: inline-flex;
+          position: fixed;
+          left: 50%;
+          top: calc(max(46px, env(safe-area-inset-top) + 42px) + 100vw * 9 / 16 + 14px);
+          transform: translateX(-50%);
+          align-items: center;
+          gap: 6px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          border: 1px solid rgba(251, 191, 36, 0.35);
+          background: rgba(14, 22, 32, 0.78);
+          color: #fde68a;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          z-index: 25;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        .stick-zone {
+          height: calc(100dvh - 100vw * 9 / 16 - 88px);
+          max-height: 320px;
+          width: 50%;
+        }
+
+        .stick-base {
+          bottom: max(36px, calc(env(safe-area-inset-bottom) + 28px));
+        }
+
+        .action-arc {
+          margin-bottom: max(32px, calc(env(safe-area-inset-bottom) + 24px));
+        }
+      }
+
+      /* Landscape-Specific Ergonomics: 100% Full-Screen Edge-to-Edge + Translucent Corner Controls */
+      @media (orientation: landscape) {
+        .mobile-hud {
+          top: max(4px, env(safe-area-inset-top));
+        }
+
+        .hud-icon-btn {
+          height: 28px;
+          min-width: 28px;
+          padding: 0 7px;
+          font-size: 10px;
+          background: rgba(4, 8, 14, 0.45);
+        }
+
+        /* Keep top-right gameplay HUD (CREDITS) 100% unobstructed during active combat */
+        html[data-game-screen="PLAYING"] .hud-icon-btn.mode-pill,
+        html[data-game-screen="BONUS"] .hud-icon-btn.mode-pill {
+          display: none;
+        }
+
+        .stick-zone {
+          height: 70%;
+          max-width: 240px;
+        }
+
+        .stick-base {
+          bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px));
+          left: max(18px, calc(env(safe-area-inset-left) + 14px));
+        }
+
+        .action-arc {
+          margin-bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px));
+          margin-right: max(14px, calc(env(safe-area-inset-right) + 10px));
+        }
+
+        .touch-context-bar {
+          bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px));
+        }
+
+        .ctx-pill-btn {
+          padding: 8px 18px;
+          font-size: 12px;
+        }
       }
     }
   </style>
 </head>
 <body>
   <main class="cabinet" role="application" aria-label="Avengers: Doomsday Arcade Cabinet">
+    <!-- Desktop Arcade Marquee (Hidden on Mobile to Maximize Game Screen) -->
     <header class="marquee">
       <div class="marquee-brand">
         <a href="../../index.html#catalog" class="cab-btn vault-link" title="Return to RetroGames4.net Games Vault">&larr; VAULT</a>
@@ -793,6 +1146,10 @@
         </div>
       </div>
       <div class="marquee-actions">
+        <span id="desktop-input-badge" class="input-badge" title="Active input scheme">
+          <span class="input-badge-dot" aria-hidden="true"></span>
+          <span class="input-badge-text">KEYBOARD</span>
+        </span>
         <button id="res-toggle" class="cab-btn active" type="button" aria-pressed="true" title="Toggle 2x HD / 1x Pixel resolution">
           <span class="led"></span>HD: 2X
         </button>
@@ -805,6 +1162,71 @@
       </div>
     </header>
 
+    <!-- Mobile Minimal Floating Top-Corner Micro-HUD (Zero Permanent Bar Overhead) -->
+    <nav class="mobile-hud" aria-label="Mobile Quick Controls">
+      <div class="mobile-hud-group">
+        <a href="../../index.html#catalog" class="hud-icon-btn vault-pill" aria-label="Back to Vault">&larr; VAULT</a>
+      </div>
+      <div class="mobile-hud-group">
+        <span id="mobile-input-badge" class="hud-icon-btn mode-pill" aria-live="polite">
+          <span class="input-badge-dot" aria-hidden="true"></span>
+          <span class="input-badge-text">TOUCH</span>
+        </span>
+        <button id="mobile-pause-btn" type="button" class="hud-icon-btn" data-touch-code="KeyP" data-touch-key="p" aria-label="Pause Game">&#10074;&#10074;</button>
+        <button id="mobile-fs-btn" type="button" class="hud-icon-btn" aria-label="Toggle Fullscreen">&#x26F6;</button>
+        <button id="mobile-settings-btn" type="button" class="hud-icon-btn" aria-label="Display &amp; Control Settings" aria-expanded="false" aria-controls="mobile-drawer">&#9881;</button>
+      </div>
+    </nav>
+
+    <!-- Collapsible Mobile Display & Touch Accessibility Drawer -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-label="Display and Control Settings">
+      <div class="drawer-header">
+        <span class="drawer-title">DOOMSDAY HUD &amp; INPUT</span>
+        <button id="mobile-drawer-close" type="button" class="drawer-close" aria-label="Close Settings">&times;</button>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Display &amp; Audio</span>
+        <div class="drawer-grid-3">
+          <button id="m-res-toggle" type="button" class="drawer-chip active">HD: 2X</button>
+          <button id="m-crt-toggle" type="button" class="drawer-chip active">CRT: ARC</button>
+          <button id="m-mute-toggle" type="button" class="drawer-chip active">AUDIO: ON</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Touch Control Size</span>
+        <div class="drawer-grid-3" role="group" aria-label="Touch Control Size">
+          <button type="button" class="drawer-chip" data-set-size="sm">Compact</button>
+          <button type="button" class="drawer-chip active" data-set-size="md">Standard</button>
+          <button type="button" class="drawer-chip" data-set-size="lg">Large</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Overlay Opacity</span>
+        <div class="drawer-grid-3" role="group" aria-label="Overlay Opacity">
+          <button type="button" class="drawer-chip" data-set-opacity="ghost">Ghost</button>
+          <button type="button" class="drawer-chip active" data-set-opacity="mid">Balanced</button>
+          <button type="button" class="drawer-chip" data-set-opacity="solid">Solid</button>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-label">Feedback &amp; Screen</span>
+        <div class="drawer-grid-2">
+          <button id="m-haptics-toggle" type="button" class="drawer-chip active">HAPTICS: ON</button>
+          <button id="m-fs-btn" type="button" class="drawer-chip">FULLSCREEN</button>
+        </div>
+      </div>
+
+      <div class="drawer-tip">
+        <strong style="color:#6ee7b7">Adaptive Input:</strong> Connect a Bluetooth or USB controller (Backbone, Kishi, Xbox, PS) to auto-hide touch controls. Push the left stick to the outer rim to <strong style="color:#fde047">DASH</strong>, or hold <strong style="color:#34d399">ATK</strong> to charge Signature.
+      </div>
+    </aside>
+
+    <!-- Maximized Game Screen Frame -->
     <section class="bezel">
       <div id="screen-frame" class="screen-frame crt-arcade">
         <canvas id="game" width="480" height="270"></canvas>
@@ -812,30 +1234,63 @@
       </div>
     </section>
 
-    <!-- Mobile / Touch On-Screen Arcade Controller -->
-    <section id="touch-controls" class="touch-controls" aria-label="Touch Arcade Controls">
-      <div class="touch-util-row">
-        <button type="button" class="touch-btn touch-util" data-touch-code="Enter" data-touch-key="Enter" aria-label="Start / Insert Coin">START</button>
-        <button type="button" class="touch-btn touch-util" data-touch-code="KeyP" data-touch-key="p" aria-label="Pause">PAUSE</button>
-        <button type="button" class="touch-btn touch-util" data-touch-code="ShiftLeft" data-touch-key="Shift" aria-label="Dash">DASH</button>
+    <!-- Portrait-Only 1-Tap Fullscreen Landscape Prompt -->
+    <button id="portrait-fs-hint" type="button" class="portrait-rotate-hint" aria-label="Switch to Fullscreen Landscape">
+      <span>&#x21BB;</span> <span>TAP FOR FULLSCREEN LANDSCAPE</span>
+    </button>
+
+    <!-- Adaptive Translucent Floating Touch Overlay (Mobile / Touch Mode Only) -->
+    <section id="touch-controls" class="touch-overlay" aria-label="Adaptive Touch Arcade Controls">
+      <!-- Contextual Bar: Title / Map / Stage Clear / Continue / Game Over / Victory -->
+      <div class="touch-context-bar touch-start-bar">
+        <button type="button" class="ctx-pill-btn primary" data-touch-code="Enter" data-touch-key="Enter" aria-label="Start or Continue">TAP TO START</button>
       </div>
-      <div class="touch-main-row">
-        <div id="touch-dpad" class="touch-dpad" role="group" aria-label="Directional Pad">
-          <div class="dpad-arm dpad-up" data-dir="up" aria-hidden="true">&#9650;</div>
-          <div class="dpad-arm dpad-down" data-dir="down" aria-hidden="true">&#9660;</div>
-          <div class="dpad-arm dpad-left" data-dir="left" aria-hidden="true">&#9664;</div>
-          <div class="dpad-arm dpad-right" data-dir="right" aria-hidden="true">&#9654;</div>
-          <div class="dpad-center" aria-hidden="true"></div>
+
+      <!-- Contextual Bar: Hero Select -->
+      <div class="touch-context-bar touch-select-bar">
+        <button type="button" class="ctx-pill-btn" data-touch-code="ArrowLeft" data-touch-key="ArrowLeft" aria-label="Previous Hero">&#9664;</button>
+        <button type="button" class="ctx-pill-btn primary" data-touch-code="Enter" data-touch-key="Enter" aria-label="Assemble Selected Hero">ASSEMBLE</button>
+        <button type="button" class="ctx-pill-btn" data-touch-code="ArrowRight" data-touch-key="ArrowRight" aria-label="Next Hero">&#9654;</button>
+      </div>
+
+      <!-- Contextual Bar: Paused -->
+      <div class="touch-context-bar touch-pause-bar">
+        <button type="button" class="ctx-pill-btn primary" data-touch-code="KeyP" data-touch-key="p" aria-label="Resume Game">RESUME</button>
+      </div>
+
+      <!-- Combat Layer: Floating Left Thumbstick + Ergonomic Right Thumb-Arc -->
+      <div class="touch-combat-layer">
+        <div id="touch-stick-zone" class="stick-zone" role="group" aria-label="Floating Virtual Thumbstick">
+          <div id="touch-dpad" class="stick-base">
+            <span class="stick-dash-tag">DASH</span>
+            <span class="stick-dir-dot up" data-dir="up" aria-hidden="true"></span>
+            <span class="stick-dir-dot down" data-dir="down" aria-hidden="true"></span>
+            <span class="stick-dir-dot left" data-dir="left" aria-hidden="true"></span>
+            <span class="stick-dir-dot right" data-dir="right" aria-hidden="true"></span>
+            <div id="stick-knob" class="stick-knob" aria-hidden="true"></div>
+          </div>
         </div>
-        <div class="touch-actions" role="group" aria-label="Action Buttons">
-          <button type="button" class="touch-btn touch-atk" data-touch-code="KeyZ" data-touch-key="z" aria-label="Attack / Hold for Signature">ATK<small>HOLD SIG</small></button>
-          <button type="button" class="touch-btn touch-jump" data-touch-code="KeyX" data-touch-key="x" aria-label="Jump">JUMP</button>
-          <button type="button" class="touch-btn touch-magic" data-touch-code="KeyC" data-touch-key="c" aria-label="Magic Special">MAGIC</button>
-          <button type="button" class="touch-btn touch-sweep" data-touch-code="KeyV" data-touch-key="v" aria-label="Rear Sweep">SWEEP</button>
+
+        <div class="action-arc" role="group" aria-label="Combat Action Buttons">
+          <button id="touch-btn-magic" type="button" class="arc-btn arc-magic" data-touch-code="KeyC" data-touch-key="c" aria-label="Magic Ultimate">
+            <span>MAGIC</span>
+            <span id="touch-orb-badge" class="magic-orb-badge" aria-hidden="true">1</span>
+          </button>
+          <button type="button" class="arc-btn arc-sweep" data-touch-code="KeyV" data-touch-key="v" aria-label="Rear Sweep">SWEEP</button>
+          <button type="button" class="arc-btn arc-jump" data-touch-code="KeyX" data-touch-key="x" aria-label="Jump">JUMP</button>
+          <button id="touch-btn-atk" type="button" class="arc-btn arc-atk" data-touch-code="KeyZ" data-touch-key="z" aria-label="Attack or Hold for Signature">
+            <svg class="charge-ring-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="charge-ring-track" cx="40" cy="40" r="35" />
+              <circle id="atk-charge-ring" class="charge-ring-fill" cx="40" cy="40" r="35" />
+            </svg>
+            <span>ATK</span>
+            <small>HOLD SIG</small>
+          </button>
         </div>
       </div>
     </section>
 
+    <!-- Desktop Keyboard Control Legend (Hidden on Mobile) -->
     <footer class="controls-strip" aria-label="Arcade Controls">
       <div class="ctrl-item"><span class="ctrl-label">Move</span><span class="kbd">Arrows / WASD</span></div>
       <div class="ctrl-item"><span class="ctrl-label">Attack</span><span class="kbd">Z / J</span></div>
