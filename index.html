@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RetroGames4.net - Ultimate Arcade Vault</title>
+    <title>RetroGames4.net — Avengers: Doomsday Edition | Arcade Vault</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -16,16 +16,33 @@
             theme: {
                 extend: {
                     colors: {
+                        doom: {
+                            void: '#05080b',
+                            charcoal: '#0b1116',
+                            panel: '#10181f',
+                            surface: '#16212b',
+                            steel: '#94a3b8',
+                            silver: '#e2e8f0',
+                            emerald: '#10b981',
+                            glow: '#34d399',
+                            cloak: '#064e3b',
+                            gold: '#f59e0b',
+                            amber: '#fbbf24',
+                            crimson: '#e62429'
+                        },
                         neon: {
-                            pink: '#ff007f',
-                            cyan: '#00f3ff',
-                            purple: '#9d00ff',
-                            yellow: '#ffe600',
-                            dark: '#0a0a12',
-                            card: '#121225'
+                            pink: '#10b981',
+                            cyan: '#34d399',
+                            purple: '#334155',
+                            yellow: '#fbbf24',
+                            dark: '#05080b',
+                            card: '#10181f'
                         }
                     },
                     fontFamily: {
+                        display: ['Cinzel', 'Rajdhani', 'serif'],
+                        heading: ['Rajdhani', 'sans-serif'],
+                        arcade: ['"Press Start 2P"', 'monospace'],
                         sans: ['Inter', 'sans-serif'],
                         mono: ['Courier New', 'monospace']
                     }
@@ -36,197 +53,209 @@
     <!-- Custom Styles -->
     <link href="./css/styles.css" rel="stylesheet">
 </head>
-<body class="bg-neon-dark text-gray-100 font-sans min-h-screen relative overflow-x-clip flex flex-col justify-between">
+<body class="bg-doom-void text-slate-100 font-sans min-h-screen relative overflow-x-clip flex flex-col justify-between selection:bg-doom-emerald selection:text-doom-void">
     <!-- Skip to main content -->
     <a href="#main-content" class="sr-only focus:not-sr-only">Skip to main content</a>
 
-    <!-- CRT Overlay Layer -->
-    <div class="fixed inset-0 scanlines z-50 opacity-40"></div>
+    <!-- Subtle Tactical Scanline Overlay Layer -->
+    <div class="fixed inset-0 scanlines z-50 opacity-25"></div>
 
-    <!-- November Cosmic Event: Leonid Meteor Shower & Raiden Air-Raid Announcement Bar -->
-    <aside id="moonFestivalBanner" class="w-full bg-gradient-to-r from-neon-purple/95 via-indigo-950/90 to-neon-pink/90 border-b border-neon-cyan/50 py-2.5 px-4 z-50 backdrop-blur-md transition-all duration-300" aria-label="November Cosmic Event Announcement">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-arcade">
-            <div class="flex items-center gap-2 text-neon-cyan flex-1 justify-center sm:justify-start">
-                <span class="animate-float-lantern text-sm sm:text-base select-none" aria-hidden="true">☄️</span>
-                <span class="text-[10px] sm:text-xs tracking-wide">
-                    <span class="text-neon-yellow">NOVEMBER COSMIC EVENT:</span> <span class="text-white">LEONID METEOR SHOWER — SCRAMBLE THE RAIDEN INTERCEPTOR!</span> 🚀
+    <!-- Avengers: Doomsday Theatrical Release Event Announcement Bar -->
+    <aside id="moonFestivalBanner" class="w-full bg-gradient-to-r from-[#061310] via-[#0d221c] to-[#0a131a] border-b border-doom-emerald/50 py-2 px-3 sm:px-4 z-50 backdrop-blur-md transition-all duration-300" aria-label="Avengers: Doomsday Release Announcement">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-doom-crimson text-white font-heading font-bold text-[10px] sm:text-xs tracking-[0.14em] uppercase marvel-bevel-sm flex-shrink-0 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+                    NOW IN THEATERS
                 </span>
-                <span class="animate-float-lantern-delayed text-sm sm:text-base select-none hidden sm:inline" aria-hidden="true">⚡</span>
+                <span class="hidden sm:inline font-heading font-bold text-xs sm:text-sm tracking-[0.12em] uppercase text-slate-200 truncate">
+                    <span class="text-doom-glow">AVENGERS: DOOMSDAY</span>
+                    <span class="text-slate-500 mx-1.5">//</span>
+                    <span class="text-doom-amber hidden lg:inline">MULTIVERSE TAKEOVER IS LIVE — PLAY THE 16-BIT ARCADE EDITION</span>
+                    <span class="text-doom-amber lg:hidden">16-BIT ARCADE EDITION LIVE</span>
+                </span>
             </div>
-            <div class="flex items-center gap-2 mx-auto sm:mx-0">
-                <a href="games/raiden/index.html" onclick="playRetroSound('click')" class="px-3.5 py-1.5 rounded bg-gradient-to-r from-neon-cyan to-neon-pink hover:from-cyan-300 hover:to-pink-500 text-neon-dark font-bold text-[9px] sm:text-[10px] transition-all transform hover:scale-105 shadow-[0_0_12px_rgba(0,243,255,0.75)] flex items-center gap-1.5" aria-label="Play Raiden Cosmic Air-Raid game">
-                    <span>🚀</span> SCRAMBLE NOW
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                <a href="games/avengers-doomsday/index.html" onclick="playRetroSound('click')" class="px-3 sm:px-4 py-1.5 marvel-bevel-sm bg-gradient-to-r from-doom-emerald to-doom-glow hover:from-emerald-400 hover:to-amber-300 text-doom-void font-heading font-extrabold text-[11px] sm:text-xs tracking-[0.12em] uppercase transition-all transform hover:scale-105 shadow-[0_0_16px_rgba(16,185,129,0.55)] flex items-center gap-1.5 whitespace-nowrap" aria-label="Play Avengers: Doomsday 16-bit beat em up">
+                    <i class="fa-solid fa-shield-halved text-[10px]" aria-hidden="true"></i>
+                    <span>PLAY DOOMSDAY</span>
                 </a>
-                <button onclick="dismissFestivalBanner()" class="p-1 text-gray-300 hover:text-white rounded hover:bg-white/10 transition-colors ml-1" title="Dismiss banner" aria-label="Dismiss banner">
+                <button onclick="dismissFestivalBanner()" class="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors" title="Dismiss banner" aria-label="Dismiss banner">
                     <i class="fa-solid fa-xmark text-xs" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
     </aside>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-neon-dark/90 backdrop-blur-md border-b border-neon-cyan/30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 sm:gap-3 group">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-neon-pink flex items-center justify-center glow-pink group-hover:rotate-6 transition-transform">
-                    <i class="fa-solid fa-gamepad text-white text-base sm:text-lg" aria-hidden="true"></i>
+    <!-- Marvel-Inspired Obsidian & Steel Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-doom-void/95 backdrop-blur-md border-b border-slate-700/60 shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group flex-shrink-0 whitespace-nowrap">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 marvel-bevel-sm bg-gradient-to-br from-doom-emerald via-doom-cloak to-slate-900 border border-doom-glow/60 flex items-center justify-center glow-emerald group-hover:scale-105 transition-transform">
+                    <span class="font-display font-black text-base sm:text-lg text-doom-silver leading-none">A</span>
                 </div>
-                <span class="font-arcade text-xs sm:text-sm text-neon-cyan tracking-wider text-glow-cyan">
-                    RETROGAMES<span class="text-neon-pink">4</span>.NET
-                </span>
+                <div class="leading-tight">
+                    <span class="block font-display font-black text-xs sm:text-sm text-slate-100 tracking-[0.16em]">
+                        RETROGAMES<span class="text-doom-glow">4</span>.NET
+                    </span>
+                    <span class="block font-heading text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-doom-steel uppercase">
+                        DOOMSDAY EDITION
+                    </span>
+                </div>
             </a>
 
             <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-heading text-lg font-bold tracking-wider" aria-label="Primary">
-                <ul class="flex items-center gap-6 lg:gap-8">
-                    <li><a href="#hero" class="hover:text-neon-cyan transition-colors">HOME</a></li>
-                    <li class="hidden"><a href="#arcade" class="hover:text-neon-pink transition-colors">ARCADE ROOM</a></li>
-                    <li><a href="#catalog" class="hover:text-neon-cyan transition-colors">GAMES VAULT</a></li>
-                    <li><a href="#leaderboard" class="hover:text-neon-pink transition-colors">LEADERBOARD</a></li>
+            <nav class="hidden md:flex items-center gap-5 lg:gap-6 font-heading text-sm font-bold tracking-[0.12em] uppercase min-w-0" aria-label="Primary">
+                <ul class="flex items-center gap-5 lg:gap-6 text-slate-300 whitespace-nowrap">
+                    <li><a href="#hero" class="hover:text-doom-glow transition-colors">HOME</a></li>
+                    <li class="hidden"><a href="#arcade" class="hover:text-doom-glow transition-colors">ARCADE ROOM</a></li>
+                    <li><a href="#catalog" class="hover:text-doom-glow transition-colors">GAMES VAULT</a></li>
+                    <li><a href="#leaderboard" class="hover:text-doom-amber transition-colors">LEADERBOARD</a></li>
                 </ul>
-                <!-- Option 1: Horizontal Top Navbar Genre Quick-Select Pills -->
-                <div class="hidden xl:flex items-center gap-1.5 pl-4 border-l border-neon-cyan/30 font-arcade text-[9px]" role="navigation" aria-label="Primary Genre Navigation">
-                    <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="genre-nav-pill px-2.5 py-1.5 rounded bg-neon-card/90 border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan hover:text-neon-dark hover:shadow-[0_0_12px_rgba(0,243,255,0.6)] transition-all flex items-center gap-1.5" title="Shooter Games (/games/shooter)">
-                        <i class="fa-solid fa-crosshairs genre-icon-shooter" aria-hidden="true"></i>
+                <!-- Top Navbar Genre Quick-Select Bevel Pills -->
+                <div class="hidden xl:flex items-center gap-1.5 pl-4 border-l border-slate-700/70 font-heading font-bold text-[11px] tracking-[0.1em] whitespace-nowrap" role="navigation" aria-label="Primary Genre Navigation">
+                    <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="genre-nav-pill px-2 py-1 marvel-bevel-sm bg-doom-panel border border-slate-700 text-slate-200 hover:bg-doom-emerald hover:text-doom-void hover:border-doom-glow transition-all flex items-center gap-1" title="Shooter Games (/games/shooter)">
+                        <i class="fa-solid fa-crosshairs genre-icon-shooter text-doom-glow" aria-hidden="true"></i>
                         <span>SHOOTER</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="genre-nav-pill px-2.5 py-1.5 rounded bg-neon-card/90 border border-neon-pink/40 text-neon-pink hover:bg-neon-pink hover:text-white hover:shadow-[0_0_12px_rgba(255,0,127,0.6)] transition-all flex items-center gap-1.5" title="Platformer &amp; Action Games (/games/platformer)">
-                        <i class="fa-solid fa-person-running genre-icon-platformer" aria-hidden="true"></i>
+                    <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="genre-nav-pill px-2 py-1 marvel-bevel-sm bg-doom-panel border border-slate-700 text-slate-200 hover:bg-doom-emerald hover:text-doom-void hover:border-doom-glow transition-all flex items-center gap-1" title="Platformer &amp; Action Games (/games/platformer)">
+                        <i class="fa-solid fa-person-running genre-icon-platformer text-doom-silver" aria-hidden="true"></i>
                         <span>PLATFORMER</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="genre-nav-pill px-2.5 py-1.5 rounded bg-neon-card/90 border border-neon-yellow/40 text-neon-yellow hover:bg-neon-yellow hover:text-neon-dark hover:shadow-[0_0_12px_rgba(255,230,0,0.6)] transition-all flex items-center gap-1.5" title="Strategy &amp; Logic Games (/games/strategy)">
-                        <i class="fa-solid fa-chess-rook genre-icon-strategy" aria-hidden="true"></i>
+                    <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="genre-nav-pill px-2 py-1 marvel-bevel-sm bg-doom-panel border border-slate-700 text-slate-200 hover:bg-doom-amber hover:text-doom-void hover:border-doom-amber transition-all flex items-center gap-1" title="Strategy &amp; Logic Games (/games/strategy)">
+                        <i class="fa-solid fa-chess-rook genre-icon-strategy text-doom-amber" aria-hidden="true"></i>
                         <span>STRATEGY</span>
                     </a>
                 </div>
             </nav>
 
-            <!-- Sound & Play Action (Desktop) -->
-            <div class="hidden md:flex items-center gap-4">
-                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-lg border border-neon-cyan/50 text-neon-cyan hover:bg-neon-cyan/10 transition-colors" title="Toggle Sound FX" aria-label="Toggle sound effects">
+            <!-- Sound, Auth & Primary Action (Desktop) -->
+            <div class="hidden md:flex items-center gap-2.5 flex-shrink-0 whitespace-nowrap">
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 rounded border border-slate-700 bg-doom-panel text-doom-glow hover:border-doom-emerald hover:bg-doom-emerald/15 transition-colors" title="Toggle Sound FX" aria-label="Toggle sound effects">
                     <i id="soundIcon" class="fa-solid fa-volume-high" aria-hidden="true"></i>
                 </button>
                 <!-- Auth Buttons -->
                 <div id="authButtons" class="flex items-center gap-2 hidden">
-                    <button id="loginBtn" class="font-arcade text-[10px] sm:text-xs px-3 py-2 rounded bg-neon-cyan hover:bg-neon-cyan/80 text-neon-dark font-bold tracking-wider glow-cyan transition-all transform hover:-translate-y-0.5">
+                    <button id="loginBtn" class="font-heading text-xs px-3 py-2 marvel-bevel-sm bg-doom-panel border border-slate-600 hover:border-doom-glow text-slate-100 font-bold tracking-[0.12em] uppercase transition-all">
                         LOGIN
                     </button>
-                    <button id="registerBtn" class="font-arcade text-[10px] sm:text-xs px-3 py-2 rounded border-2 border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition-all">
+                    <button id="registerBtn" class="font-heading text-xs px-3 py-2 marvel-bevel-sm border border-doom-emerald/70 text-doom-glow hover:bg-doom-emerald/15 font-bold tracking-[0.12em] uppercase transition-all">
                         REGISTER
                     </button>
                 </div>
                 <!-- User Info (shown when logged in) -->
                 <div id="userInfo" class="flex items-center gap-2 hidden">
-                    <button id="myScoresBtn" class="font-arcade text-[10px] sm:text-xs px-3 py-2 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan hover:bg-neon-cyan/30 transition-all flex items-center gap-1.5" title="View my recorded scores">
-                        <i class="fa-solid fa-trophy text-neon-yellow"></i> MY SCORES
+                    <button id="myScoresBtn" class="font-heading text-xs px-3 py-2 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald text-doom-glow hover:bg-doom-emerald/25 font-bold tracking-[0.1em] uppercase transition-all flex items-center gap-1.5" title="View my recorded scores">
+                        <i class="fa-solid fa-trophy text-doom-amber"></i> MY SCORES
                     </button>
-                    <span id="userEmail" class="text-[10px] sm:text-xs text-neon-cyan max-w-[140px] truncate font-mono"></span>
-                    <button id="logoutBtn" class="font-arcade text-[10px] sm:text-xs px-3 py-2 rounded bg-neon-pink/20 border border-neon-pink text-neon-pink hover:bg-neon-pink/30 transition-all">
+                    <span id="userEmail" class="text-xs text-slate-300 max-w-[120px] truncate font-mono"></span>
+                    <button id="logoutBtn" class="font-heading text-xs px-3 py-2 marvel-bevel-sm bg-slate-800/90 border border-slate-600 text-slate-300 hover:border-doom-crimson hover:text-white font-bold tracking-[0.1em] uppercase transition-all">
                         LOGOUT
                     </button>
                 </div>
-                <a href="#catalog" onclick="playRetroSound('click')" class="font-arcade text-[10px] sm:text-xs px-4 py-2.5 rounded bg-neon-pink hover:bg-neon-pink/80 text-white font-bold tracking-wider glow-pink transition-all transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-gamepad mr-2" aria-hidden="true"></i> LAUNCH ARCADE
+                <a href="games/avengers-doomsday/index.html" onclick="playRetroSound('click')" class="inline-flex items-center gap-1.5 font-heading text-xs px-4 py-2 marvel-bevel-sm bg-gradient-to-r from-doom-emerald to-emerald-400 hover:from-emerald-400 hover:to-doom-amber text-doom-void font-extrabold tracking-[0.14em] uppercase glow-emerald transition-all transform hover:-translate-y-0.5 whitespace-nowrap">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                    <span>ASSEMBLE</span>
                 </a>
             </div>
 
             <!-- Mobile Action & Hamburger Button -->
             <div class="flex items-center gap-2 md:hidden">
-                <button id="mobileSoundToggleBtn" onclick="toggleSound()" class="p-2 rounded-lg border border-neon-cyan/50 text-neon-cyan hover:bg-neon-cyan/10 transition-colors" title="Toggle Sound FX" aria-label="Toggle sound effects">
+                <button id="mobileSoundToggleBtn" onclick="toggleSound()" class="p-2 rounded border border-slate-700 bg-doom-panel text-doom-glow hover:bg-doom-emerald/15 transition-colors" title="Toggle Sound FX" aria-label="Toggle sound effects">
                     <i id="mobileSoundIcon" class="fa-solid fa-volume-high" aria-hidden="true"></i>
                 </button>
-                <button id="mobileMenuBtn" class="p-2 rounded-lg border border-neon-pink/50 text-neon-pink hover:bg-neon-pink/10 transition-colors focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                <button id="mobileMenuBtn" class="p-2 rounded border border-doom-emerald/60 bg-doom-panel text-doom-glow hover:bg-doom-emerald/15 transition-colors focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-neon-cyan/20 bg-neon-dark/95 backdrop-blur-md px-4 py-4 space-y-4">
-            <nav class="font-heading text-lg font-bold tracking-wider" aria-label="Mobile Navigation">
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-doom-charcoal/98 backdrop-blur-md px-4 py-4 space-y-4">
+            <nav class="font-heading text-lg font-bold tracking-[0.14em] uppercase" aria-label="Mobile Navigation">
                 <ul class="flex flex-col space-y-2">
                     <li>
-                        <a href="#hero" class="mobile-nav-link block py-2 px-3 rounded hover:bg-neon-cyan/10 text-gray-200 hover:text-neon-cyan transition-colors">
-                            <i class="fa-solid fa-house text-neon-cyan mr-3 text-sm" aria-hidden="true"></i> HOME
+                        <a href="#hero" class="mobile-nav-link block py-2 px-3 rounded hover:bg-doom-emerald/10 text-slate-200 hover:text-doom-glow transition-colors">
+                            <i class="fa-solid fa-house text-doom-glow mr-3 text-sm" aria-hidden="true"></i> HOME
                         </a>
                     </li>
                     <li class="hidden">
-                        <a href="#arcade" class="mobile-nav-link block py-2 px-3 rounded hover:bg-neon-pink/10 text-gray-200 hover:text-neon-pink transition-colors">
-                            <i class="fa-solid fa-gamepad text-neon-pink mr-3 text-sm" aria-hidden="true"></i> ARCADE ROOM
+                        <a href="#arcade" class="mobile-nav-link block py-2 px-3 rounded hover:bg-doom-emerald/10 text-slate-200 hover:text-doom-glow transition-colors">
+                            <i class="fa-solid fa-gamepad text-doom-glow mr-3 text-sm" aria-hidden="true"></i> ARCADE ROOM
                         </a>
                     </li>
                     <li>
-                        <a href="#catalog" class="mobile-nav-link block py-2 px-3 rounded hover:bg-neon-cyan/10 text-gray-200 hover:text-neon-cyan transition-colors">
-                            <i class="fa-solid fa-box-archive text-neon-cyan mr-3 text-sm" aria-hidden="true"></i> GAMES VAULT
+                        <a href="#catalog" class="mobile-nav-link block py-2 px-3 rounded hover:bg-doom-emerald/10 text-slate-200 hover:text-doom-glow transition-colors">
+                            <i class="fa-solid fa-box-archive text-doom-glow mr-3 text-sm" aria-hidden="true"></i> GAMES VAULT
                         </a>
                     </li>
                     <li>
-                        <a href="#leaderboard" class="mobile-nav-link block py-2 px-3 rounded hover:bg-neon-pink/10 text-gray-200 hover:text-neon-pink transition-colors">
-                            <i class="fa-solid fa-trophy text-neon-yellow mr-3 text-sm" aria-hidden="true"></i> LEADERBOARD
+                        <a href="#leaderboard" class="mobile-nav-link block py-2 px-3 rounded hover:bg-doom-emerald/10 text-slate-200 hover:text-doom-amber transition-colors">
+                            <i class="fa-solid fa-trophy text-doom-amber mr-3 text-sm" aria-hidden="true"></i> LEADERBOARD
                         </a>
                     </li>
                 </ul>
             </nav>
 
             <!-- Mobile Genre Grid inside Drawer -->
-            <div class="pt-3 border-t border-neon-cyan/20">
-                <div class="font-arcade text-[9px] text-gray-400 mb-2 tracking-wider uppercase">EXPLORE BY GENRE</div>
-                <div class="grid grid-cols-3 gap-2 font-arcade text-[8px]">
-                    <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan hover:text-neon-dark transition-all flex flex-col items-center gap-1 text-center">
+            <div class="pt-3 border-t border-slate-800">
+                <div class="font-heading text-xs font-bold text-slate-400 mb-2 tracking-[0.18em] uppercase">EXPLORE BY GENRE</div>
+                <div class="grid grid-cols-3 gap-2 font-heading text-xs font-bold tracking-wider uppercase">
+                    <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-doom-emerald/40 text-doom-glow hover:bg-doom-emerald hover:text-doom-void transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-crosshairs text-sm" aria-hidden="true"></i>
                         <span>SHOOTER</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-neon-pink/40 text-neon-pink hover:bg-neon-pink hover:text-white transition-all flex flex-col items-center gap-1 text-center">
+                    <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-slate-600 text-slate-200 hover:bg-doom-emerald hover:text-doom-void transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-person-running text-sm" aria-hidden="true"></i>
                         <span>PLATFORMER</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-neon-yellow/40 text-neon-yellow hover:bg-neon-yellow hover:text-neon-dark transition-all flex flex-col items-center gap-1 text-center">
+                    <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-doom-amber/40 text-doom-amber hover:bg-doom-amber hover:text-doom-void transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-chess-rook text-sm" aria-hidden="true"></i>
                         <span>STRATEGY</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/brawler" onclick="selectGenreCategory('brawler', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-gray-700 text-gray-300 hover:border-neon-pink hover:text-neon-pink transition-all flex flex-col items-center gap-1 text-center">
+                    <a href="#catalog" data-genre-route="/games/brawler" onclick="selectGenreCategory('brawler', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-slate-700 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-hand-fist text-sm" aria-hidden="true"></i>
                         <span>BRAWLER</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/rpg" onclick="selectGenreCategory('rpg', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-gray-700 text-gray-300 hover:border-neon-cyan hover:text-neon-cyan transition-all flex flex-col items-center gap-1 text-center">
+                    <a href="#catalog" data-genre-route="/games/rpg" onclick="selectGenreCategory('rpg', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-slate-700 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
                         <span>RPG</span>
                     </a>
-                    <a href="#catalog" data-genre-route="/games/puzzler" onclick="selectGenreCategory('puzzler', event)" class="mobile-nav-link p-2 rounded bg-neon-card border border-gray-700 text-gray-300 hover:border-neon-yellow hover:text-neon-yellow transition-all flex flex-col items-center gap-1 text-center">
+                    <a href="#catalog" data-genre-route="/games/puzzler" onclick="selectGenreCategory('puzzler', event)" class="mobile-nav-link p-2 rounded bg-doom-panel border border-slate-700 text-slate-300 hover:border-doom-amber hover:text-doom-amber transition-all flex flex-col items-center gap-1 text-center">
                         <i class="fa-solid fa-cubes text-sm" aria-hidden="true"></i>
                         <span>PUZZLER</span>
                     </a>
                 </div>
             </div>
 
-            <div class="pt-2 border-t border-neon-cyan/20 space-y-3">
+            <div class="pt-2 border-t border-slate-800 space-y-3">
                 <!-- Mobile Auth Buttons -->
                 <div id="mobileAuthButtons" class="flex items-center gap-3 hidden">
-                    <button id="mobileLoginBtn" class="flex-1 font-arcade text-xs py-2.5 rounded bg-neon-cyan hover:bg-neon-cyan/80 text-neon-dark font-bold tracking-wider glow-cyan transition-all text-center">
+                    <button id="mobileLoginBtn" class="flex-1 font-heading text-xs py-2.5 marvel-bevel-sm bg-doom-panel border border-slate-600 text-white font-bold tracking-[0.14em] uppercase transition-all text-center">
                         LOGIN
                     </button>
-                    <button id="mobileRegisterBtn" class="flex-1 font-arcade text-xs py-2.5 rounded border-2 border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition-all text-center">
+                    <button id="mobileRegisterBtn" class="flex-1 font-heading text-xs py-2.5 marvel-bevel-sm border border-doom-emerald text-doom-glow hover:bg-doom-emerald/15 font-bold tracking-[0.14em] uppercase transition-all text-center">
                         REGISTER
                     </button>
                 </div>
                 <!-- Mobile User Info (shown when logged in) -->
-                <div id="mobileUserInfo" class="flex items-center justify-between gap-2 p-2.5 rounded bg-neon-card border border-neon-cyan/30 hidden">
+                <div id="mobileUserInfo" class="flex items-center justify-between gap-2 p-2.5 rounded bg-doom-panel border border-doom-emerald/40 hidden">
                     <div class="flex items-center gap-2 overflow-hidden">
-                        <i class="fa-solid fa-user text-neon-cyan text-xs" aria-hidden="true"></i>
-                        <span id="mobileUserEmail" class="text-xs text-neon-cyan truncate font-mono"></span>
+                        <i class="fa-solid fa-user text-doom-glow text-xs" aria-hidden="true"></i>
+                        <span id="mobileUserEmail" class="text-xs text-slate-200 truncate font-mono"></span>
                     </div>
                     <div class="flex items-center gap-1.5">
-                        <button id="mobileMyScoresBtn" class="font-arcade text-[9px] px-2.5 py-1.5 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan hover:bg-neon-cyan/30 transition-all flex-shrink-0">
+                        <button id="mobileMyScoresBtn" class="font-heading text-xs px-2.5 py-1 rounded bg-doom-emerald/20 border border-doom-emerald text-doom-glow font-bold tracking-wider uppercase flex-shrink-0">
                             SCORES
                         </button>
-                        <button id="mobileLogoutBtn" class="font-arcade text-[9px] px-2.5 py-1.5 rounded bg-neon-pink/20 border border-neon-pink text-neon-pink hover:bg-neon-pink/30 transition-all flex-shrink-0">
+                        <button id="mobileLogoutBtn" class="font-heading text-xs px-2.5 py-1 rounded bg-slate-800 border border-slate-600 text-slate-300 font-bold tracking-wider uppercase flex-shrink-0">
                             LOGOUT
                         </button>
                     </div>
                 </div>
-                <!-- Mobile Launch Arcade Button -->
-                <a href="#catalog" id="mobileLaunchArcadeBtn" class="block w-full text-center font-arcade text-xs py-3 rounded bg-neon-pink hover:bg-neon-pink/80 text-white font-bold tracking-wider glow-pink transition-all">
-                    <i class="fa-solid fa-gamepad mr-2" aria-hidden="true"></i> LAUNCH ARCADE
+                <!-- Mobile Launch Primary CTA -->
+                <a href="games/avengers-doomsday/index.html" id="mobileLaunchArcadeBtn" class="block w-full text-center font-heading text-sm py-3 marvel-bevel-sm bg-gradient-to-r from-doom-emerald to-emerald-400 text-doom-void font-extrabold tracking-[0.16em] uppercase glow-emerald transition-all">
+                    <i class="fa-solid fa-shield-halved mr-2" aria-hidden="true"></i> PLAY AVENGERS: DOOMSDAY
                 </a>
             </div>
         </div>
@@ -234,18 +263,18 @@
 
     <!-- Responsive Portal Shell: Collapsible Genre Sidebar + Main Content -->
     <div class="portal-shell flex-1">
-        <!-- Responsive Genre Side Menu with Animated Dropdowns (Coding2GO Pattern) -->
+        <!-- Responsive Genre Side Menu with Animated Dropdowns -->
         <nav id="sidebar" aria-label="Game Genre Sidebar Navigation">
             <ul>
                 <!-- Sidebar Brand Header & Collapse Toggle -->
                 <li class="sidebar-header-row">
                     <div class="sidebar-brand">
-                        <span class="w-7 h-7 rounded-md bg-gradient-to-br from-neon-cyan/25 to-neon-pink/25 border border-neon-cyan/60 flex items-center justify-center text-neon-cyan text-xs shadow-[0_0_10px_rgba(0,243,255,0.3)]" aria-hidden="true">
+                        <span class="w-7 h-7 marvel-bevel-sm bg-gradient-to-br from-doom-emerald/30 to-slate-900 border border-doom-emerald/60 flex items-center justify-center text-doom-glow text-xs shadow-[0_0_10px_rgba(16,185,129,0.28)]" aria-hidden="true">
                             <i class="fa-solid fa-layer-group"></i>
                         </span>
                         <div class="leading-tight">
-                            <span class="block font-arcade text-[10px] text-neon-cyan text-glow-cyan tracking-wider">GENRE VAULT</span>
-                            <span class="block font-mono text-[10px] text-gray-400">12 Retro Categories</span>
+                            <span class="block font-display font-bold text-[11px] text-doom-silver tracking-[0.14em]">MULTIVERSE VAULT</span>
+                            <span class="block font-mono text-[10px] text-slate-400">12 Arcade Sectors</span>
                         </div>
                     </div>
                     <button id="toggle-btn" type="button" onclick="toggleSidebar()" title="Collapse / Expand Genre Sidebar" aria-label="Toggle genre sidebar" aria-expanded="true">
@@ -256,7 +285,7 @@
                 <!-- Direct All Games Link -->
                 <li>
                     <a href="#catalog" data-genre="all" data-genre-route="/games/all" onclick="selectGenreCategory('all', event)" class="sidebar-link active" title="All Retro Classics (/games/all)">
-                        <i class="fa-solid fa-border-all sidebar-icon text-neon-cyan" aria-hidden="true"></i>
+                        <i class="fa-solid fa-border-all sidebar-icon text-doom-glow" aria-hidden="true"></i>
                         <span class="sidebar-label">All Games</span>
                         <span class="genre-count-badge" data-genre-count="all">8</span>
                     </a>
@@ -267,7 +296,7 @@
                 <!-- Core Genre 1: Shooter (/games/shooter) -->
                 <li>
                     <a href="#catalog" data-genre="shooter" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="sidebar-link" title="Shooter Games (/games/shooter)">
-                        <i class="fa-solid fa-crosshairs sidebar-icon text-neon-cyan genre-icon-shooter" aria-hidden="true"></i>
+                        <i class="fa-solid fa-crosshairs sidebar-icon text-doom-glow genre-icon-shooter" aria-hidden="true"></i>
                         <span class="sidebar-label">Shooter</span>
                         <span class="genre-count-badge" data-genre-count="shooter">2</span>
                     </a>
@@ -276,7 +305,7 @@
                 <!-- Core Genre 2: Platformer (/games/platformer) -->
                 <li>
                     <a href="#catalog" data-genre="platformer" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="sidebar-link" title="Platformer Games (/games/platformer)">
-                        <i class="fa-solid fa-person-running sidebar-icon text-neon-pink genre-icon-platformer" aria-hidden="true"></i>
+                        <i class="fa-solid fa-person-running sidebar-icon text-doom-silver genre-icon-platformer" aria-hidden="true"></i>
                         <span class="sidebar-label">Platformer</span>
                         <span class="genre-count-badge" data-genre-count="platformer">4</span>
                     </a>
@@ -285,18 +314,18 @@
                 <!-- Core Genre 3: Strategy (/games/strategy) -->
                 <li>
                     <a href="#catalog" data-genre="strategy" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="sidebar-link" title="Strategy Games (/games/strategy)">
-                        <i class="fa-solid fa-chess-rook sidebar-icon text-neon-yellow genre-icon-strategy" aria-hidden="true"></i>
+                        <i class="fa-solid fa-chess-rook sidebar-icon text-doom-amber genre-icon-strategy" aria-hidden="true"></i>
                         <span class="sidebar-label">Strategy</span>
                         <span class="genre-count-badge" data-genre-count="strategy">3</span>
                     </a>
                 </li>
 
-                <li class="sidebar-section-label" aria-hidden="true">More Genres</li>
+                <li class="sidebar-section-label" aria-hidden="true">More Sectors</li>
 
                 <!-- Animated Dropdown 1: Action & Arcade -->
                 <li>
                     <button type="button" onclick="toggleSubMenu(this)" class="dropdown-btn" title="Action &amp; Arcade Genres" aria-expanded="false" aria-controls="submenu-action-arcade">
-                        <i class="fa-solid fa-bolt sidebar-icon text-neon-pink" aria-hidden="true"></i>
+                        <i class="fa-solid fa-bolt sidebar-icon text-doom-glow" aria-hidden="true"></i>
                         <span class="sidebar-label">Action</span>
                         <i class="fa-solid fa-chevron-down sidebar-chevron" aria-hidden="true"></i>
                     </button>
@@ -305,21 +334,21 @@
                             <ul class="sub-menu-list">
                                 <li>
                                     <a href="#catalog" data-genre="arcade" data-genre-route="/games/arcade" onclick="selectGenreCategory('arcade', event)" class="sidebar-link" title="Arcade Classics (/games/arcade)">
-                                        <i class="fa-solid fa-gamepad sidebar-icon text-neon-cyan" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-gamepad sidebar-icon text-doom-glow" aria-hidden="true"></i>
                                         <span class="sidebar-label">Arcade</span>
                                         <span class="genre-count-badge" data-genre-count="arcade">8</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#catalog" data-genre="brawler" data-genre-route="/games/brawler" onclick="selectGenreCategory('brawler', event)" class="sidebar-link" title="Brawler / Beat 'Em Up (/games/brawler)">
-                                        <i class="fa-solid fa-hand-fist sidebar-icon text-neon-pink" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-hand-fist sidebar-icon text-doom-silver" aria-hidden="true"></i>
                                         <span class="sidebar-label">Brawler</span>
                                         <span class="genre-count-badge" data-genre-count="brawler">3</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#catalog" data-genre="action-adventure" data-genre-route="/games/action-adventure" onclick="selectGenreCategory('action-adventure', event)" class="sidebar-link" title="Action-Adventure (/games/action-adventure)">
-                                        <i class="fa-solid fa-fire-flame-curved sidebar-icon text-amber-400" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-fire-flame-curved sidebar-icon text-doom-amber" aria-hidden="true"></i>
                                         <span class="sidebar-label">Action-Adv</span>
                                         <span class="genre-count-badge" data-genre-count="action-adventure">4</span>
                                     </a>
@@ -332,7 +361,7 @@
                 <!-- Animated Dropdown 2: Quests & Puzzles -->
                 <li>
                     <button type="button" onclick="toggleSubMenu(this)" class="dropdown-btn" title="RPG, Adventure &amp; Puzzler Genres" aria-expanded="false" aria-controls="submenu-quests-puzzles">
-                        <i class="fa-solid fa-dragon sidebar-icon text-neon-purple" aria-hidden="true"></i>
+                        <i class="fa-solid fa-dragon sidebar-icon text-doom-steel" aria-hidden="true"></i>
                         <span class="sidebar-label">Quests</span>
                         <i class="fa-solid fa-chevron-down sidebar-chevron" aria-hidden="true"></i>
                     </button>
@@ -341,7 +370,7 @@
                             <ul class="sub-menu-list">
                                 <li>
                                     <a href="#catalog" data-genre="rpg" data-genre-route="/games/rpg" onclick="selectGenreCategory('rpg', event)" class="sidebar-link" title="RPG Games (/games/rpg)">
-                                        <i class="fa-solid fa-shield-halved sidebar-icon text-neon-cyan" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-shield-halved sidebar-icon text-doom-glow" aria-hidden="true"></i>
                                         <span class="sidebar-label">RPG</span>
                                         <span class="genre-count-badge" data-genre-count="rpg">1</span>
                                     </a>
@@ -355,7 +384,7 @@
                                 </li>
                                 <li>
                                     <a href="#catalog" data-genre="puzzler" data-genre-route="/games/puzzler" onclick="selectGenreCategory('puzzler', event)" class="sidebar-link" title="Puzzler Games (/games/puzzler)">
-                                        <i class="fa-solid fa-puzzle-piece sidebar-icon text-neon-yellow" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-puzzle-piece sidebar-icon text-doom-amber" aria-hidden="true"></i>
                                         <span class="sidebar-label">Puzzler</span>
                                         <span class="genre-count-badge" data-genre-count="puzzler">3</span>
                                     </a>
@@ -368,7 +397,7 @@
                 <!-- Animated Dropdown 3: Speed & Sim -->
                 <li>
                     <button type="button" onclick="toggleSubMenu(this)" class="dropdown-btn" title="Racing, Sports &amp; Simulation Genres" aria-expanded="false" aria-controls="submenu-speed-sim">
-                        <i class="fa-solid fa-flag-checkered sidebar-icon text-neon-yellow" aria-hidden="true"></i>
+                        <i class="fa-solid fa-flag-checkered sidebar-icon text-doom-amber" aria-hidden="true"></i>
                         <span class="sidebar-label">Sim &amp; Race</span>
                         <i class="fa-solid fa-chevron-down sidebar-chevron" aria-hidden="true"></i>
                     </button>
@@ -377,21 +406,21 @@
                             <ul class="sub-menu-list">
                                 <li>
                                     <a href="#catalog" data-genre="racing" data-genre-route="/games/racing" onclick="selectGenreCategory('racing', event)" class="sidebar-link" title="Racing Games (/games/racing)">
-                                        <i class="fa-solid fa-car-side sidebar-icon text-neon-pink" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-car-side sidebar-icon text-doom-steel" aria-hidden="true"></i>
                                         <span class="sidebar-label">Racing</span>
                                         <span class="genre-count-badge is-soon" data-genre-count="racing">SOON</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#catalog" data-genre="sports" data-genre-route="/games/sports" onclick="selectGenreCategory('sports', event)" class="sidebar-link" title="Sports Games (/games/sports)">
-                                        <i class="fa-solid fa-trophy sidebar-icon text-neon-yellow" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-trophy sidebar-icon text-doom-amber" aria-hidden="true"></i>
                                         <span class="sidebar-label">Sports</span>
                                         <span class="genre-count-badge is-soon" data-genre-count="sports">SOON</span>
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#catalog" data-genre="simulation" data-genre-route="/games/simulation" onclick="selectGenreCategory('simulation', event)" class="sidebar-link" title="Simulation Games (/games/simulation)">
-                                        <i class="fa-solid fa-sliders sidebar-icon text-neon-cyan" aria-hidden="true"></i>
+                                        <i class="fa-solid fa-sliders sidebar-icon text-doom-glow" aria-hidden="true"></i>
                                         <span class="sidebar-label">Simulation</span>
                                         <span class="genre-count-badge is-soon" data-genre-count="simulation">SOON</span>
                                     </a>
@@ -403,20 +432,20 @@
 
                 <!-- Featured Event Showcase Link -->
                 <li>
-                    <a href="#catalog" data-genre="featured" data-genre-route="/games/featured" onclick="selectGenreCategory('featured', event)" class="sidebar-link" title="November Cosmic Showcase (/games/featured)">
-                        <i class="fa-solid fa-meteor sidebar-icon text-neon-yellow" aria-hidden="true"></i>
-                        <span class="sidebar-label">Featured</span>
+                    <a href="#catalog" data-genre="featured" data-genre-route="/games/featured" onclick="selectGenreCategory('featured', event)" class="sidebar-link" title="Avengers: Doomsday Event Showcase (/games/featured)">
+                        <i class="fa-solid fa-shield-halved sidebar-icon text-doom-amber" aria-hidden="true"></i>
+                        <span class="sidebar-label">Doomsday</span>
                         <span class="genre-count-badge" data-genre-count="featured">6</span>
                     </a>
                 </li>
 
-                <!-- Compact Arcade Tip Footer (Desktop Expanded Only) -->
+                <!-- Compact Tactical Dossier Footer (Desktop Expanded Only) -->
                 <li class="sidebar-footer-tip">
-                    <div class="font-arcade text-[8px] text-neon-cyan mb-1 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-info text-neon-pink" aria-hidden="true"></i> QUICK NAV
+                    <div class="font-heading text-xs font-bold tracking-[0.14em] text-doom-glow uppercase mb-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved text-doom-amber" aria-hidden="true"></i> MULTIVERSE BRIEF
                     </div>
-                    <p class="text-[11px] text-gray-400 leading-snug font-sans">
-                        Pick any genre to filter the Games Vault instantly or collapse for icon mode.
+                    <p class="text-[11px] text-slate-400 leading-snug font-sans">
+                        Select any sector to filter the Vault instantly or collapse into icon rail mode.
                     </p>
                 </li>
             </ul>
@@ -427,328 +456,290 @@
             <!-- Main content wrapper -->
             <div id="main-content" class="flex-1">
 
-        <!-- Hero Banner -->
-        <section id="hero" class="relative pt-12 pb-20 md:py-28 synth-grid overflow-hidden border-b border-neon-purple/20">
-            <!-- Leonid Meteor Shower Animated Streaks -->
-            <div class="meteor-streak top-10 right-[15%] meteor-delay-1" aria-hidden="true"></div>
-            <div class="meteor-streak meteor-streak-gold top-24 right-[35%] meteor-delay-2" aria-hidden="true"></div>
-            <div class="meteor-streak top-6 right-[55%] meteor-delay-3" aria-hidden="true"></div>
-            <div class="meteor-streak meteor-streak-gold top-40 right-[8%] meteor-delay-4" aria-hidden="true"></div>
-
-            <!-- Cosmic Leonid Meteor Shower & Raiden Supersonic Interceptor Artwork -->
-            <div class="absolute -top-6 right-1/2 translate-x-1/2 md:translate-x-0 md:right-6 lg:right-14 w-80 h-80 sm:w-96 sm:h-96 md:w-[450px] md:h-[450px] pointer-events-none select-none z-0 opacity-85 md:opacity-95 animate-moon-float" aria-hidden="true">
-                <svg class="w-full h-full animate-rabbit-glow" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="November Leonid Meteor Shower and Raiden Supersonic Interceptor">
-                    <defs>
-                        <!-- Synthwave Cosmic Planet / Horizon Sun Gradient -->
-                        <radialGradient id="heroLunarGlow" cx="42%" cy="35%" r="62%">
-                            <stop offset="0%" stop-color="#fffef2" />
-                            <stop offset="28%" stop-color="#ffe600" />
-                            <stop offset="62%" stop-color="#ff007f" />
-                            <stop offset="88%" stop-color="#9d00ff" />
-                            <stop offset="100%" stop-color="#121225" />
-                        </radialGradient>
-
-                        <!-- Outer Celestial Aura -->
-                        <radialGradient id="heroAtmosphereAura" cx="50%" cy="50%" r="50%">
-                            <stop offset="40%" stop-color="#00f3ff" stop-opacity="0.32" />
-                            <stop offset="68%" stop-color="#ff007f" stop-opacity="0.22" />
-                            <stop offset="88%" stop-color="#9d00ff" stop-opacity="0.1" />
-                            <stop offset="100%" stop-color="#0a0a12" stop-opacity="0" />
-                        </radialGradient>
-
-                        <!-- Raiden Fighter Metallic Hull Gradient -->
-                        <linearGradient id="raidenHullGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff" />
-                            <stop offset="45%" stop-color="#e0f2fe" />
-                            <stop offset="80%" stop-color="#38bdf8" />
-                            <stop offset="100%" stop-color="#0284c7" />
-                        </linearGradient>
-
-                        <!-- Raiden Crimson/Pink Wing Accent -->
-                        <linearGradient id="raidenWingAccent" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#ff007f" />
-                            <stop offset="100%" stop-color="#9d00ff" />
-                        </linearGradient>
-
-                        <!-- Glow Filter -->
-                        <filter id="heroMoonGlow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feGaussianBlur stdDeviation="6" result="blur" />
-                            <feMerge>
-                                <feMergeNode in="blur" />
-                                <feMergeNode in="SourceGraphic" />
-                            </feMerge>
-                        </filter>
-
-                        <!-- Fighter Drop Shadow -->
-                        <filter id="heroRabbitShadow" x="-20%" y="-20%" width="140%" height="140%">
-                            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.6" />
-                        </filter>
-                    </defs>
-
-                    <!-- Outer Atmospheric Glow -->
-                    <circle cx="200" cy="200" r="190" fill="url(#heroAtmosphereAura)" />
-
-                    <!-- Tactical Radar Rings -->
-                    <circle cx="200" cy="200" r="162" stroke="rgba(0, 243, 255, 0.25)" stroke-width="1.5" stroke-dasharray="8 6" />
-                    <circle cx="200" cy="200" r="146" stroke="rgba(255, 0, 127, 0.25)" stroke-width="1" />
-
-                    <!-- Synthwave Cosmic Sun / Moon Disk -->
-                    <circle cx="200" cy="200" r="130" fill="url(#heroLunarGlow)" filter="url(#heroMoonGlow)" />
-
-                    <!-- Retro Synthwave Horizon Cutout Stripes -->
-                    <rect x="65" y="245" width="270" height="5" fill="#0a0a12" opacity="0.65" />
-                    <rect x="65" y="260" width="270" height="7" fill="#0a0a12" opacity="0.72" />
-                    <rect x="65" y="278" width="270" height="10" fill="#0a0a12" opacity="0.8" />
-                    <rect x="65" y="298" width="270" height="14" fill="#0a0a12" opacity="0.88" />
-
-                    <!-- Cosmic Synthwave Ribbon Rings & Leonid Meteor Trails -->
-                    <path d="M 45 235 Q 130 195 210 240 T 355 215" stroke="rgba(0, 243, 255, 0.5)" stroke-width="3" stroke-linecap="round" fill="none" />
-                    <path d="M 65 268 Q 170 238 250 272 T 370 250" stroke="rgba(255, 230, 0, 0.4)" stroke-width="2.5" stroke-linecap="round" fill="none" />
-
-                    <!-- SVG Leonid Meteors -->
-                    <g filter="url(#heroMoonGlow)">
-                        <line x1="330" y1="65" x2="255" y2="120" stroke="#00f3ff" stroke-width="3" stroke-linecap="round" />
-                        <circle cx="255" cy="120" r="4" fill="#ffffff" />
-                        <line x1="145" y1="55" x2="80" y2="105" stroke="#ffe600" stroke-width="2.5" stroke-linecap="round" />
-                        <circle cx="80" cy="105" r="3.5" fill="#ffffff" />
-                    </g>
-
-                    <!-- Twinkling Stardust & Sparkles -->
-                    <g fill="#ffffff">
-                        <polygon points="85,115 89,126 100,130 89,134 85,145 81,134 70,130 81,126" fill="#ffe600" opacity="0.9" />
-                        <polygon points="315,95 318,103 326,106 318,109 315,117 312,109 304,106 312,103" fill="#00f3ff" opacity="0.9" />
-                        <polygon points="330,290 332,296 338,298 332,300 330,306 328,300 322,298 328,296" fill="#ff007f" opacity="0.85" />
-                        <circle cx="110" cy="80" r="2.5" fill="#ffffff" opacity="0.85" />
-                        <circle cx="290" cy="315" r="3" fill="#ffe600" opacity="0.8" />
-                        <circle cx="65" cy="190" r="2" fill="#00f3ff" opacity="0.75" />
-                        <circle cx="340" cy="170" r="2.5" fill="#ffffff" opacity="0.7" />
-                    </g>
-
-                    <!-- Iconic Raiden Supersonic Interceptor Fighter -->
-                    <g id="heroRaidenInterceptor" class="animate-interceptor-flight" filter="url(#heroRabbitShadow)" transform="translate(200, 195) rotate(-28) translate(-200, -195)">
-                        <!-- Twin Plasma Laser Beams -->
-                        <line x1="178" y1="115" x2="178" y2="35" stroke="#00f3ff" stroke-width="4" stroke-linecap="round" filter="url(#heroMoonGlow)" />
-                        <line x1="222" y1="115" x2="222" y2="35" stroke="#00f3ff" stroke-width="4" stroke-linecap="round" filter="url(#heroMoonGlow)" />
-                        <line x1="152" y1="145" x2="132" y2="65" stroke="#ff007f" stroke-width="3" stroke-linecap="round" filter="url(#heroMoonGlow)" />
-                        <line x1="248" y1="145" x2="268" y2="65" stroke="#ff007f" stroke-width="3" stroke-linecap="round" filter="url(#heroMoonGlow)" />
-
-                        <!-- Twin Afterburner Plumes -->
-                        <polygon points="184,262 192,312 198,262" fill="#00f3ff" filter="url(#heroMoonGlow)" />
-                        <polygon points="202,262 208,312 216,262" fill="#00f3ff" filter="url(#heroMoonGlow)" />
-                        <polygon points="187,262 192,295 196,262" fill="#ffe600" />
-                        <polygon points="204,262 208,295 213,262" fill="#ffe600" />
-
-                        <!-- Swept Main Delta Wings -->
-                        <polygon points="200,138 112,226 124,244 182,228 200,245 218,228 276,244 288,226" fill="url(#raidenHullGrad)" stroke="#00f3ff" stroke-width="1.5" />
-
-                        <!-- Crimson Wing Squadron Stripes -->
-                        <polygon points="168,176 125,222 140,228 178,195" fill="url(#raidenWingAccent)" />
-                        <polygon points="232,176 275,222 260,228 222,195" fill="url(#raidenWingAccent)" />
-
-                        <!-- Forward Canards -->
-                        <polygon points="188,142 156,164 162,174 190,162" fill="#ff007f" />
-                        <polygon points="212,142 244,164 238,174 210,162" fill="#ff007f" />
-
-                        <!-- Central Supersonic Fuselage -->
-                        <polygon points="200,92 182,165 184,262 200,252 216,262 218,165" fill="url(#raidenHullGrad)" stroke="#ffffff" stroke-width="1.5" />
-
-                        <!-- Neon Cyan Cockpit Canopy -->
-                        <polygon points="200,126 191,164 200,192 209,164" fill="#00f3ff" stroke="#ffffff" stroke-width="1.2" filter="url(#heroMoonGlow)" />
-
-                        <!-- Twin Tail Stabilizers -->
-                        <polygon points="184,230 166,265 180,266 190,248" fill="#9d00ff" stroke="#00f3ff" stroke-width="1" />
-                        <polygon points="216,230 234,265 220,266 210,248" fill="#9d00ff" stroke="#00f3ff" stroke-width="1" />
-                    </g>
-                </svg>
+        <!-- =================================================================
+             AVENGERS: DOOMSDAY CINEMATIC SPLIT HERO BANNER (Marvel Editorial Style)
+             ================================================================= -->
+        <section id="hero" class="relative pt-10 pb-20 md:pt-16 md:pb-24 overflow-hidden doomsday-hero-slash border-b border-slate-800/80 bg-doom-void">
+            <!-- Full-Bleed Atmospheric Movie Backdrop -->
+            <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+                <img src="games/avengers-doomsday/cover.jpg" alt="" class="w-full h-full object-cover object-center opacity-25 scale-105 blur-[2px]">
+                <div class="absolute inset-0 bg-gradient-to-r from-[#05080b] via-[#05080b]/90 to-[#061813]/75"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#05080b] via-transparent to-[#05080b]/85"></div>
+                <div class="absolute inset-0 doom-grid opacity-70"></div>
+                <!-- Ambient Latverian Emerald & Yggdrasil Gold Radial Lighting -->
+                <div class="absolute -top-24 right-1/4 w-[28rem] h-[28rem] rounded-full bg-doom-emerald/15 blur-3xl"></div>
+                <div class="absolute bottom-0 left-1/5 w-[24rem] h-[24rem] rounded-full bg-doom-gold/10 blur-3xl"></div>
             </div>
 
-            <!-- Floating Cosmic & Cyber Accents -->
-            <div class="absolute top-8 left-4 sm:left-12 text-2xl sm:text-3xl opacity-80 animate-float-lantern pointer-events-none select-none" aria-hidden="true">☄️</div>
-            <div class="absolute top-20 right-4 sm:right-16 text-xl sm:text-2xl opacity-80 animate-float-lantern-delayed pointer-events-none select-none" aria-hidden="true">🚀</div>
+            <!-- Subtle Multiversal Incursion Streaks -->
+            <div class="incursion-streak top-14 right-[14%] streak-delay-1" aria-hidden="true"></div>
+            <div class="incursion-streak incursion-streak-gold top-32 right-[38%] streak-delay-2" aria-hidden="true"></div>
+            <div class="incursion-streak top-8 right-[56%] streak-delay-3" aria-hidden="true"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="text-center max-w-3xl mx-auto space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neon-cyan/15 border border-neon-cyan/70 text-neon-cyan font-arcade text-[10px] sm:text-xs mb-2 shadow-[0_0_15px_rgba(0,243,255,0.3)] animate-pulse">
-                        <span>☄️</span> <span>NOVEMBER LEONID METEOR SHOWER EVENT IS LIVE!</span> <span>🚀</span>
-                    </div>
-
-                    <h1 class="text-4xl sm:text-6xl font-heading font-extrabold uppercase tracking-tight text-white leading-none">
-                        Relive The Golden Age Of <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan via-neon-pink to-neon-yellow text-glow-pink">Arcade Gaming</span>
-                    </h1>
-
-                    <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
-                        Welcome to <strong class="text-neon-cyan">retrogames4.net</strong>! Scramble into our November <strong class="text-neon-yellow">Cyber-Autumn &amp; Leonid Meteor Shower</strong> showcase, pilot the Raiden supersonic fighter, and break global high scores right inside your browser.
-                    </p>
-
-                    <!-- Raiden November Feature Callout Card + Moon Rabbit Secondary Link -->
-                    <div class="max-w-2xl mx-auto bg-neon-card/90 backdrop-blur-md border-2 border-neon-cyan/70 rounded-2xl p-4 sm:p-5 shadow-[0_0_30px_rgba(0,243,255,0.22)] flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-gradient-to-br from-neon-cyan/30 via-neon-purple/30 to-neon-pink/30 border border-neon-cyan flex items-center justify-center flex-shrink-0 text-2xl sm:text-3xl shadow-[0_0_12px_rgba(0,243,255,0.6)]">
-                                🚀
-                            </div>
-                            <div>
-                                <div class="font-arcade text-[10px] sm:text-xs text-neon-cyan flex flex-wrap items-center gap-1.5">
-                                    <span>RAIDEN: COSMIC AIR-RAID</span>
-                                    <span class="px-1.5 py-0.5 rounded text-[8px] bg-neon-pink text-white font-bold shadow-[0_0_8px_rgba(255,0,127,0.8)]">NEW NOVEMBER FEATURE</span>
-                                </div>
-                                <div class="text-xs text-gray-300 mt-1">Pilot the supersonic interceptor through 8 explosive stages, upgrade plasma weapons &amp; conquer alien bosses!</div>
-                                <div class="mt-1.5 flex items-center gap-2 text-[10px] font-arcade text-neon-yellow">
-                                    <span>🌕 Also Featured:</span>
-                                    <a href="games/moon-festival/index.html" onclick="playRetroSound('click')" class="underline hover:text-white transition-colors">Moon Rabbit Defender &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-                        <a href="games/raiden/index.html" onclick="playRetroSound('click')" class="w-full sm:w-auto flex-shrink-0 px-4 py-3 rounded-lg bg-gradient-to-r from-neon-cyan to-neon-pink hover:from-cyan-300 hover:to-pink-500 text-neon-dark font-arcade text-[10px] font-bold tracking-wider transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(0,243,255,0.7)] flex items-center justify-center gap-1.5" aria-label="Play Raiden vertical shoot-em-up game">
-                            <span>⚡ SCRAMBLE NOW</span>
-                        </a>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-                        <a href="#arcade" onclick="playRetroSound('click')" class="hidden w-full sm:w-auto font-arcade text-xs px-8 py-4 rounded bg-neon-cyan text-neon-dark font-bold hover:bg-cyan-300 glow-cyan transition-all transform hover:scale-105">
-                            <i class="fa-solid fa-gamepad mr-2" aria-hidden="true"></i> LAUNCH ARCADE
-                        </a>
-                        <a href="#catalog" onclick="playRetroSound('click')" class="w-full sm:w-auto font-arcade text-xs px-8 py-4 rounded border-2 border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition-all">
-                            BROWSE VAULT
-                        </a>
-                    </div>
-
-                    <!-- Option 2: Visual Genre Category Card Grid for the Hero Section (GamesNostalgia Design) -->
-                    <div class="pt-8 max-w-4xl mx-auto text-left">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-                            <span class="font-arcade text-[10px] text-neon-cyan tracking-wider uppercase flex items-center gap-2">
-                                <i class="fa-solid fa-layer-group text-neon-pink" aria-hidden="true"></i> BROWSE BY RETRO GENRE
+                <!-- Marvel.com Editorial Two-Column Feature Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- Left Editorial Spotlight Column -->
+                    <div class="lg:col-span-7 space-y-6 text-left">
+                        <!-- Theatrical Release Eyebrow Strip -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 marvel-bevel-sm bg-doom-crimson text-white font-heading font-extrabold text-xs tracking-[0.18em] uppercase">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+                                IN THEATERS NOW
                             </span>
-                            <span class="font-mono text-xs text-gray-400">Select a category to filter the Games Vault &darr;</span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald/50 text-doom-glow font-heading font-bold text-xs tracking-[0.16em] uppercase">
+                                <i class="fa-solid fa-bolt text-doom-amber text-[10px]" aria-hidden="true"></i>
+                                DECEMBER 2026 MULTIVERSE EVENT
+                            </span>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" role="navigation" aria-label="Hero Visual Genre Category Grid">
-                            <!-- Genre Card 1: Shooter (/games/shooter) -->
-                            <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="genre-card group relative bg-neon-card/90 backdrop-blur-md rounded-xl p-4 border-2 border-neon-cyan/50 hover:border-neon-cyan shadow-[0_0_20px_rgba(0,243,255,0.15)] hover:shadow-[0_0_28px_rgba(0,243,255,0.45)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden">
-                                <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-neon-cyan/10 group-hover:bg-neon-cyan/25 blur-xl transition-all pointer-events-none"></div>
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="w-11 h-11 rounded-lg bg-neon-cyan/15 border border-neon-cyan/60 flex items-center justify-center text-neon-cyan text-xl shadow-[0_0_10px_rgba(0,243,255,0.3)]">
-                                        <i class="fa-solid fa-crosshairs genre-icon-shooter" aria-hidden="true"></i>
-                                    </div>
-                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neon-dark/90 border border-neon-cyan/40 text-neon-cyan">/games/shooter</span>
-                                </div>
-                                <div class="mt-3">
-                                    <h3 class="font-arcade text-xs sm:text-sm text-white group-hover:text-neon-cyan transition-colors flex items-center justify-between">
-                                        <span>SHOOTER</span>
-                                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
-                                    </h3>
-                                    <p class="text-xs text-gray-400 mt-1 leading-snug">Vertical air-raid shmups, cosmic blasters &amp; bullet-hell bosses.</p>
-                                </div>
-                                <div class="mt-3 pt-2 border-t border-gray-800 flex items-center justify-between text-[10px] font-mono text-neon-yellow">
-                                    <span>Raiden &bull; Moon Rabbit</span>
-                                    <span class="font-arcade text-[8px] text-neon-cyan">2 PLAYABLE</span>
-                                </div>
-                            </a>
 
-                            <!-- Genre Card 2: Platformer (/games/platformer) -->
-                            <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="genre-card group relative bg-neon-card/90 backdrop-blur-md rounded-xl p-4 border-2 border-neon-pink/50 hover:border-neon-pink shadow-[0_0_20px_rgba(255,0,127,0.15)] hover:shadow-[0_0_28px_rgba(255,0,127,0.45)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden">
-                                <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-neon-pink/10 group-hover:bg-neon-pink/25 blur-xl transition-all pointer-events-none"></div>
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="w-11 h-11 rounded-lg bg-neon-pink/15 border border-neon-pink/60 flex items-center justify-center text-neon-pink text-xl shadow-[0_0_10px_rgba(255,0,127,0.3)]">
-                                        <i class="fa-solid fa-person-running genre-icon-platformer" aria-hidden="true"></i>
-                                    </div>
-                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neon-dark/90 border border-neon-pink/40 text-neon-pink">/games/platformer</span>
-                                </div>
-                                <div class="mt-3">
-                                    <h3 class="font-arcade text-xs sm:text-sm text-white group-hover:text-neon-pink transition-colors flex items-center justify-between">
-                                        <span>PLATFORMER</span>
-                                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
-                                    </h3>
-                                    <p class="text-xs text-gray-400 mt-1 leading-snug">Side-scrolling street brawlers, jump-kick action &amp; arcade reflex runs.</p>
-                                </div>
-                                <div class="mt-3 pt-2 border-t border-gray-800 flex items-center justify-between text-[10px] font-mono text-neon-yellow">
-                                    <span>Avengers: Doomsday &bull; K-Pop Demon Hunters</span>
-                                    <span class="font-arcade text-[8px] text-neon-pink">4 PLAYABLE</span>
-                                </div>
-                            </a>
+                        <!-- Monumental Metallic Doomsday Display Title -->
+                        <div class="space-y-2">
+                            <p class="font-heading font-bold text-xs sm:text-sm tracking-[0.32em] uppercase text-doom-steel">
+                                RETROGAMES4.NET PRESENTS THE MULTIVERSE ARCADE VAULT
+                            </p>
+                            <h1 class="font-display font-black uppercase tracking-[0.06em] leading-[0.95]">
+                                <span class="block text-4xl sm:text-5xl xl:text-6xl metallic-steel-text">AVENGERS:</span>
+                                <span class="block text-5xl sm:text-6xl xl:text-7xl metallic-doom-text mt-1">DOOMSDAY</span>
+                            </h1>
+                        </div>
 
-                            <!-- Genre Card 3: Strategy (/games/strategy) -->
-                            <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="genre-card group relative bg-neon-card/90 backdrop-blur-md rounded-xl p-4 border-2 border-neon-yellow/50 hover:border-neon-yellow shadow-[0_0_20px_rgba(255,230,0,0.15)] hover:shadow-[0_0_28px_rgba(255,230,0,0.45)] transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden">
-                                <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-neon-yellow/10 group-hover:bg-neon-yellow/25 blur-xl transition-all pointer-events-none"></div>
-                                <div class="flex items-start justify-between gap-3">
-                                    <div class="w-11 h-11 rounded-lg bg-neon-yellow/15 border border-neon-yellow/60 flex items-center justify-center text-neon-yellow text-xl shadow-[0_0_10px_rgba(255,230,0,0.3)]">
-                                        <i class="fa-solid fa-chess-rook genre-icon-strategy" aria-hidden="true"></i>
-                                    </div>
-                                    <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-neon-dark/90 border border-neon-yellow/40 text-neon-yellow">/games/strategy</span>
-                                </div>
-                                <div class="mt-3">
-                                    <h3 class="font-arcade text-xs sm:text-sm text-white group-hover:text-neon-yellow transition-colors flex items-center justify-between">
-                                        <span>STRATEGY</span>
-                                        <i class="fa-solid fa-arrow-right text-[10px] opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
-                                    </h3>
-                                    <p class="text-xs text-gray-400 mt-1 leading-snug">Turn-based math shield tactics, polyomino planning &amp; labyrinth puzzles.</p>
-                                </div>
-                                <div class="mt-3 pt-2 border-t border-gray-800 flex items-center justify-between text-[10px] font-mono text-neon-yellow">
-                                    <span>LCM Hero &bull; Block Stacker</span>
-                                    <span class="font-arcade text-[8px] text-neon-yellow">3 PLAYABLE</span>
-                                </div>
+                        <!-- Editorial Lead Synopsis -->
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed font-normal">
+                            Reality is colliding. To celebrate the theatrical release of <strong class="text-white">Avengers: Doomsday</strong>, <strong class="text-doom-glow">retrogames4.net</strong> enters Latverian takeover mode — battle across four fractured realities in our flagship 16-bit beat 'em up, or explore our full vault of browser-ready retro cabinets.
+                        </p>
+
+                        <!-- Primary Chamfered Marvel CTAs -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                            <a href="games/avengers-doomsday/index.html" onclick="playRetroSound('click')" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 marvel-bevel bg-gradient-to-r from-doom-emerald via-emerald-400 to-doom-amber hover:from-emerald-300 hover:to-amber-300 text-doom-void font-heading font-extrabold text-sm sm:text-base tracking-[0.18em] uppercase glow-emerald transition-all transform hover:-translate-y-0.5">
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                <span>PLAY DOOMSDAY NOW</span>
+                            </a>
+                            <a href="#catalog" onclick="playRetroSound('click')" class="inline-flex items-center justify-center gap-2 px-7 py-4 marvel-bevel bg-doom-panel/90 border border-slate-500/70 hover:border-doom-glow text-slate-100 hover:text-doom-glow font-heading font-bold text-sm sm:text-base tracking-[0.18em] uppercase transition-all">
+                                <i class="fa-solid fa-layer-group text-doom-glow text-xs" aria-hidden="true"></i>
+                                <span>EXPLORE GAMES VAULT</span>
+                            </a>
+                            <a href="#arcade" onclick="playRetroSound('click')" class="hidden inline-flex items-center justify-center gap-2 px-6 py-4 marvel-bevel bg-doom-panel text-doom-glow font-heading font-bold text-sm tracking-[0.16em] uppercase">
+                                <i class="fa-solid fa-gamepad" aria-hidden="true"></i> LAUNCH ARCADE
                             </a>
                         </div>
 
-                        <!-- Extended GamesNostalgia Genre Directory Pills -->
-                        <div class="mt-4 pt-3 border-t border-neon-purple/25 flex flex-wrap items-center justify-center gap-2 font-arcade text-[9px]">
-                            <span class="text-gray-400 mr-1">MORE GENRES:</span>
-                            <a href="#catalog" data-genre-route="/games/arcade" onclick="selectGenreCategory('arcade', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-cyan hover:text-neon-cyan transition-all flex items-center gap-1" title="/games/arcade">
-                                <i class="fa-solid fa-gamepad text-neon-cyan" aria-hidden="true"></i> ARCADE
+                        <!-- Tactical Mission Dossier Metadata Strip (Marvel Article Fact Grid Style) -->
+                        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800/90 max-w-xl">
+                            <div class="pl-3 border-l-2 border-doom-emerald">
+                                <div class="font-display font-black text-xl sm:text-2xl text-white">4</div>
+                                <div class="font-heading font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-slate-400">Colliding Realities</div>
+                            </div>
+                            <div class="pl-3 border-l-2 border-doom-steel">
+                                <div class="font-display font-black text-xl sm:text-2xl text-doom-glow">4</div>
+                                <div class="font-heading font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-slate-400">Playable Heroes</div>
+                            </div>
+                            <div class="pl-3 border-l-2 border-doom-amber">
+                                <div class="font-display font-black text-xl sm:text-2xl text-doom-amber">8</div>
+                                <div class="font-heading font-bold text-[11px] sm:text-xs tracking-[0.14em] uppercase text-slate-400">Vault Cabinets</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Framed Theatrical Key Art Spotlight Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative doom-panel-emerald marvel-bevel-lg overflow-hidden animate-doom-aura group">
+                            <!-- Top Forged-Steel Accent Bar -->
+                            <div class="h-1 w-full bg-gradient-to-r from-doom-emerald via-doom-amber to-doom-steel"></div>
+
+                            <!-- Key Art Poster Frame -->
+                            <div class="relative aspect-[16/10] bg-doom-void overflow-hidden">
+                                <img src="games/avengers-doomsday/cover.jpg" alt="Avengers: Doomsday — Doctor Doom and Yggdrasil Multiverse Key Art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#080e12] via-transparent to-black/40"></div>
+
+                                <!-- Top Floating Status Tags -->
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 marvel-bevel-sm bg-doom-void/90 border border-doom-emerald/70 text-doom-glow font-arcade text-[8px] tracking-wider">
+                                        SYSTEM 16B // PLAYABLE
+                                    </span>
+                                    <span class="px-2.5 py-1 marvel-bevel-sm bg-doom-amber text-doom-void font-heading font-extrabold text-[11px] tracking-[0.14em] uppercase">
+                                        ★ 5.0 FEATURED
+                                    </span>
+                                </div>
+
+                                <!-- Bottom Overlay Emblem & Tagline -->
+                                <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+                                    <div>
+                                        <div class="font-heading font-bold text-[11px] tracking-[0.2em] text-doom-amber uppercase">
+                                            NEW MASK. SAME TASK.
+                                        </div>
+                                        <div class="font-display font-black text-lg sm:text-xl text-white tracking-wider">
+                                            GOD EMPEROR DOOM
+                                        </div>
+                                    </div>
+                                    <div class="w-10 h-10 marvel-bevel-sm bg-doom-void/90 border border-doom-glow/60 flex items-center justify-center text-doom-glow animate-doom-float flex-shrink-0">
+                                        <span class="font-display font-black text-lg">A</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Dossier Details & Instant Launch -->
+                            <div class="p-4 sm:p-5 space-y-3.5 bg-gradient-to-b from-[#0b1318] to-[#070c10]">
+                                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-heading font-bold tracking-[0.1em] uppercase">
+                                    <span class="px-2 py-0.5 bg-slate-800/90 border border-slate-700 text-slate-200">CAPTAIN AMERICA</span>
+                                    <span class="px-2 py-0.5 bg-slate-800/90 border border-slate-700 text-slate-200">SHANG-CHI</span>
+                                    <span class="px-2 py-0.5 bg-slate-800/90 border border-slate-700 text-slate-200">THE THING</span>
+                                    <span class="px-2 py-0.5 bg-slate-800/90 border border-slate-700 text-slate-200">CYCLOPS</span>
+                                </div>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Confront Doctor Doom across New York Incursion, X-Mansion Ruins, Latverian Citadel, and Yggdrasil with tiered Magic ultimates &amp; rideable mounts.
+                                </p>
+                                <div class="flex items-center justify-between gap-3 pt-1">
+                                    <span class="font-mono text-[11px] text-doom-steel">
+                                        <i class="fa-solid fa-keyboard text-doom-glow mr-1" aria-hidden="true"></i> Arrows + Z / X / C
+                                    </span>
+                                    <a href="games/avengers-doomsday/index.html" onclick="playRetroSound('click')" class="px-4 py-2 marvel-bevel-sm bg-doom-emerald hover:bg-doom-glow text-doom-void font-heading font-extrabold text-xs tracking-[0.16em] uppercase transition-all flex items-center gap-1.5">
+                                        <span>LAUNCH</span>
+                                        <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tactical Multiverse Genre Dossier Grid (Clean Marvel Modular Cards) -->
+                <div class="mt-12 pt-8 border-t border-slate-800/80">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="marvel-section-bar">
+                            <span class="font-heading font-bold text-sm sm:text-base tracking-[0.18em] uppercase text-white">
+                                MULTIVERSE GENRE SECTORS
+                            </span>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400">Select a tactical sector to filter the Games Vault &darr;</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" role="navigation" aria-label="Hero Visual Genre Category Grid">
+                        <!-- Genre Card 1: Shooter (/games/shooter) -->
+                        <a href="#catalog" data-genre-route="/games/shooter" onclick="selectGenreCategory('shooter', event)" class="genre-card group relative doom-panel marvel-bevel-sm p-4 border-t-2 border-t-doom-emerald hover:border-doom-glow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-doom-emerald/10 group-hover:bg-doom-emerald/20 blur-xl transition-all pointer-events-none"></div>
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="w-10 h-10 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald/60 flex items-center justify-center text-doom-glow text-lg">
+                                    <i class="fa-solid fa-crosshairs genre-icon-shooter" aria-hidden="true"></i>
+                                </div>
+                                <span class="font-mono text-[10px] px-2 py-0.5 bg-doom-void/90 border border-slate-700 text-doom-glow">/games/shooter</span>
+                            </div>
+                            <div class="mt-3">
+                                <h3 class="font-heading text-lg font-bold tracking-[0.12em] uppercase text-white group-hover:text-doom-glow transition-colors flex items-center justify-between">
+                                    <span>SHOOTER</span>
+                                    <i class="fa-solid fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1 leading-snug">Vertical air-raid shmups, cosmic blasters &amp; bullet-hell bosses.</p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-300">
+                                <span>Raiden &bull; Moon Rabbit</span>
+                                <span class="font-heading font-bold text-xs tracking-wider text-doom-glow">2 PLAYABLE</span>
+                            </div>
+                        </a>
+
+                        <!-- Genre Card 2: Platformer (/games/platformer) -->
+                        <a href="#catalog" data-genre-route="/games/platformer" onclick="selectGenreCategory('platformer', event)" class="genre-card group relative doom-panel marvel-bevel-sm p-4 border-t-2 border-t-doom-silver hover:border-doom-glow transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-slate-300/10 group-hover:bg-doom-emerald/20 blur-xl transition-all pointer-events-none"></div>
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="w-10 h-10 marvel-bevel-sm bg-slate-700/40 border border-slate-500/70 flex items-center justify-center text-doom-silver text-lg">
+                                    <i class="fa-solid fa-person-running genre-icon-platformer" aria-hidden="true"></i>
+                                </div>
+                                <span class="font-mono text-[10px] px-2 py-0.5 bg-doom-void/90 border border-slate-700 text-doom-silver">/games/platformer</span>
+                            </div>
+                            <div class="mt-3">
+                                <h3 class="font-heading text-lg font-bold tracking-[0.12em] uppercase text-white group-hover:text-doom-glow transition-colors flex items-center justify-between">
+                                    <span>PLATFORMER</span>
+                                    <i class="fa-solid fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1 leading-snug">Multiverse beat 'em ups, street brawlers &amp; side-scrolling action.</p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-300">
+                                <span>Avengers: Doomsday &bull; HUNTRIX</span>
+                                <span class="font-heading font-bold text-xs tracking-wider text-doom-silver">4 PLAYABLE</span>
+                            </div>
+                        </a>
+
+                        <!-- Genre Card 3: Strategy (/games/strategy) -->
+                        <a href="#catalog" data-genre-route="/games/strategy" onclick="selectGenreCategory('strategy', event)" class="genre-card group relative doom-panel marvel-bevel-sm p-4 border-t-2 border-t-doom-amber hover:border-doom-amber transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-28 h-28 rounded-full bg-doom-amber/10 group-hover:bg-doom-amber/20 blur-xl transition-all pointer-events-none"></div>
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="w-10 h-10 marvel-bevel-sm bg-doom-amber/15 border border-doom-amber/60 flex items-center justify-center text-doom-amber text-lg">
+                                    <i class="fa-solid fa-chess-rook genre-icon-strategy" aria-hidden="true"></i>
+                                </div>
+                                <span class="font-mono text-[10px] px-2 py-0.5 bg-doom-void/90 border border-slate-700 text-doom-amber">/games/strategy</span>
+                            </div>
+                            <div class="mt-3">
+                                <h3 class="font-heading text-lg font-bold tracking-[0.12em] uppercase text-white group-hover:text-doom-amber transition-colors flex items-center justify-between">
+                                    <span>STRATEGY</span>
+                                    <i class="fa-solid fa-arrow-right text-xs opacity-70 group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-1 leading-snug">Turn-based shield tactics, polyomino planning &amp; labyrinth puzzles.</p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono text-slate-300">
+                                <span>LCM Hero &bull; Block Stacker</span>
+                                <span class="font-heading font-bold text-xs tracking-wider text-doom-amber">3 PLAYABLE</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Extended Genre Directory Strip -->
+                    <div class="mt-4 pt-3 flex flex-wrap items-center justify-start sm:justify-between gap-2 font-heading font-bold text-xs tracking-[0.12em] uppercase">
+                        <span class="text-slate-500">MORE SECTORS:</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a href="#catalog" data-genre-route="/games/arcade" onclick="selectGenreCategory('arcade', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex items-center gap-1.5" title="/games/arcade">
+                                <i class="fa-solid fa-gamepad text-doom-glow text-[10px]" aria-hidden="true"></i> ARCADE
                             </a>
-                            <a href="#catalog" data-genre-route="/games/brawler" onclick="selectGenreCategory('brawler', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-pink hover:text-neon-pink transition-all flex items-center gap-1" title="/games/brawler">
-                                <i class="fa-solid fa-hand-fist text-neon-pink" aria-hidden="true"></i> BRAWLER
+                            <a href="#catalog" data-genre-route="/games/brawler" onclick="selectGenreCategory('brawler', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex items-center gap-1.5" title="/games/brawler">
+                                <i class="fa-solid fa-hand-fist text-doom-silver text-[10px]" aria-hidden="true"></i> BRAWLER
                             </a>
-                            <a href="#catalog" data-genre-route="/games/rpg" onclick="selectGenreCategory('rpg', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-yellow hover:text-neon-yellow transition-all flex items-center gap-1" title="/games/rpg">
-                                <i class="fa-solid fa-dragon text-neon-yellow" aria-hidden="true"></i> RPG
+                            <a href="#catalog" data-genre-route="/games/rpg" onclick="selectGenreCategory('rpg', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-amber hover:text-doom-amber transition-all flex items-center gap-1.5" title="/games/rpg">
+                                <i class="fa-solid fa-dragon text-doom-amber text-[10px]" aria-hidden="true"></i> RPG
                             </a>
-                            <a href="#catalog" data-genre-route="/games/adventure" onclick="selectGenreCategory('adventure', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-cyan hover:text-neon-cyan transition-all flex items-center gap-1" title="/games/adventure">
-                                <i class="fa-solid fa-compass text-neon-cyan" aria-hidden="true"></i> ADVENTURE
+                            <a href="#catalog" data-genre-route="/games/adventure" onclick="selectGenreCategory('adventure', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex items-center gap-1.5" title="/games/adventure">
+                                <i class="fa-solid fa-compass text-doom-glow text-[10px]" aria-hidden="true"></i> ADVENTURE
                             </a>
-                            <a href="#catalog" data-genre-route="/games/action-adventure" onclick="selectGenreCategory('action-adventure', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-pink hover:text-neon-pink transition-all flex items-center gap-1" title="/games/action-adventure">
-                                <i class="fa-solid fa-bolt text-neon-pink" aria-hidden="true"></i> ACTION-ADVENTURE
+                            <a href="#catalog" data-genre-route="/games/action-adventure" onclick="selectGenreCategory('action-adventure', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-emerald hover:text-doom-glow transition-all flex items-center gap-1.5" title="/games/action-adventure">
+                                <i class="fa-solid fa-bolt text-doom-silver text-[10px]" aria-hidden="true"></i> ACTION-ADVENTURE
                             </a>
-                            <a href="#catalog" data-genre-route="/games/puzzler" onclick="selectGenreCategory('puzzler', event)" class="px-2.5 py-1 rounded bg-neon-card/80 border border-gray-700 text-gray-300 hover:border-neon-yellow hover:text-neon-yellow transition-all flex items-center gap-1" title="/games/puzzler">
-                                <i class="fa-solid fa-puzzle-piece text-neon-yellow" aria-hidden="true"></i> PUZZLER
+                            <a href="#catalog" data-genre-route="/games/puzzler" onclick="selectGenreCategory('puzzler', event)" class="px-3 py-1 bg-doom-panel border border-slate-700/80 text-slate-300 hover:border-doom-amber hover:text-doom-amber transition-all flex items-center gap-1.5" title="/games/puzzler">
+                                <i class="fa-solid fa-puzzle-piece text-doom-amber text-[10px]" aria-hidden="true"></i> PUZZLER
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Background Lighting Blobs -->
-            <div class="absolute top-1/2 left-1/4 w-72 h-72 bg-neon-pink/20 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-neon-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
         </section>
 
         <!-- Interactive Canvas Game Section (Hidden) -->
-        <section id="arcade" class="hidden py-16 bg-neon-dark/90 relative border-b border-neon-cyan/20" aria-hidden="true">
+        <section id="arcade" class="hidden py-16 bg-doom-charcoal relative border-b border-slate-800" aria-hidden="true">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between mb-6 gap-4">
-                    <div>
-                        <h2 id="arcadeCabinetTitle" class="text-3xl font-heading font-bold text-white tracking-wide">
-                            <i class="fa-solid fa-gamepad text-neon-pink mr-2" aria-hidden="true"></i> INTERACTIVE ARCADE CABINET
+                    <div class="marvel-section-bar">
+                        <h2 id="arcadeCabinetTitle" class="text-3xl font-display font-bold text-white tracking-wider uppercase">
+                            <i class="fa-solid fa-gamepad text-doom-glow mr-2" aria-hidden="true"></i> INTERACTIVE ARCADE CABINET
                         </h2>
-                        <p id="arcadeCabinetSubtitle" class="text-sm text-gray-400">Switch between embedded mini-games below or use Left/Right arrows &amp; WASD to play!</p>
+                        <p id="arcadeCabinetSubtitle" class="text-sm text-slate-400">Switch between embedded mini-games below or use Left/Right arrows &amp; WASD to play!</p>
                     </div>
 
                     <!-- In-Cabinet Game Switcher & HUD Controls -->
                     <div class="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto justify-between lg:justify-end">
-                        <div class="inline-flex items-center rounded-lg bg-neon-card p-1 border border-neon-cyan/40" role="group" aria-label="In-Cabinet Game Switcher">
-                            <button id="cabinetBreakoutBtn" onclick="switchArcadeCabinet('breakout')" class="font-arcade text-[9px] sm:text-[10px] px-3 py-1.5 rounded bg-neon-cyan text-neon-dark font-bold transition-all" aria-label="Switch cabinet to Retro Breakout">
+                        <div class="inline-flex items-center rounded bg-doom-panel p-1 border border-doom-emerald/40" role="group" aria-label="In-Cabinet Game Switcher">
+                            <button id="cabinetBreakoutBtn" onclick="switchArcadeCabinet('breakout')" class="font-arcade text-[9px] sm:text-[10px] px-3 py-1.5 rounded bg-doom-emerald text-doom-void font-bold transition-all" aria-label="Switch cabinet to Retro Breakout">
                                 <i class="fa-solid fa-table-tennis-paddle-ball mr-1" aria-hidden="true"></i> BREAKOUT
                             </button>
-                            <button id="cabinetCyberMazeBtn" onclick="switchArcadeCabinet('cyber-maze')" class="font-arcade text-[9px] sm:text-[10px] px-3 py-1.5 rounded text-gray-300 hover:text-neon-cyan transition-all" aria-label="Switch cabinet to Cyber Maze">
+                            <button id="cabinetCyberMazeBtn" onclick="switchArcadeCabinet('cyber-maze')" class="font-arcade text-[9px] sm:text-[10px] px-3 py-1.5 rounded text-slate-300 hover:text-doom-glow transition-all" aria-label="Switch cabinet to Cyber Maze">
                                 <i class="fa-solid fa-ghost mr-1" aria-hidden="true"></i> CYBER MAZE
                             </button>
                         </div>
 
                         <div class="flex items-center gap-2 sm:gap-3">
-                            <div class="bg-neon-card px-3.5 py-2 rounded border border-neon-pink/40 font-arcade text-xs text-neon-yellow">
+                            <div class="bg-doom-panel px-3.5 py-2 rounded border border-doom-amber/40 font-arcade text-xs text-doom-amber">
                                 SCORE: <span id="gameScore" aria-label="Game score">0000</span>
                             </div>
-                            <button id="startBtn" class="font-arcade text-xs px-3.5 py-2 bg-neon-pink text-white rounded hover:bg-neon-pink/80 glow-pink transition-all" aria-label="Restart game">
+                            <button id="startBtn" class="font-arcade text-xs px-3.5 py-2 bg-doom-emerald text-doom-void font-bold rounded hover:bg-doom-glow glow-emerald transition-all" aria-label="Restart game">
                                 RESTART
                             </button>
-                            <button id="fullscreenBtn" onclick="toggleGameFullscreen()" class="font-arcade text-xs px-3 py-2 bg-neon-card border border-neon-cyan/60 text-neon-cyan rounded hover:bg-neon-cyan hover:text-neon-dark transition-all" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+                            <button id="fullscreenBtn" onclick="toggleGameFullscreen()" class="font-arcade text-xs px-3 py-2 bg-doom-panel border border-doom-emerald/60 text-doom-glow rounded hover:bg-doom-emerald hover:text-doom-void transition-all" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
                                 <i id="fullscreenIcon" class="fa-solid fa-expand" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -756,28 +747,28 @@
                 </div>
 
                 <!-- Game Canvas Container -->
-                <div class="relative w-full max-w-4xl mx-auto aspect-[16/9] bg-black rounded-xl overflow-hidden border-2 border-neon-cyan glow-cyan flex flex-col items-center justify-center">
+                <div class="relative w-full max-w-4xl mx-auto aspect-[16/9] bg-black rounded overflow-hidden border-2 border-doom-emerald glow-emerald flex flex-col items-center justify-center">
                     <canvas id="arcadeCanvas" class="w-full h-full block bg-black" aria-label="Arcade cabinet game canvas"></canvas>
 
                     <!-- Onscreen Touch Controls for Mobile -->
                     <div class="absolute bottom-4 left-4 right-4 flex justify-between md:hidden pointer-events-none">
-                        <button id="btnLeft" class="pointer-events-auto bg-neon-card/80 border border-neon-cyan text-neon-cyan w-16 h-16 rounded-full flex items-center justify-center text-xl active:bg-neon-cyan active:text-black" aria-label="Move left">
+                        <button id="btnLeft" class="pointer-events-auto bg-doom-panel/80 border border-doom-emerald text-doom-glow w-16 h-16 rounded-full flex items-center justify-center text-xl active:bg-doom-emerald active:text-black" aria-label="Move left">
                             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                         </button>
-                        <button id="btnRight" class="pointer-events-auto bg-neon-card/80 border border-neon-cyan text-neon-cyan w-16 h-16 rounded-full flex items-center justify-center text-xl active:bg-neon-cyan active:text-black" aria-label="Move right">
+                        <button id="btnRight" class="pointer-events-auto bg-doom-panel/80 border border-doom-emerald text-doom-glow w-16 h-16 rounded-full flex items-center justify-center text-xl active:bg-doom-emerald active:text-black" aria-label="Move right">
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </button>
                     </div>
 
                     <!-- Overlay message when game is stopped/ended -->
                     <div id="gameOverlay" class="absolute inset-0 bg-black/85 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                        <h3 id="overlayTitle" class="font-arcade text-xl sm:text-2xl text-neon-pink">READY PLAYER ONE?</h3>
-                        <p id="overlaySub" class="text-gray-300 text-sm max-w-md">Choose an in-cabinet arcade classic below to start playing immediately.</p>
+                        <h3 id="overlayTitle" class="font-arcade text-xl sm:text-2xl text-doom-glow">READY PLAYER ONE?</h3>
+                        <p id="overlaySub" class="text-slate-300 text-sm max-w-md">Choose an in-cabinet arcade classic below to start playing immediately.</p>
                         <div class="flex flex-wrap items-center justify-center gap-3">
-                            <button onclick="startGame()" class="font-arcade text-xs px-6 py-3 bg-neon-cyan text-neon-dark font-bold rounded glow-cyan hover:scale-105 transition-transform" aria-label="Start Retro Breakout">
+                            <button onclick="startGame()" class="font-arcade text-xs px-6 py-3 bg-doom-emerald text-doom-void font-bold rounded glow-emerald hover:scale-105 transition-transform" aria-label="Start Retro Breakout">
                                 START BREAKOUT
                             </button>
-                            <button onclick="startCyberMazeGame()" class="font-arcade text-xs px-5 py-3 bg-neon-card border border-neon-pink text-neon-pink font-bold rounded hover:bg-neon-pink hover:text-white transition-all" aria-label="Start Cyber Maze">
+                            <button onclick="startCyberMazeGame()" class="font-arcade text-xs px-5 py-3 bg-doom-panel border border-doom-amber text-doom-amber font-bold rounded hover:bg-doom-amber hover:text-doom-void transition-all" aria-label="Start Cyber Maze">
                                 PLAY CYBER MAZE
                             </button>
                         </div>
@@ -786,121 +777,146 @@
             </div>
         </section>
 
-        <!-- Games Catalog Grid -->
-        <section id="catalog" class="py-16 bg-neon-dark synth-grid">
+        <!-- =================================================================
+             GAMES VAULT CATALOG SECTION (Marvel Editorial Grid Style)
+             ================================================================= -->
+        <section id="catalog" class="py-16 bg-doom-void doom-grid">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-2xl mx-auto mb-12">
-                    <h2 class="text-3xl font-heading font-bold text-white tracking-wide uppercase">
-                        GAMES VAULT &amp; NOVEMBER SHOWCASE
-                    </h2>
-                    <div class="w-20 h-1 bg-neon-pink mx-auto my-3 rounded-full"></div>
-                    <p class="text-gray-400 text-sm">Explore our expanding vault of playable pixel-perfect retro titles.</p>
+                <!-- Left-Aligned Editorial Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-slate-800">
+                    <div class="marvel-section-bar">
+                        <p class="font-heading font-bold text-xs tracking-[0.26em] text-doom-glow uppercase">
+                            MULTIVERSE ARCHIVE // PLAYABLE IN BROWSER
+                        </p>
+                        <h2 class="text-3xl sm:text-4xl font-display font-black text-white tracking-[0.06em] uppercase mt-1">
+                            GAMES VAULT &amp; DOOMSDAY SHOWCASE
+                        </h2>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-md md:text-right">
+                        Instant-play 16-bit beat 'em ups, shmups, and retro arcade cabinets — anchored by the official <span class="text-doom-glow font-semibold">Avengers: Doomsday</span> release event.
+                    </p>
                 </div>
 
-                <!-- Filter Buttons -->
-                <div class="flex flex-wrap justify-center gap-2 mb-4 font-arcade text-[10px]">
-                    <button id="vaultFilter-all" onclick="filterVault('all', this)" class="vault-filter-btn px-4 py-2 rounded bg-neon-pink text-white font-bold" aria-label="Show all games">
+                <!-- Filter Buttons (Marvel Angular Tactical Bar) -->
+                <div class="flex flex-wrap items-center gap-2 mb-4 font-heading font-bold text-xs tracking-[0.14em] uppercase">
+                    <button id="vaultFilter-all" onclick="filterVault('all', this)" class="vault-filter-btn px-4 py-2 marvel-bevel-sm bg-doom-emerald text-doom-void font-extrabold transition-all" aria-label="Show all games">
                         ALL
                     </button>
-                    <button id="vaultFilter-shooter" onclick="filterVault('shooter', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan flex items-center gap-1.5" aria-label="Show Shooter games (/games/shooter)">
-                        <i class="fa-solid fa-crosshairs text-neon-cyan" aria-hidden="true"></i> SHOOTER
+                    <button id="vaultFilter-shooter" onclick="filterVault('shooter', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald hover:text-white flex items-center gap-1.5 transition-all" aria-label="Show Shooter games (/games/shooter)">
+                        <i class="fa-solid fa-crosshairs text-doom-glow text-[10px]" aria-hidden="true"></i> SHOOTER
                     </button>
-                    <button id="vaultFilter-platformer" onclick="filterVault('platformer', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-pink flex items-center gap-1.5" aria-label="Show Platformer games (/games/platformer)">
-                        <i class="fa-solid fa-person-running text-neon-pink" aria-hidden="true"></i> PLATFORMER
+                    <button id="vaultFilter-platformer" onclick="filterVault('platformer', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald hover:text-white flex items-center gap-1.5 transition-all" aria-label="Show Platformer games (/games/platformer)">
+                        <i class="fa-solid fa-person-running text-doom-silver text-[10px]" aria-hidden="true"></i> PLATFORMER
                     </button>
-                    <button id="vaultFilter-strategy" onclick="filterVault('strategy', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-yellow flex items-center gap-1.5" aria-label="Show Strategy games (/games/strategy)">
-                        <i class="fa-solid fa-chess-rook text-neon-yellow" aria-hidden="true"></i> STRATEGY
+                    <button id="vaultFilter-strategy" onclick="filterVault('strategy', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-amber hover:text-white flex items-center gap-1.5 transition-all" aria-label="Show Strategy games (/games/strategy)">
+                        <i class="fa-solid fa-chess-rook text-doom-amber text-[10px]" aria-hidden="true"></i> STRATEGY
                     </button>
-                    <button id="vaultFilter-arcade" onclick="filterVault('arcade', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan" aria-label="Show Arcade games (/games/arcade)">
+                    <button id="vaultFilter-arcade" onclick="filterVault('arcade', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald hover:text-white transition-all" aria-label="Show Arcade games (/games/arcade)">
                         ARCADE
                     </button>
-                    <button id="vaultFilter-brawler" onclick="filterVault('brawler', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-pink" aria-label="Show Brawler games (/games/brawler)">
+                    <button id="vaultFilter-brawler" onclick="filterVault('brawler', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald hover:text-white transition-all" aria-label="Show Brawler games (/games/brawler)">
                         BRAWLER
                     </button>
-                    <button id="vaultFilter-rpg" onclick="filterVault('rpg', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan" aria-label="Show RPG games (/games/rpg)">
+                    <button id="vaultFilter-rpg" onclick="filterVault('rpg', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald hover:text-white transition-all" aria-label="Show RPG games (/games/rpg)">
                         RPG
                     </button>
-                    <button id="vaultFilter-puzzle" onclick="filterVault('puzzle', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-yellow" aria-label="Show Puzzler games (/games/puzzler)">
+                    <button id="vaultFilter-puzzle" onclick="filterVault('puzzle', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-amber hover:text-white transition-all" aria-label="Show Puzzler games (/games/puzzler)">
                         PUZZLER
                     </button>
-                    <button id="vaultFilter-featured" onclick="filterVault('featured', this)" class="vault-filter-btn px-3.5 py-2 rounded bg-neon-card text-neon-yellow border border-amber-400/60 hover:border-neon-yellow flex items-center gap-1.5" aria-label="Show Featured Cosmic Event games">
-                        <span>☄️</span> FEATURED
+                    <button id="vaultFilter-featured" onclick="filterVault('featured', this)" class="vault-filter-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-doom-amber border border-doom-amber/50 hover:border-doom-amber hover:text-white flex items-center gap-1.5 transition-all" aria-label="Show Featured Doomsday Showcase games">
+                        <i class="fa-solid fa-shield-halved text-[10px]" aria-hidden="true"></i> FEATURED
                     </button>
                 </div>
 
                 <!-- Active Genre Route Indicator -->
-                <div id="activeGenreBanner" class="text-center font-mono text-xs text-neon-cyan mb-8 min-h-[20px]">
-                    Showing: <span id="activeGenreLabel" class="font-bold text-white">ALL RETRO CLASSICS</span> <span id="activeGenrePath" class="text-gray-500">(/games/all)</span>
+                <div id="activeGenreBanner" class="font-mono text-xs text-doom-glow mb-8 min-h-[20px]">
+                    SECTOR: <span id="activeGenreLabel" class="font-bold text-white">ALL RETRO CLASSICS</span> <span id="activeGenrePath" class="text-slate-500">(/games/all)</span>
                 </div>
 
                 <!-- Games Grid -->
-                <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Game Card 0: AVENGERS: DOOMSDAY (Flagship 16-Bit Multiverse Beat 'Em Up) -->
-                    <article class="game-card platformer brawler arcade action action-adventure featured relative bg-neon-card rounded-xl border-2 border-emerald-400/80 shadow-[0_0_26px_rgba(16,185,129,0.32)] overflow-hidden hover:border-amber-400 transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-emerald-400 via-amber-400 to-emerald-500 text-black font-extrabold shadow-[0_0_12px_rgba(16,185,129,0.85)] animate-pulse flex items-center gap-1">
-                            <span>🛡️</span> BEAT 'EM UP
-                        </div>
-                        <div class="h-48 bg-gray-900 relative overflow-hidden flex items-center justify-center">
-                            <img src="games/avengers-doomsday/cover.jpg" alt="Avengers: Doomsday 16-bit Marvel multiverse beat 'em up cover art" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card via-neon-card/25 to-transparent z-10"></div>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-emerald-500 text-black font-bold shadow-[0_0_10px_rgba(16,185,129,0.85)]">NEW / PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-emerald-400 flex items-center gap-2">
-                                AVENGERS: DOOMSDAY <span class="text-base">🛡️</span>
-                            </h3>
-                            <p class="text-gray-300 text-xs leading-relaxed">Golden Axe-inspired 16-bit Marvel multiverse arcade beat 'em up featuring Captain America (Sam Wilson), Shang-Chi, The Thing, and Cyclops battling across 4 colliding realities (New York Incursion, X-Mansion Ruins, Latverian Citadel &amp; Collection Vault, and Yggdrasil) to defeat 3-phase God Emperor Doom — complete with unique Z combos, Hold-Z signatures, rideable mounts, tiered Magic ultimates, and Nexus Campfire Bonus Rounds.</p>
-                            <p class="text-[10px] font-mono text-emerald-300/90 bg-black/40 border border-emerald-500/30 rounded px-2.5 py-1.5 leading-snug">
-                                <span class="text-amber-300 font-bold">CONTROLS:</span> Move: Arrows/WASD | Attack: Z/J | Hold Z: Signature | Jump: X/K | Magic: C/L | Rear Sweep: V/U | Dash: 2x L/R or Shift | Pause: P/Esc
-                            </p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0 (Beat 'Em Up)</span>
-                                <button onclick="launchDemo('Avengers: Doomsday')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-emerald-400 via-amber-400 to-emerald-500 text-black font-bold hover:from-emerald-300 hover:to-amber-300 transition-all shadow-[0_0_12px_rgba(16,185,129,0.65)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch Avengers: Doomsday game">
-                                    <span>ASSEMBLE</span> <span>⚡</span>
-                                </button>
+                <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Game Card 0: AVENGERS: DOOMSDAY (Flagship Spotlight Span Card) -->
+                    <article class="game-card platformer brawler arcade action action-adventure featured sm:col-span-2 lg:col-span-2 relative doom-panel-emerald marvel-bevel overflow-hidden hover:border-doom-amber/80 transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-emerald via-doom-amber to-doom-emerald"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 h-full">
+                            <div class="md:col-span-6 min-h-[220px] bg-doom-void relative overflow-hidden flex items-center justify-center">
+                                <img src="games/avengers-doomsday/cover.jpg" alt="Avengers: Doomsday 16-bit Marvel multiverse beat 'em up cover art" class="w-full h-full object-cover object-[76%_center] group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                                <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#091216]/85 via-transparent to-transparent z-10"></div>
+                                <span class="absolute top-3 left-3 z-20 font-heading font-extrabold text-[11px] tracking-[0.14em] uppercase px-2.5 py-1 marvel-bevel-sm bg-doom-crimson text-white shadow-lg">
+                                    FLAGSHIP EVENT
+                                </span>
+                                <span class="absolute bottom-3 left-3 z-20 font-arcade text-[8px] px-2 py-1 bg-doom-void/90 border border-doom-emerald text-doom-glow">
+                                    16-BIT BEAT 'EM UP
+                                </span>
+                            </div>
+                            <div class="md:col-span-6 p-6 relative z-20 flex flex-col justify-between space-y-4">
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-heading font-bold text-xs tracking-[0.18em] text-doom-amber uppercase">
+                                            MULTIVERSE FEATURE
+                                        </span>
+                                        <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0</span>
+                                    </div>
+                                    <h3 class="font-display text-2xl sm:text-3xl font-black text-white group-hover:text-doom-glow tracking-wide transition-colors">
+                                        AVENGERS: DOOMSDAY
+                                    </h3>
+                                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                        Golden Axe-inspired 16-bit Marvel multiverse beat 'em up featuring Captain America (Sam Wilson), Shang-Chi, The Thing, and Cyclops battling across 4 colliding realities to defeat 3-phase God Emperor Doom.
+                                    </p>
+                                    <p class="text-[11px] font-mono text-emerald-300/90 bg-doom-void/80 border border-doom-emerald/30 px-2.5 py-1.5 leading-snug">
+                                        <span class="text-doom-amber font-bold">CONTROLS:</span> Arrows/WASD | Atk: Z/J | Hold Z: Signature | Jump: X/K | Magic: C/L | Dash: Shift
+                                    </p>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span class="font-heading text-xs font-bold tracking-[0.14em] text-slate-400 uppercase">4 REALITIES &bull; BOSS RUSH</span>
+                                    <button onclick="launchDemo('Avengers: Doomsday')" class="font-heading font-extrabold text-xs tracking-[0.16em] uppercase px-5 py-2.5 marvel-bevel-sm bg-gradient-to-r from-doom-emerald via-emerald-400 to-doom-amber text-doom-void hover:from-emerald-300 hover:to-amber-300 transition-all shadow-[0_0_16px_rgba(16,185,129,0.5)] transform hover:scale-105 flex items-center gap-1.5" aria-label="Launch Avengers: Doomsday game">
+                                        <span>ASSEMBLE</span>
+                                        <i class="fa-solid fa-bolt text-[10px]" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Game Card 1: RAIDEN (November Showcase Feature) -->
-                    <article class="game-card shooter arcade action featured moon-festival relative bg-neon-card rounded-xl border-2 border-neon-cyan shadow-[0_0_25px_rgba(0,243,255,0.28)] overflow-hidden hover:border-neon-pink transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-neon-cyan via-neon-pink to-neon-yellow text-black font-extrabold shadow-[0_0_12px_rgba(0,243,255,0.8)] animate-pulse flex items-center gap-1">
-                            <span>☄️</span> SHOOTER
+                    <!-- Game Card 1: RAIDEN -->
+                    <article class="game-card shooter arcade action featured moon-festival relative doom-panel marvel-bevel overflow-hidden hover:border-doom-emerald transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-emerald/80 to-slate-600"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute w-32 h-32 rounded-full bg-doom-emerald/15 blur-xl pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-jet-fighter-up text-6xl text-doom-glow group-hover:scale-115 group-hover:-translate-y-1 transition-all duration-300 drop-shadow-[0_0_14px_rgba(52,211,153,0.65)]" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-emerald/20 border border-doom-emerald/60 text-doom-glow">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">SHOOTER</span>
                         </div>
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute w-32 h-32 rounded-full bg-neon-cyan/20 blur-xl pointer-events-none"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-jet-fighter-up text-6xl text-neon-cyan group-hover:scale-125 group-hover:-translate-y-1 transition-all duration-300 drop-shadow-[0_0_15px_rgba(0,243,255,0.85)]" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-pink text-white font-bold shadow-[0_0_8px_rgba(255,0,127,0.8)]">NEW / PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-cyan flex items-center gap-2">
-                                RAIDEN <span class="text-base">⚡</span>
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-glow tracking-wide uppercase">
+                                RAIDEN
                             </h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">Scramble the supersonic Raiden fighter through 8 explosive vertical stages, upgrade plasma lasers, and obliterate alien bosses!</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0 (Shooter)</span>
-                                <button onclick="launchDemo('Raiden')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-neon-cyan to-neon-pink text-neon-dark font-bold hover:from-cyan-300 hover:to-pink-400 transition-all shadow-[0_0_10px_rgba(0,243,255,0.6)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch Raiden game">
-                                    <span>SCRAMBLE</span> <span>🚀</span>
+                            <p class="text-slate-400 text-xs leading-relaxed">Scramble the supersonic Raiden fighter through 8 explosive vertical stages, upgrade plasma lasers, and obliterate alien bosses.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0</span>
+                                <button onclick="launchDemo('Raiden')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald text-doom-glow hover:bg-doom-emerald hover:text-doom-void transition-all" aria-label="Launch Raiden game">
+                                    SCRAMBLE
                                 </button>
                             </div>
                         </div>
                     </article>
 
                     <!-- Game Card 2: CYBER MAZE -->
-                    <article class="game-card arcade platformer strategy puzzle puzzler action-adventure bg-neon-card rounded-xl border border-neon-purple/40 overflow-hidden hover:border-neon-pink transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-ghost text-6xl text-neon-pink group-hover:scale-125 transition-transform duration-300" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan font-bold">PLAYABLE</span>
-                            <span class="absolute top-3 right-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-purple text-white">ARCADE</span>
+                    <article class="game-card arcade platformer strategy puzzle puzzler action-adventure doom-panel marvel-bevel overflow-hidden hover:border-doom-emerald transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-slate-500 to-slate-800"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-ghost text-6xl text-doom-silver group-hover:text-doom-glow group-hover:scale-115 transition-all duration-300" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-emerald/20 border border-doom-emerald/60 text-doom-glow">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">ARCADE</span>
                         </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-cyan">CYBER MAZE</h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">Navigate neon labyrinths, collect glowing data cores, and evade rogue AI security bots.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0</span>
-                                <button onclick="launchDemo('Cyber Maze')" class="font-arcade text-[10px] px-3 py-1.5 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan hover:bg-neon-cyan hover:text-black transition-colors" aria-label="Launch Cyber Maze game">
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-glow tracking-wide uppercase">CYBER MAZE</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Navigate tactical digital labyrinths, collect glowing data cores, and evade rogue security sentinels.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0</span>
+                                <button onclick="launchDemo('Cyber Maze')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-slate-800/90 border border-slate-600 text-slate-200 hover:border-doom-emerald hover:bg-doom-emerald hover:text-doom-void transition-all" aria-label="Launch Cyber Maze game">
                                     LAUNCH
                                 </button>
                             </div>
@@ -908,19 +924,20 @@
                     </article>
 
                     <!-- Game Card 3: BLOCK STACKER -->
-                    <article class="game-card puzzle puzzler strategy arcade bg-neon-card rounded-xl border border-neon-purple/40 overflow-hidden hover:border-neon-pink transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-cubes text-6xl text-neon-yellow group-hover:scale-125 transition-transform duration-300" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan font-bold">PLAYABLE</span>
-                            <span class="absolute top-3 right-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-yellow text-black font-bold">STRATEGY / PUZZLE</span>
+                    <article class="game-card puzzle puzzler strategy arcade doom-panel marvel-bevel overflow-hidden hover:border-doom-amber transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-amber/80 to-slate-700"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-cubes text-6xl text-doom-amber group-hover:scale-115 transition-transform duration-300" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-emerald/20 border border-doom-emerald/60 text-doom-glow">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-amber/15 border border-doom-amber/50 text-doom-amber">STRATEGY / PUZZLE</span>
                         </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-yellow">BLOCK STACKER</h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">Stack falling polyomino blocks into complete lines with hold queue, combos, and increasing battle speeds.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0</span>
-                                <button onclick="launchDemo('Block Stacker')" class="font-arcade text-[10px] px-3 py-1.5 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan hover:bg-neon-cyan hover:text-black transition-colors" aria-label="Launch Block Stacker game">
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-amber tracking-wide uppercase">BLOCK STACKER</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Stack falling polyomino blocks into complete lines with hold queue, combos, and escalating battle speeds.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0</span>
+                                <button onclick="launchDemo('Block Stacker')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-slate-800/90 border border-slate-600 text-slate-200 hover:border-doom-amber hover:bg-doom-amber hover:text-doom-void transition-all" aria-label="Launch Block Stacker game">
                                     LAUNCH
                                 </button>
                             </div>
@@ -928,101 +945,96 @@
                     </article>
 
                     <!-- Game Card 4: MOON FESTIVAL -->
-                    <article class="game-card shooter arcade action featured moon-festival relative bg-neon-card rounded-xl border-2 border-amber-400/70 shadow-[0_0_20px_rgba(255,230,0,0.2)] overflow-hidden hover:border-neon-yellow transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-yellow-300 text-black font-extrabold shadow-[0_0_12px_rgba(255,230,0,0.8)] flex items-center gap-1">
-                            <span>🌕</span> SHOOTER
+                    <article class="game-card shooter arcade action featured moon-festival relative doom-panel marvel-bevel overflow-hidden hover:border-doom-amber transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-amber via-amber-500 to-slate-700"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute w-28 h-28 rounded-full bg-doom-amber/15 blur-xl pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-moon text-6xl text-doom-amber group-hover:scale-115 group-hover:rotate-12 transition-all duration-300 drop-shadow-[0_0_14px_rgba(251,191,36,0.55)]" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-amber/20 border border-doom-amber/50 text-doom-amber">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">SHOOTER</span>
                         </div>
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute w-28 h-28 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-moon text-6xl text-neon-yellow group-hover:scale-125 group-hover:rotate-12 transition-all duration-300 drop-shadow-[0_0_15px_rgba(255,230,0,0.8)]" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-amber-500/30 text-neon-yellow border border-amber-400/50">PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-yellow flex items-center gap-2">
-                                MOON FESTIVAL <span class="text-base">🐇</span>
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-amber tracking-wide uppercase">
+                                MOON FESTIVAL
                             </h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">Defend the Celestial Moon! Play as Jade Rabbit and blast incoming grapefruit monsters across planetary systems.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0 (Shooter)</span>
-                                <button onclick="launchDemo('Moon Festival')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-yellow-400 to-amber-500 text-neon-dark font-bold hover:from-yellow-300 hover:to-amber-400 transition-all shadow-[0_0_8px_rgba(255,230,0,0.5)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch Moon Festival game">
-                                    <span>PLAY</span> <span>🌕</span>
+                            <p class="text-slate-400 text-xs leading-relaxed">Defend the Celestial Moon! Play as Jade Rabbit and blast incoming grapefruit monsters across planetary systems.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0</span>
+                                <button onclick="launchDemo('Moon Festival')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-doom-amber/15 border border-doom-amber/70 text-doom-amber hover:bg-doom-amber hover:text-doom-void transition-all" aria-label="Launch Moon Festival game">
+                                    PLAY
                                 </button>
                             </div>
                         </div>
                     </article>
 
                     <!-- Game Card 5: STREETS OF NEON -->
-                    <article class="game-card platformer brawler arcade action action-adventure featured relative bg-neon-card rounded-xl border-2 border-neon-pink/70 shadow-[0_0_20px_rgba(255,0,127,0.22)] overflow-hidden hover:border-neon-cyan transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white font-extrabold shadow-[0_0_12px_rgba(255,0,127,0.8)] flex items-center gap-1">
-                            <span>🥊</span> PLATFORMER / BRAWLER
+                    <article class="game-card platformer brawler arcade action action-adventure featured relative doom-panel marvel-bevel overflow-hidden hover:border-doom-emerald transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-steel via-doom-emerald to-slate-700"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute w-28 h-28 rounded-full bg-doom-emerald/15 blur-xl pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-hand-fist text-6xl text-doom-silver group-hover:text-doom-glow group-hover:scale-115 group-hover:-rotate-12 transition-all duration-300" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-emerald/20 border border-doom-emerald/60 text-doom-glow">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">BRAWLER</span>
                         </div>
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute w-28 h-28 rounded-full bg-neon-pink/20 blur-xl pointer-events-none"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-hand-fist text-6xl text-neon-pink group-hover:scale-125 group-hover:-rotate-12 transition-all duration-300 drop-shadow-[0_0_15px_rgba(255,0,127,0.85)]" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-cyan/20 border border-neon-cyan text-neon-cyan font-bold">NEW / PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-pink flex items-center gap-2">
-                                STREETS OF NEON <span class="text-base">⚡</span>
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-glow tracking-wide uppercase">
+                                STREETS OF NEON
                             </h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">2.5D belt-scrolling beat 'em up! Unleash 3-hit combos, jump-kicks, and spinning Hurricane Special shockwaves across syndicate alleyways.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0 (Platformer)</span>
-                                <button onclick="launchDemo('Streets of Neon')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-neon-pink to-neon-purple text-white font-bold hover:from-pink-500 hover:to-purple-500 transition-all shadow-[0_0_10px_rgba(255,0,127,0.6)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch Streets of Neon game">
-                                    <span>BRAWL</span> <span>🥊</span>
+                            <p class="text-slate-400 text-xs leading-relaxed">2.5D belt-scrolling beat 'em up! Unleash 3-hit combos, jump-kicks, and Hurricane Special shockwaves across syndicate alleyways.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 4.9 / 5.0</span>
+                                <button onclick="launchDemo('Streets of Neon')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald text-doom-glow hover:bg-doom-emerald hover:text-doom-void transition-all" aria-label="Launch Streets of Neon game">
+                                    BRAWL
                                 </button>
                             </div>
                         </div>
                     </article>
 
                     <!-- Game Card 6: LCM HERO ADVENTURE -->
-                    <article class="game-card strategy rpg adventure puzzle puzzler arcade featured relative bg-neon-card rounded-xl border-2 border-neon-cyan/70 shadow-[0_0_20px_rgba(0,243,255,0.22)] overflow-hidden hover:border-neon-yellow transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-neon-cyan to-emerald-400 text-neon-dark font-extrabold shadow-[0_0_12px_rgba(0,243,255,0.8)] flex items-center gap-1">
-                            <span>⚔️</span> STRATEGY / RPG
+                    <article class="game-card strategy rpg adventure puzzle puzzler arcade featured relative doom-panel marvel-bevel overflow-hidden hover:border-doom-emerald transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-emerald to-doom-amber"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute w-28 h-28 rounded-full bg-doom-emerald/15 blur-xl pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-shield-halved text-6xl text-doom-glow group-hover:scale-115 transition-all duration-300 drop-shadow-[0_0_14px_rgba(16,185,129,0.6)]" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-amber text-doom-void">PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">STRATEGY / RPG</span>
                         </div>
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute w-28 h-28 rounded-full bg-neon-cyan/20 blur-xl pointer-events-none"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-shield-halved text-6xl text-neon-cyan group-hover:scale-125 transition-all duration-300 drop-shadow-[0_0_15px_rgba(0,243,255,0.85)]" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-yellow text-neon-dark font-bold">NEW / PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-cyan flex items-center gap-2">
-                                LCM HERO ADVENTURE <span class="text-base">🧚</span>
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-glow tracking-wide uppercase">
+                                LCM HERO ADVENTURE
                             </h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">2D educational math JRPG! Shatter monster Mathematical Shields with Least Common Multiple spells, Short Division Fairy tutor &amp; Adaptive Edge AI.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0 (Strategy)</span>
-                                <button onclick="launchDemo('LCM Hero Adventure')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-neon-cyan to-emerald-400 text-neon-dark font-bold hover:from-cyan-300 hover:to-emerald-300 transition-all shadow-[0_0_10px_rgba(0,243,255,0.6)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch LCM Hero Adventure game">
-                                    <span>QUEST</span> <span>⚔️</span>
+                            <p class="text-slate-400 text-xs leading-relaxed">2D educational math JRPG! Shatter monster Mathematical Shields with Least Common Multiple spells, Short Division Fairy tutor &amp; Adaptive Edge AI.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0</span>
+                                <button onclick="launchDemo('LCM Hero Adventure')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald text-doom-glow hover:bg-doom-emerald hover:text-doom-void transition-all" aria-label="Launch LCM Hero Adventure game">
+                                    QUEST
                                 </button>
                             </div>
                         </div>
                     </article>
 
                     <!-- Game Card 7: HUNTRIX: K-POP DEMON HUNTERS -->
-                    <article class="game-card platformer brawler arcade action action-adventure featured relative bg-neon-card rounded-xl border-2 border-neon-pink/80 shadow-[0_0_24px_rgba(255,0,127,0.28)] overflow-hidden hover:border-neon-cyan transition-all duration-300 hover:-translate-y-2 group">
-                        <div class="absolute -top-1 -right-1 z-30 font-arcade text-[8px] sm:text-[9px] px-3 py-1 rounded-bl-lg rounded-tr-xl bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white font-extrabold shadow-[0_0_12px_rgba(255,0,127,0.85)] animate-pulse flex items-center gap-1">
-                            <span>🎤</span> 16-BIT BRAWLER
+                    <article class="game-card platformer brawler arcade action action-adventure featured relative doom-panel marvel-bevel overflow-hidden hover:border-doom-emerald transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div class="h-1 w-full bg-gradient-to-r from-doom-emerald via-slate-400 to-doom-amber"></div>
+                        <div class="h-44 bg-[#081016] relative overflow-hidden flex items-center justify-center">
+                            <div class="absolute w-32 h-32 rounded-full bg-doom-emerald/15 blur-xl pointer-events-none"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-doom-panel to-transparent z-10"></div>
+                            <i class="fa-solid fa-microphone-lines text-6xl text-doom-silver group-hover:text-doom-glow group-hover:scale-115 group-hover:rotate-6 transition-all duration-300" aria-hidden="true"></i>
+                            <span class="absolute top-3 left-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-doom-emerald text-doom-void">NEW / PLAYABLE</span>
+                            <span class="absolute top-3 right-3 z-20 font-heading font-bold text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 bg-slate-900/90 border border-slate-700 text-slate-300">16-BIT BRAWLER</span>
                         </div>
-                        <div class="h-48 bg-gray-800 relative overflow-hidden flex items-center justify-center">
-                            <div class="absolute w-32 h-32 rounded-full bg-neon-purple/25 blur-xl pointer-events-none"></div>
-                            <div class="absolute w-24 h-24 rounded-full bg-neon-pink/20 blur-xl pointer-events-none"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-neon-card to-transparent z-10"></div>
-                            <i class="fa-solid fa-microphone-lines text-6xl text-neon-pink group-hover:scale-125 group-hover:rotate-6 transition-all duration-300 drop-shadow-[0_0_16px_rgba(255,0,127,0.9)]" aria-hidden="true"></i>
-                            <span class="absolute top-3 left-3 z-20 font-arcade text-[9px] px-2 py-1 rounded bg-neon-pink text-white font-bold shadow-[0_0_8px_rgba(255,0,127,0.8)]">NEW / PLAYABLE</span>
-                        </div>
-                        <div class="p-6 relative z-20 space-y-3">
-                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-neon-pink flex items-center gap-2">
-                                K-POP DEMON HUNTERS <span class="text-base">✨</span>
+                        <div class="p-5 relative z-20 space-y-3">
+                            <h3 class="font-heading text-2xl font-bold text-white group-hover:text-doom-glow tracking-wide uppercase">
+                                K-POP DEMON HUNTERS
                             </h3>
-                            <p class="text-gray-400 text-xs leading-relaxed">4-stage 16-bit beat 'em up! Pick Rumi, Mira, or Zoey across Seoul Rooftop, Hongdae Market, Sky-Express &amp; Honmoon Throne with two-way hazards, duo bosses &amp; HUNTRIX Encore Specials.</p>
-                            <div class="flex items-center justify-between pt-2">
-                                <span class="text-xs text-neon-yellow font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0 (Brawler)</span>
-                                <button onclick="launchDemo('K-Pop Demon Hunters')" class="font-arcade text-[10px] px-3.5 py-1.5 rounded bg-gradient-to-r from-neon-pink via-neon-purple to-neon-cyan text-white font-bold hover:from-pink-500 hover:to-cyan-400 transition-all shadow-[0_0_12px_rgba(255,0,127,0.65)] transform hover:scale-105 flex items-center gap-1" aria-label="Launch HUNTRIX: K-Pop Demon Hunters game">
-                                    <span>SLAY</span> <span>🎤</span>
+                            <p class="text-slate-400 text-xs leading-relaxed">4-stage 16-bit beat 'em up! Pick Rumi, Mira, or Zoey across Seoul Rooftop, Hongdae Market, Sky-Express &amp; Honmoon Throne with duo bosses &amp; Encore Specials.</p>
+                            <div class="flex items-center justify-between pt-3 border-t border-slate-800/90">
+                                <span class="text-xs text-doom-amber font-mono"><i class="fa-solid fa-star" aria-hidden="true"></i> 5.0 / 5.0</span>
+                                <button onclick="launchDemo('K-Pop Demon Hunters')" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-4 py-1.5 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald text-doom-glow hover:bg-doom-emerald hover:text-doom-void transition-all" aria-label="Launch HUNTRIX: K-Pop Demon Hunters game">
+                                    SLAY
                                 </button>
                             </div>
                         </div>
@@ -1030,93 +1042,97 @@
                 </div>
 
                 <!-- Empty State for Upcoming Genres (Racing, Sports, Simulation) -->
-                <div id="emptyGenreState" class="hidden max-w-xl mx-auto mt-6 bg-neon-card/90 border-2 border-dashed border-neon-cyan/50 rounded-2xl p-8 text-center space-y-4 shadow-[0_0_25px_rgba(0,243,255,0.15)]">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-neon-dark border border-neon-pink/60 flex items-center justify-center text-3xl text-neon-pink shadow-[0_0_15px_rgba(255,0,127,0.3)]">
+                <div id="emptyGenreState" class="hidden max-w-xl mx-auto mt-8 doom-panel marvel-bevel p-8 text-center space-y-4 border-dashed border-doom-emerald/50">
+                    <div class="w-16 h-16 mx-auto marvel-bevel-sm bg-doom-void border border-doom-emerald/60 flex items-center justify-center text-3xl text-doom-glow">
                         <i class="fa-solid fa-rocket" aria-hidden="true"></i>
                     </div>
-                    <h3 id="emptyGenreTitle" class="font-arcade text-sm sm:text-base text-neon-cyan">COMING SOON TO THE VAULT</h3>
-                    <p id="emptyGenreDesc" class="text-sm text-gray-300 leading-relaxed">
-                        New retro cabinets in this genre are currently in development! Meanwhile, explore all playable classics in the vault.
+                    <h3 id="emptyGenreTitle" class="font-display text-lg font-bold tracking-wider uppercase text-doom-glow">COMING SOON TO THE VAULT</h3>
+                    <p id="emptyGenreDesc" class="text-sm text-slate-300 leading-relaxed">
+                        New retro cabinets in this sector are currently in development! Meanwhile, explore all playable classics in the vault.
                     </p>
-                    <button type="button" onclick="selectGenreCategory('all')" class="font-arcade text-[10px] px-5 py-2.5 rounded bg-neon-pink hover:bg-neon-pink/80 text-white font-bold glow-pink transition-all">
+                    <button type="button" onclick="selectGenreCategory('all')" class="font-heading font-extrabold text-xs tracking-[0.16em] uppercase px-6 py-2.5 marvel-bevel-sm bg-doom-emerald hover:bg-doom-glow text-doom-void glow-emerald transition-all">
                         <i class="fa-solid fa-border-all mr-1.5" aria-hidden="true"></i> SHOW ALL GAMES
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Hall of Fame / Leaderboard Section -->
-        <section id="leaderboard" class="py-16 bg-neon-dark/95 border-t border-neon-purple/30">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6">
-                <div class="text-center mb-8">
-                    <h2 class="text-3xl font-heading font-bold text-white tracking-wide uppercase">
-                        🏆 HALL OF FAME
-                    </h2>
-                    <p class="text-gray-400 text-xs font-arcade mt-1 text-neon-cyan">RETROGAMES4 HIGH SCORES &amp; LEADERBOARD</p>
-                </div>
-
-                <!-- Leaderboard Game Selector Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <div class="flex flex-wrap gap-2 font-arcade text-[10px]">
-                        <button onclick="switchLeaderboardTab('breakout')" id="leaderboardTab-breakout" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-pink text-white font-bold transition-all" aria-label="Show Breakout Leaderboard">
-                            BREAKOUT
-                        </button>
-                        <button onclick="switchLeaderboardTab('raiden')" id="leaderboardTab-raiden" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Raiden Leaderboard">
-                            RAIDEN ⚡
-                        </button>
-                        <button onclick="switchLeaderboardTab('cyber-maze')" id="leaderboardTab-cyber-maze" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Cyber Maze Leaderboard">
-                            CYBER MAZE
-                        </button>
-                        <button onclick="switchLeaderboardTab('moon-festival')" id="leaderboardTab-moon-festival" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Moon Festival Leaderboard">
-                            MOON FESTIVAL
-                        </button>
-                        <button onclick="switchLeaderboardTab('block-stacker')" id="leaderboardTab-block-stacker" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Block Stacker Leaderboard">
-                            BLOCK STACKER
-                        </button>
-                        <button onclick="switchLeaderboardTab('streets-of-neon')" id="leaderboardTab-streets-of-neon" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Streets of Neon Leaderboard">
-                            STREETS OF NEON 🥊
-                        </button>
-                        <button onclick="switchLeaderboardTab('lcm-hero')" id="leaderboardTab-lcm-hero" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show LCM Hero Adventure Leaderboard">
-                            LCM HERO ⚔️
-                        </button>
-                        <button onclick="switchLeaderboardTab('kpop-demon-hunters')" id="leaderboardTab-kpop-demon-hunters" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show K-Pop Demon Hunters Leaderboard">
-                            K-POP HUNTERS 🎤
-                        </button>
-                        <button onclick="switchLeaderboardTab('avengers-doomsday')" id="leaderboardTab-avengers-doomsday" class="leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all" aria-label="Show Avengers: Doomsday Leaderboard">
-                            AVENGERS: DOOMSDAY 🛡️
-                        </button>
+        <!-- =================================================================
+             HALL OF FAME / LEADERBOARD SECTION (Tactical S.H.I.E.L.D. Dossier)
+             ================================================================= -->
+        <section id="leaderboard" class="py-16 bg-doom-charcoal border-t border-slate-800/90">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-slate-800">
+                    <div class="marvel-section-bar">
+                        <p class="font-heading font-bold text-xs tracking-[0.26em] text-doom-amber uppercase">
+                            GLOBAL RANKINGS // MULTIVERSE RECORDS
+                        </p>
+                        <h2 class="text-3xl sm:text-4xl font-display font-black text-white tracking-[0.06em] uppercase mt-1">
+                            HALL OF FAME
+                        </h2>
                     </div>
-                    <button onclick="refreshCurrentLeaderboard()" class="font-arcade text-[9px] px-3 py-1.5 rounded bg-neon-cyan/10 border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/20 transition-all flex items-center gap-1.5" title="Refresh leaderboard">
-                        <i class="fa-solid fa-rotate-right"></i> REFRESH
+                    <button onclick="refreshCurrentLeaderboard()" class="self-start sm:self-auto font-heading font-bold text-xs tracking-[0.16em] uppercase px-4 py-2 marvel-bevel-sm bg-doom-panel border border-doom-emerald/50 text-doom-glow hover:bg-doom-emerald/20 transition-all flex items-center gap-2" title="Refresh leaderboard">
+                        <i class="fa-solid fa-rotate-right"></i> REFRESH SCORES
                     </button>
                 </div>
 
-                <div class="bg-neon-card rounded-xl border border-neon-cyan/30 overflow-hidden shadow-2xl">
-                    <div class="p-4 bg-neon-purple/20 border-b border-neon-cyan/20 flex justify-between font-arcade text-xs text-neon-cyan">
-                        <span>RANK / PLAYER</span>
-                        <span>SCORE</span>
+                <!-- Leaderboard Game Selector Tabs (Avengers: Doomsday First & Default Active) -->
+                <div class="flex flex-wrap items-center gap-2 mb-6 font-heading font-bold text-xs tracking-[0.12em] uppercase">
+                    <button onclick="switchLeaderboardTab('avengers-doomsday')" id="leaderboardTab-avengers-doomsday" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-emerald text-doom-void font-extrabold transition-all" aria-label="Show Avengers: Doomsday Leaderboard">
+                        AVENGERS: DOOMSDAY 🛡️
+                    </button>
+                    <button onclick="switchLeaderboardTab('breakout')" id="leaderboardTab-breakout" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Breakout Leaderboard">
+                        BREAKOUT
+                    </button>
+                    <button onclick="switchLeaderboardTab('raiden')" id="leaderboardTab-raiden" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Raiden Leaderboard">
+                        RAIDEN ⚡
+                    </button>
+                    <button onclick="switchLeaderboardTab('cyber-maze')" id="leaderboardTab-cyber-maze" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Cyber Maze Leaderboard">
+                        CYBER MAZE
+                    </button>
+                    <button onclick="switchLeaderboardTab('moon-festival')" id="leaderboardTab-moon-festival" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Moon Festival Leaderboard">
+                        MOON FESTIVAL
+                    </button>
+                    <button onclick="switchLeaderboardTab('block-stacker')" id="leaderboardTab-block-stacker" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Block Stacker Leaderboard">
+                        BLOCK STACKER
+                    </button>
+                    <button onclick="switchLeaderboardTab('streets-of-neon')" id="leaderboardTab-streets-of-neon" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show Streets of Neon Leaderboard">
+                        STREETS OF NEON 🥊
+                    </button>
+                    <button onclick="switchLeaderboardTab('lcm-hero')" id="leaderboardTab-lcm-hero" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show LCM Hero Adventure Leaderboard">
+                        LCM HERO ⚔️
+                    </button>
+                    <button onclick="switchLeaderboardTab('kpop-demon-hunters')" id="leaderboardTab-kpop-demon-hunters" class="leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all" aria-label="Show K-Pop Demon Hunters Leaderboard">
+                        K-POP HUNTERS 🎤
+                    </button>
+                </div>
+
+                <div class="doom-panel-emerald marvel-bevel overflow-hidden shadow-2xl">
+                    <div class="px-5 py-3.5 bg-gradient-to-r from-doom-cloak/55 via-doom-panel to-doom-panel border-b border-doom-emerald/30 flex justify-between font-heading font-bold text-xs tracking-[0.2em] uppercase text-doom-glow">
+                        <span>RANK // OPERATIVE</span>
+                        <span>HIGH SCORE</span>
                     </div>
-                    <div id="leaderboardList" class="divide-y divide-gray-800 font-mono text-sm">
-                        <div class="p-4 flex justify-between items-center hover:bg-neon-pink/10 transition-colors">
-                            <span class="flex-items-center gap-3">
-                                <span class="font-arcade text-xs text-neon-yellow w-6">1ST</span>
-                                <span class="text-white font-bold">CYBER_KING99</span>
+                    <div id="leaderboardList" class="divide-y divide-slate-800/90 font-mono text-sm">
+                        <div class="p-4 flex justify-between items-center hover:bg-doom-emerald/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <span class="font-arcade text-xs text-doom-amber w-8">1ST</span>
+                                <span class="text-white font-bold">GOD_EMPEROR_SLAYER</span>
                             </span>
-                            <span class="text-neon-pink font-bold">999,850</span>
+                            <span class="text-doom-glow font-bold">86,400</span>
                         </div>
-                        <div class="p-4 flex justify-between items-center hover:bg-neon-pink/10 transition-colors">
-                            <span class="flex-items-center gap-3">
-                                <span class="font-arcade text-xs text-gray-300 w-6">2ND</span>
-                                <span class="text-white font-bold">PIXEL_QUEEN</span>
+                        <div class="p-4 flex justify-between items-center hover:bg-doom-emerald/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <span class="font-arcade text-xs text-slate-300 w-8">2ND</span>
+                                <span class="text-white font-bold">CAPTAIN_SAM_16B</span>
                             </span>
-                            <span class="text-neon-pink font-bold">874,200</span>
+                            <span class="text-doom-glow font-bold">68,200</span>
                         </div>
-                        <div class="p-4 flex justify-between items-center hover:bg-neon-pink/10 transition-colors">
-                            <span class="flex-items-center gap-3">
-                                <span class="font-arcade text-xs text-amber-600 w-6">3RD</span>
-                                <span class="text-white font-bold">NEON_WAVE</span>
+                        <div class="p-4 flex justify-between items-center hover:bg-doom-emerald/10 transition-colors">
+                            <span class="flex items-center gap-3">
+                                <span class="font-arcade text-xs text-amber-600 w-8">3RD</span>
+                                <span class="text-white font-bold">TEN_RINGS_MASTER</span>
                             </span>
-                            <span class="text-neon-pink font-bold">752,110</span>
+                            <span class="text-doom-glow font-bold">54,900</span>
                         </div>
                     </div>
                 </div>
@@ -1124,20 +1140,23 @@
         </section>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-black border-t border-neon-cyan/20 py-8">
-        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
-            <div class="font-arcade text-xs text-neon-cyan">
-                RETROGAMES<span class="text-neon-pink">4</span>.NET
+    <!-- Footer (Marvel Editorial Obsidian Footer) -->
+    <footer class="bg-[#030507] border-t border-slate-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="inline-flex items-center gap-2.5">
+                <span class="w-6 h-6 marvel-bevel-sm bg-doom-emerald/20 border border-doom-emerald/60 flex items-center justify-center font-display font-black text-xs text-doom-glow">A</span>
+                <span class="font-display font-black text-sm tracking-[0.2em] text-slate-200">
+                    RETROGAMES<span class="text-doom-glow">4</span>.NET
+                </span>
             </div>
-            <p class="text-gray-400 text-xs">
-                Have questions or feedback? Please reach out to <a href="mailto:steven72127@gmail.com" class="text-neon-cyan hover:text-neon-pink underline font-mono transition-colors">steven72127@gmail.com</a> so we can improve the experience for all players!
+            <p class="text-slate-400 text-xs">
+                Have questions or feedback? Reach out to <a href="mailto:steven72127@gmail.com" class="text-doom-glow hover:text-doom-amber underline font-mono transition-colors">steven72127@gmail.com</a> so we can improve the experience for all players.
             </p>
-            <p class="text-gray-500 text-xs">
-                Hosted via GitHub Pages & Custom Domain Setup. All retro designs and code contained in single HTML environment.
+            <p class="text-slate-500 text-xs">
+                Hosted via GitHub Pages &amp; Custom Domain Setup. Avengers: Doomsday Edition tribute layout &amp; browser arcade vault.
             </p>
-            <p class="text-gray-600 text-[10px]">
-                &copy; 2026 RETROGAMES4.NET - ALL RIGHTS RESERVED.
+            <p class="text-slate-600 text-[10px] tracking-[0.14em] uppercase">
+                &copy; 2026 RETROGAMES4.NET — ALL RIGHTS RESERVED.
             </p>
         </div>
     </footer>
@@ -1145,133 +1164,133 @@
     </div> <!-- /.portal-shell -->
 
     <!-- Login Modal -->
-    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80">
-        <div class="bg-neon-card/90 border-2 border-neon-cyan rounded-xl w-96 max-w-xl p-6 space-y-4 relative">
-            <div class="flex justify-between items-start">
-                <h2 class="font-arcade text-2xl text-neon-cyan">LOGIN</h2>
-                <button id="closeLoginModal" class="text-neon-pink hover:text-white hover:scale-125 transition-transform">
+    <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/85 backdrop-blur-sm">
+        <div class="doom-panel-emerald marvel-bevel w-96 max-w-xl p-6 space-y-4 relative mx-4">
+            <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+                <h2 class="font-display font-black text-2xl tracking-wider text-doom-glow">LOGIN</h2>
+                <button id="closeLoginModal" class="text-slate-400 hover:text-white hover:scale-125 transition-transform">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <form id="loginForm" class="space-y-3">
                 <div>
-                    <label for="loginEmail" class="block text-[10px] sm:text-xs text-neon-pink mb-1">Email</label>
+                    <label for="loginEmail" class="block font-heading font-bold text-xs tracking-[0.14em] uppercase text-slate-300 mb-1">Email</label>
                     <input type="email" id="loginEmail" required
-                        class="w-full px-3 py-2 bg-neon-dark/80 border border-neon-cyan/30 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-cyan"
+                        class="w-full px-3 py-2 bg-doom-void border border-slate-700 rounded text-white placeholder-slate-500 focus:outline-none focus:border-doom-emerald focus:ring-1 focus:ring-doom-emerald"
                         placeholder="Enter your email">
                 </div>
                 <div>
-                    <label for="loginPassword" class="block text-[10px] sm:text-xs text-neon-pink mb-1">Password</label>
+                    <label for="loginPassword" class="block font-heading font-bold text-xs tracking-[0.14em] uppercase text-slate-300 mb-1">Password</label>
                     <input type="password" id="loginPassword" required
-                        class="w-full px-3 py-2 bg-neon-dark/80 border border-neon-cyan/30 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-cyan"
+                        class="w-full px-3 py-2 bg-doom-void border border-slate-700 rounded text-white placeholder-slate-500 focus:outline-none focus:border-doom-emerald focus:ring-1 focus:ring-doom-emerald"
                         placeholder="Enter your password">
                 </div>
                 <button type="submit"
-                    class="w-full font-arcade text-[10px] sm:text-xs px-4 py-2 rounded bg-neon-cyan text-neon-dark font-bold hover:bg-neon-cyan/80 glow-cyan transition-all transform hover:-translate-y-0.5">
+                    class="w-full font-heading font-extrabold text-sm tracking-[0.18em] uppercase px-4 py-2.5 marvel-bevel-sm bg-doom-emerald text-doom-void hover:bg-doom-glow glow-emerald transition-all">
                     LOGIN
                 </button>
-                <p id="loginError" class="text-[10px] sm:text-xs text-red-400 text-center min-h-[18px]"></p>
+                <p id="loginError" class="text-xs text-red-400 text-center min-h-[18px]"></p>
             </form>
         </div>
     </div>
 
     <!-- Register Modal -->
-    <div id="registerModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80">
-        <div class="bg-neon-card/90 border-2 border-neon-pink rounded-xl w-96 max-w-xl p-6 space-y-4 relative">
-            <div class="flex justify-between items-start">
-                <h2 class="font-arcade text-2xl text-neon-pink">REGISTER</h2>
-                <button id="closeRegisterModal" class="text-neon-cyan hover:text-white hover:scale-125 transition-transform">
+    <div id="registerModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/85 backdrop-blur-sm">
+        <div class="doom-panel-emerald marvel-bevel w-96 max-w-xl p-6 space-y-4 relative mx-4">
+            <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+                <h2 class="font-display font-black text-2xl tracking-wider text-doom-amber">REGISTER</h2>
+                <button id="closeRegisterModal" class="text-slate-400 hover:text-white hover:scale-125 transition-transform">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <form id="registerForm" class="space-y-3">
                 <div>
-                    <label for="registerEmail" class="block text-[10px] sm:text-xs text-neon-pink mb-1">Email</label>
+                    <label for="registerEmail" class="block font-heading font-bold text-xs tracking-[0.14em] uppercase text-slate-300 mb-1">Email</label>
                     <input type="email" id="registerEmail" required
-                        class="w-full px-3 py-2 bg-neon-dark/80 border border-neon-pink/30 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-pink"
+                        class="w-full px-3 py-2 bg-doom-void border border-slate-700 rounded text-white placeholder-slate-500 focus:outline-none focus:border-doom-amber focus:ring-1 focus:ring-doom-amber"
                         placeholder="Enter your email">
                 </div>
                 <div>
-                    <label for="registerPassword" class="block text-[10px] sm:text-xs text-neon-pink mb-1">Password</label>
+                    <label for="registerPassword" class="block font-heading font-bold text-xs tracking-[0.14em] uppercase text-slate-300 mb-1">Password</label>
                     <input type="password" id="registerPassword" required
-                        class="w-full px-3 py-2 bg-neon-dark/80 border border-neon-pink/30 rounded text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-neon-pink"
+                        class="w-full px-3 py-2 bg-doom-void border border-slate-700 rounded text-white placeholder-slate-500 focus:outline-none focus:border-doom-amber focus:ring-1 focus:ring-doom-amber"
                         placeholder="Create a password">
                 </div>
                 <button type="submit"
-                    class="w-full font-arcade text-[10px] sm:text-xs px-4 py-2 rounded border-2 border-neon-pink text-neon-pink hover:bg-neon-pink/10 transition-all">
+                    class="w-full font-heading font-extrabold text-sm tracking-[0.18em] uppercase px-4 py-2.5 marvel-bevel-sm bg-doom-amber text-doom-void hover:bg-amber-300 glow-gold transition-all">
                     REGISTER
                 </button>
-                <p id="registerError" class="text-[10px] sm:text-xs text-red-400 text-center min-h-[18px]"></p>
+                <p id="registerError" class="text-xs text-red-400 text-center min-h-[18px]"></p>
             </form>
         </div>
     </div>
 
     <!-- User Scores Modal -->
-    <div id="userScoresModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80">
-        <div class="bg-neon-card/95 border-2 border-neon-cyan rounded-xl w-full max-w-lg p-6 space-y-4 relative mx-4 max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex justify-between items-start border-b border-neon-cyan/30 pb-3">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-trophy text-neon-yellow text-xl"></i>
+    <div id="userScoresModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/85 backdrop-blur-sm">
+        <div class="doom-panel-emerald marvel-bevel w-full max-w-lg p-6 space-y-4 relative mx-4 max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-trophy text-doom-amber text-xl"></i>
                     <div>
-                        <h2 class="font-arcade text-lg sm:text-xl text-neon-cyan">MY GAME SCORES</h2>
-                        <p id="userScoresEmail" class="text-xs text-gray-400 font-mono"></p>
+                        <h2 class="font-display font-black text-lg sm:text-xl tracking-wider text-doom-glow">MY GAME SCORES</h2>
+                        <p id="userScoresEmail" class="text-xs text-slate-400 font-mono"></p>
                     </div>
                 </div>
-                <button id="closeUserScoresModal" class="text-neon-pink hover:text-white hover:scale-125 transition-transform" aria-label="Close scores modal">
+                <button id="closeUserScoresModal" class="text-slate-400 hover:text-white hover:scale-125 transition-transform" aria-label="Close scores modal">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
 
             <!-- Stats Summary -->
-            <div class="grid grid-cols-3 gap-2 py-1 font-arcade text-center">
-                <div class="p-2.5 rounded bg-neon-dark border border-neon-purple/40">
-                    <div class="text-[9px] text-gray-400">GAMES</div>
-                    <div id="userStatsTotalGames" class="text-sm text-neon-cyan font-bold">0</div>
+            <div class="grid grid-cols-3 gap-2 py-1 font-heading text-center uppercase">
+                <div class="p-2.5 bg-doom-void border border-slate-700">
+                    <div class="text-[10px] tracking-[0.14em] text-slate-400">GAMES</div>
+                    <div id="userStatsTotalGames" class="text-lg font-display font-black text-doom-glow">0</div>
                 </div>
-                <div class="p-2.5 rounded bg-neon-dark border border-neon-pink/40">
-                    <div class="text-[9px] text-gray-400">BEST SCORE</div>
-                    <div id="userStatsBestScore" class="text-sm text-neon-pink font-bold">0</div>
+                <div class="p-2.5 bg-doom-void border border-doom-emerald/40">
+                    <div class="text-[10px] tracking-[0.14em] text-slate-400">BEST SCORE</div>
+                    <div id="userStatsBestScore" class="text-lg font-display font-black text-white">0</div>
                 </div>
-                <div class="p-2.5 rounded bg-neon-dark border border-neon-yellow/40">
-                    <div class="text-[9px] text-gray-400">RECENT</div>
-                    <div id="userStatsRecentScore" class="text-sm text-neon-yellow font-bold">0</div>
+                <div class="p-2.5 bg-doom-void border border-doom-amber/40">
+                    <div class="text-[10px] tracking-[0.14em] text-slate-400">RECENT</div>
+                    <div id="userStatsRecentScore" class="text-lg font-display font-black text-doom-amber">0</div>
                 </div>
             </div>
 
             <!-- Scores List -->
             <div class="flex-1 overflow-y-auto space-y-2 pr-1 min-h-[160px]">
-                <div id="userScoresLoading" class="text-center py-8 text-neon-cyan font-arcade text-xs">
+                <div id="userScoresLoading" class="text-center py-8 text-doom-glow font-heading font-bold text-sm tracking-widest uppercase">
                     <i class="fa-solid fa-spinner fa-spin mr-2"></i> LOADING SCORES...
                 </div>
                 <div id="userScoresList" class="space-y-2 font-mono text-xs hidden">
                     <!-- Populated dynamically -->
                 </div>
-                <div id="userScoresEmpty" class="hidden text-center py-8 text-gray-400 font-arcade text-[10px]">
-                    <i class="fa-solid fa-gamepad text-2xl text-gray-600 mb-2 block"></i>
-                    NO SCORES RECORDED YET.<br><span class="text-gray-500">PLAY A GAME TO LOG YOUR HIGH SCORES!</span>
+                <div id="userScoresEmpty" class="hidden text-center py-8 text-slate-400 font-heading text-xs tracking-wider uppercase">
+                    <i class="fa-solid fa-gamepad text-2xl text-slate-600 mb-2 block"></i>
+                    NO SCORES RECORDED YET.<br><span class="text-slate-500">PLAY A GAME TO LOG YOUR HIGH SCORES!</span>
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-neon-cyan/20 flex justify-between items-center">
-                <button id="refreshUserScoresBtn" class="font-arcade text-[9px] px-3 py-1.5 rounded bg-neon-cyan/10 border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/20 transition-all flex items-center gap-1.5" title="Refresh user scores">
+            <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+                <button id="refreshUserScoresBtn" class="font-heading font-bold text-xs tracking-[0.14em] uppercase px-3.5 py-1.5 marvel-bevel-sm bg-doom-emerald/15 border border-doom-emerald/50 text-doom-glow hover:bg-doom-emerald/25 transition-all flex items-center gap-1.5" title="Refresh user scores">
                     <i class="fa-solid fa-rotate-right"></i> REFRESH
                 </button>
-                <button id="closeUserScoresBottomBtn" class="font-arcade text-[9px] px-4 py-1.5 rounded bg-neon-pink text-white font-bold hover:bg-neon-pink/80 glow-pink transition-all">
+                <button id="closeUserScoresBottomBtn" class="font-heading font-extrabold text-xs tracking-[0.16em] uppercase px-5 py-1.5 marvel-bevel-sm bg-doom-emerald text-doom-void hover:bg-doom-glow transition-all">
                     CLOSE
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Floating Raiden Interceptor Quick Access Widget -->
-    <aside id="floatingMoonRabbitWidget" class="fixed bottom-20 md:bottom-6 right-6 z-40 group select-none hidden sm:block" aria-label="Raiden Quick Launch">
-        <a href="games/raiden/index.html" onclick="playRetroSound('click')" class="flex items-center gap-2.5 bg-neon-dark/95 backdrop-blur-md border-2 border-neon-cyan/80 rounded-full py-2 px-3.5 shadow-[0_0_20px_rgba(0,243,255,0.35)] hover:shadow-[0_0_30px_rgba(255,0,127,0.7)] hover:border-neon-pink transition-all transform hover:scale-105 group" title="Play Raiden: Cosmic Air-Raid">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-neon-cyan to-neon-pink flex items-center justify-center text-lg animate-bounce shadow-inner">
-                ☄️
+    <!-- Floating Avengers: Doomsday Quick Access Widget -->
+    <aside id="floatingMoonRabbitWidget" class="fixed bottom-20 md:bottom-6 right-6 z-40 group select-none hidden sm:block" aria-label="Avengers: Doomsday Quick Launch">
+        <a href="games/avengers-doomsday/index.html" onclick="playRetroSound('click')" class="flex items-center gap-2.5 bg-doom-void/95 backdrop-blur-md border border-doom-emerald/80 marvel-bevel py-2 px-4 shadow-[0_0_24px_rgba(16,185,129,0.35)] hover:shadow-[0_0_32px_rgba(251,191,36,0.45)] hover:border-doom-amber transition-all transform hover:scale-105 group" title="Play Avengers: Doomsday 16-Bit Beat 'Em Up">
+            <div class="w-8 h-8 marvel-bevel-sm bg-gradient-to-br from-doom-emerald to-doom-cloak border border-doom-glow/60 flex items-center justify-center font-display font-black text-sm text-white shadow-inner">
+                A
             </div>
-            <div class="font-arcade text-[9px] text-neon-cyan group-hover:text-white transition-colors">
-                <span>RAIDEN: SCRAMBLE NOW</span>
-                <span class="block text-[7px] text-neon-yellow font-sans tracking-tight">COSMIC AIR-RAID ⚡</span>
+            <div class="leading-tight">
+                <span class="block font-heading font-extrabold text-xs tracking-[0.14em] uppercase text-doom-glow group-hover:text-white transition-colors">AVENGERS: DOOMSDAY</span>
+                <span class="block text-[10px] font-heading font-bold tracking-[0.12em] uppercase text-doom-amber">PLAY 16-BIT EDITION ⚡</span>
             </div>
         </a>
     </aside>

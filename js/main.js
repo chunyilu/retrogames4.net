@@ -38,22 +38,21 @@ function dismissFestivalBanner() {
     if (banner) {
         banner.style.display = 'none';
         try {
-            sessionStorage.setItem('november_event_banner_dismissed', 'true');
-            sessionStorage.setItem('moon_festival_banner_dismissed', 'true');
+            sessionStorage.setItem('doomsday_event_banner_dismissed', 'true');
         } catch (e) {}
     }
 }
 
 function checkFestivalBanner() {
     try {
-        if (sessionStorage.getItem('november_event_banner_dismissed') === 'true') {
+        if (sessionStorage.getItem('doomsday_event_banner_dismissed') === 'true') {
             const banner = document.getElementById('moonFestivalBanner');
             if (banner) banner.style.display = 'none';
         }
     } catch (e) {}
 }
 
-// Genre Route Metadata (GamesNostalgia Style — Full 12 Genres)
+// Genre Route Metadata (Full 12 Genres)
 const GENRE_METADATA = {
     'all': { label: 'ALL RETRO CLASSICS', path: '/games/all', filterId: 'vaultFilter-all' },
     'shooter': { label: 'SHOOTER GAMES', path: '/games/shooter', filterId: 'vaultFilter-shooter' },
@@ -70,8 +69,8 @@ const GENRE_METADATA = {
     'sports': { label: 'RETRO SPORTS ARENA', path: '/games/sports', filterId: 'vaultFilter-sports' },
     'simulation': { label: 'SIMULATION & MANAGEMENT', path: '/games/simulation', filterId: 'vaultFilter-simulation' },
     'action': { label: 'ACTION ARCADE', path: '/games/action-adventure', filterId: 'vaultFilter-shooter' },
-    'featured': { label: 'NOVEMBER SHOWCASE', path: '/games/featured', filterId: 'vaultFilter-featured' },
-    'moon-festival': { label: 'COSMIC EVENT SHOWCASE', path: '/games/featured', filterId: 'vaultFilter-featured' }
+    'featured': { label: 'DOOMSDAY SHOWCASE', path: '/games/featured', filterId: 'vaultFilter-featured' },
+    'moon-festival': { label: 'DOOMSDAY SHOWCASE', path: '/games/featured', filterId: 'vaultFilter-featured' }
 };
 
 // --- Responsive Genre Sidebar Menu (Coding2GO Pattern: toggleSidebar, toggleSubMenu, closeAllSubMenus) ---
@@ -234,17 +233,21 @@ function filterVault(category, btnElement) {
 
     const buttons = document.querySelectorAll('.vault-filter-btn');
     buttons.forEach(btn => {
-        btn.classList.remove('bg-neon-pink', 'text-white', 'bg-neon-yellow', 'text-black', 'border-neon-yellow', 'bg-gradient-to-r', 'from-yellow-400', 'to-amber-500');
-        btn.classList.add('bg-neon-card', 'text-gray-300', 'border-gray-700');
+        btn.classList.remove(
+            'bg-doom-emerald', 'text-doom-void', 'font-extrabold',
+            'bg-neon-pink', 'text-white', 'bg-neon-yellow', 'text-black', 'border-neon-yellow',
+            'bg-gradient-to-r', 'from-doom-emerald', 'to-doom-amber', 'from-yellow-400', 'to-amber-500'
+        );
+        btn.classList.add('bg-doom-panel', 'text-slate-300', 'border', 'border-slate-700');
     });
 
     const activeBtn = btnElement || document.getElementById(meta.filterId) || (typeof window !== 'undefined' && window.event?.currentTarget ? window.event.currentTarget : null);
     if (activeBtn && activeBtn.classList && activeBtn.classList.contains('vault-filter-btn')) {
-        activeBtn.classList.remove('bg-neon-card', 'text-gray-300', 'border-gray-700');
+        activeBtn.classList.remove('bg-doom-panel', 'text-slate-300', 'border-slate-700', 'text-doom-amber', 'border-doom-amber/50');
         if (normalized === 'moon-festival' || normalized === 'featured') {
-            activeBtn.classList.add('bg-gradient-to-r', 'from-yellow-400', 'to-amber-500', 'text-black', 'font-bold');
+            activeBtn.classList.add('bg-gradient-to-r', 'from-doom-emerald', 'to-doom-amber', 'text-doom-void', 'font-extrabold');
         } else {
-            activeBtn.classList.add('bg-neon-pink', 'text-white', 'font-bold');
+            activeBtn.classList.add('bg-doom-emerald', 'text-doom-void', 'font-extrabold');
         }
     }
 
@@ -705,16 +708,21 @@ function startCyberMazeGame() {
 // Authentication & Score state
 let currentUser = null;
 const API_BASE_URL = window.API_BASE_URL || 'https://retrogames-service.onrender.com';
-let currentLeaderboardGame = 'breakout';
+let currentLeaderboardGame = 'avengers-doomsday';
 let userScoresData = [];
 
 // Game Display Names Map
 const GAME_NAMES = {
+    'avengers-doomsday': 'Avengers: Doomsday',
     'breakout': 'Retro Breakout',
+    'raiden': 'Raiden',
     'cyber-maze': 'Cyber Maze',
     'moon-festival': 'Moon Festival',
     'neon-defender': 'Neon Defender',
     'block-stacker': 'Block Stacker',
+    'streets-of-neon': 'Streets of Neon',
+    'lcm-hero': 'LCM Hero Adventure',
+    'kpop-demon-hunters': 'K-Pop Demon Hunters',
     'galaxian': 'Galaxian'
 };
 
@@ -875,9 +883,9 @@ function updateLeaderboardTabUI(activeGameId) {
     tabs.forEach(tab => {
         const tabGameId = tab.id.replace('leaderboardTab-', '');
         if (tabGameId === activeGameId) {
-            tab.className = 'leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-pink text-white font-bold transition-all';
+            tab.className = 'leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-emerald text-doom-void font-extrabold transition-all';
         } else {
-            tab.className = 'leaderboard-tab-btn px-3.5 py-1.5 rounded bg-neon-card text-gray-300 border border-gray-700 hover:border-neon-cyan transition-all';
+            tab.className = 'leaderboard-tab-btn px-3.5 py-2 marvel-bevel-sm bg-doom-panel text-slate-300 border border-slate-700 hover:border-doom-emerald transition-all';
         }
     });
 }
@@ -888,10 +896,10 @@ function renderLeaderboard(scores, gameId) {
 
     if (!scores || scores.length === 0) {
         listEl.innerHTML = `
-            <div class="p-8 text-center text-gray-400 font-arcade text-xs space-y-2">
-                <i class="fa-solid fa-gamepad text-2xl text-gray-600 mb-1 block"></i>
+            <div class="p-8 text-center text-slate-400 font-heading font-bold text-sm tracking-wider uppercase space-y-2">
+                <i class="fa-solid fa-gamepad text-2xl text-slate-600 mb-1 block"></i>
                 <div>NO SCORES RECORDED YET FOR ${getGameDisplayName(gameId).toUpperCase()}</div>
-                <p class="text-[10px] text-neon-cyan">Be the first player to set a high score!</p>
+                <p class="text-xs text-doom-glow">Be the first operative to set a high score!</p>
             </div>
         `;
         return;
@@ -900,9 +908,9 @@ function renderLeaderboard(scores, gameId) {
     listEl.innerHTML = scores.slice(0, 10).map((item, index) => {
         const rank = index + 1;
         let rankBadge = `${rank}TH`;
-        let rankClass = 'text-gray-400';
-        if (rank === 1) { rankBadge = '1ST'; rankClass = 'text-neon-yellow'; }
-        else if (rank === 2) { rankBadge = '2ND'; rankClass = 'text-gray-300'; }
+        let rankClass = 'text-slate-400';
+        if (rank === 1) { rankBadge = '1ST'; rankClass = 'text-doom-amber'; }
+        else if (rank === 2) { rankBadge = '2ND'; rankClass = 'text-slate-300'; }
         else if (rank === 3) { rankBadge = '3RD'; rankClass = 'text-amber-600'; }
 
         const playerName = item.username || item.player || item.email || (item.user_id ? `PLAYER #${item.user_id}` : (item.userId ? `PLAYER #${item.userId}` : 'RETRO_PLAYER'));
@@ -910,13 +918,13 @@ function renderLeaderboard(scores, gameId) {
         const dateStr = item.created_at || item.date || item.timestamp ? new Date(item.created_at || item.date || item.timestamp).toLocaleDateString() : '';
 
         return `
-            <div class="p-4 flex justify-between items-center hover:bg-neon-pink/10 transition-colors">
+            <div class="p-4 flex justify-between items-center hover:bg-doom-emerald/10 transition-colors">
                 <span class="flex items-center gap-3">
                     <span class="font-arcade text-xs ${rankClass} w-8">${rankBadge}</span>
                     <span class="text-white font-bold font-mono tracking-wide">${escapeHtml(playerName)}</span>
-                    ${dateStr ? `<span class="hidden sm:inline text-[10px] text-gray-500 font-mono">(${dateStr})</span>` : ''}
+                    ${dateStr ? `<span class="hidden sm:inline text-[10px] text-slate-500 font-mono">(${dateStr})</span>` : ''}
                 </span>
-                <span class="text-neon-pink font-bold font-mono text-base sm:text-lg">${scoreVal}</span>
+                <span class="text-doom-glow font-bold font-mono text-base sm:text-lg">${scoreVal}</span>
             </div>
         `;
     }).join('');
@@ -927,10 +935,20 @@ function renderFallbackLeaderboard(gameId) {
     if (!listEl) return;
 
     const fallbackData = {
+        'avengers-doomsday': [
+            { player: 'GOD_EMPEROR_SLAYER', score: 86400 },
+            { player: 'CAPTAIN_SAM_16B', score: 68200 },
+            { player: 'TEN_RINGS_MASTER', score: 54900 }
+        ],
         'breakout': [
             { player: 'CYBER_KING99', score: 999850 },
             { player: 'PIXEL_QUEEN', score: 874200 },
             { player: 'NEON_WAVE', score: 752110 }
+        ],
+        'raiden': [
+            { player: 'ACE_INTERCEPTOR', score: 248500 },
+            { player: 'LEONID_PILOT', score: 192400 },
+            { player: 'RAIDEN_ONE', score: 154000 }
         ],
         'cyber-maze': [
             { player: 'MAZE_MASTER', score: 1000 },
@@ -946,10 +964,25 @@ function renderFallbackLeaderboard(gameId) {
             { player: 'STACK_MASTER', score: 84500 },
             { player: 'POLY_KING', score: 62100 },
             { player: 'TETRO_NINJA', score: 45800 }
+        ],
+        'streets-of-neon': [
+            { player: 'AXEL_SYNDICATE', score: 42800 },
+            { player: 'NEON_BRAWLER', score: 31500 },
+            { player: 'ALLEY_STRIKER', score: 22900 }
+        ],
+        'lcm-hero': [
+            { player: 'GRAND_ARITHMANCER', score: 1850 },
+            { player: 'SIR_EUCLID', score: 1400 },
+            { player: 'LADY_HYPATIA', score: 1050 }
+        ],
+        'kpop-demon-hunters': [
+            { player: 'HUNTRIX_RUMI', score: 14850 },
+            { player: 'MIRA_ENCORE', score: 11200 },
+            { player: 'ZOEY_SLAYER', score: 8900 }
         ]
     };
 
-    const scores = fallbackData[gameId] || fallbackData['breakout'];
+    const scores = fallbackData[gameId] || fallbackData['avengers-doomsday'];
     renderLeaderboard(scores, gameId);
 }
 
@@ -1059,14 +1092,14 @@ function renderUserScores(scores) {
             }) : 'Recent';
 
             return `
-                <div class="p-3 bg-neon-dark/80 rounded border border-neon-purple/30 flex justify-between items-center hover:border-neon-cyan transition-colors">
+                <div class="p-3 bg-doom-void/90 rounded border border-slate-700/80 flex justify-between items-center hover:border-doom-emerald transition-colors">
                     <div class="space-y-1">
-                        <div class="font-arcade text-[10px] text-neon-cyan uppercase">${escapeHtml(gameName)}</div>
-                        <div class="text-[10px] text-gray-500 font-mono">${escapeHtml(dateStr)}</div>
+                        <div class="font-heading font-bold text-xs tracking-wider text-doom-glow uppercase">${escapeHtml(gameName)}</div>
+                        <div class="text-[10px] text-slate-500 font-mono">${escapeHtml(dateStr)}</div>
                     </div>
                     <div class="text-right">
-                        <div class="text-neon-pink font-bold font-mono text-base">${scoreVal}</div>
-                        <div class="text-[9px] text-gray-400 font-mono">PTS</div>
+                        <div class="text-doom-amber font-bold font-mono text-base">${scoreVal}</div>
+                        <div class="text-[9px] text-slate-400 font-mono">PTS</div>
                     </div>
                 </div>
             `;
@@ -1491,67 +1524,15 @@ if (document.readyState === 'loading') {
         initAuth();
         initMobileMenu();
         initGenreSidebar();
-        loadLeaderboard('breakout');
+        loadLeaderboard('avengers-doomsday');
     });
 } else {
     checkFestivalBanner();
     initAuth();
     initMobileMenu();
     initGenreSidebar();
-    loadLeaderboard('breakout');
+    loadLeaderboard('avengers-doomsday');
 }
-
-// Register November Showcase & new playable games display names & fallback leaderboards
-GAME_NAMES['raiden'] = 'Raiden';
-GAME_NAMES['streets-of-neon'] = 'Streets of Neon';
-GAME_NAMES['lcm-hero'] = 'LCM Hero Adventure';
-GAME_NAMES['kpop-demon-hunters'] = 'K-Pop Demon Hunters';
-GAME_NAMES['avengers-doomsday'] = 'Avengers: Doomsday';
-
-const _origRenderFallbackLeaderboard = renderFallbackLeaderboard;
-renderFallbackLeaderboard = function(gameId) {
-    if (gameId === 'raiden') {
-        renderLeaderboard([
-            { player: 'ACE_INTERCEPTOR', score: 248500 },
-            { player: 'LEONID_PILOT', score: 192400 },
-            { player: 'RAIDEN_ONE', score: 154000 }
-        ], 'raiden');
-        return;
-    }
-    if (gameId === 'streets-of-neon') {
-        renderLeaderboard([
-            { player: 'AXEL_SYNDICATE', score: 42800 },
-            { player: 'NEON_BRAWLER', score: 31500 },
-            { player: 'ALLEY_STRIKER', score: 22900 }
-        ], 'streets-of-neon');
-        return;
-    }
-    if (gameId === 'lcm-hero') {
-        renderLeaderboard([
-            { player: 'GRAND_ARITHMANCER', score: 1850 },
-            { player: 'SIR_EUCLID', score: 1400 },
-            { player: 'LADY_HYPATIA', score: 1050 }
-        ], 'lcm-hero');
-        return;
-    }
-    if (gameId === 'kpop-demon-hunters') {
-        renderLeaderboard([
-            { player: 'HUNTRIX_RUMI', score: 14850 },
-            { player: 'MIRA_ENCORE', score: 11200 },
-            { player: 'ZOEY_SLAYER', score: 8900 }
-        ], 'kpop-demon-hunters');
-        return;
-    }
-    if (gameId === 'avengers-doomsday') {
-        renderLeaderboard([
-            { player: 'GOD_EMPEROR_SLAYER', score: 86400 },
-            { player: 'CAPTAIN_SAM_16B', score: 68200 },
-            { player: 'TEN_RINGS_MASTER', score: 54900 }
-        ], 'avengers-doomsday');
-        return;
-    }
-    _origRenderFallbackLeaderboard(gameId);
-};
 
 // Export functions needed by HTML onclick attributes and games
 window.toggleSound = toggleSound;
