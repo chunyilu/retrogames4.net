@@ -328,6 +328,9 @@ function launchDemo(title) {
     } else if (title === 'K-Pop Demon Hunters' || title === 'HUNTRIX: K-Pop Demon Hunters' || title === 'HUNTRIX' || title === 'kpop-demon-hunters' || title === 'KPopDemonHunters') {
         // Open HUNTRIX: K-Pop Demon Hunters 16-bit beat 'em up game
         window.location.href = 'games/kpop-demon-hunters/index.html';
+    } else if (title === 'Avengers: Doomsday' || title === 'Avengers Doomsday' || title === 'avengers-doomsday' || title === 'AvengersDoomsday') {
+        // Open Avengers: Doomsday 16-bit multiverse beat 'em up game
+        window.location.href = 'games/avengers-doomsday/index.html';
     } else {
         alert(`Loading demo instance for [${title}] on retrogames4.net!`);
     }
@@ -1503,6 +1506,7 @@ GAME_NAMES['raiden'] = 'Raiden';
 GAME_NAMES['streets-of-neon'] = 'Streets of Neon';
 GAME_NAMES['lcm-hero'] = 'LCM Hero Adventure';
 GAME_NAMES['kpop-demon-hunters'] = 'K-Pop Demon Hunters';
+GAME_NAMES['avengers-doomsday'] = 'Avengers: Doomsday';
 
 const _origRenderFallbackLeaderboard = renderFallbackLeaderboard;
 renderFallbackLeaderboard = function(gameId) {
@@ -1536,6 +1540,14 @@ renderFallbackLeaderboard = function(gameId) {
             { player: 'MIRA_ENCORE', score: 11200 },
             { player: 'ZOEY_SLAYER', score: 8900 }
         ], 'kpop-demon-hunters');
+        return;
+    }
+    if (gameId === 'avengers-doomsday') {
+        renderLeaderboard([
+            { player: 'GOD_EMPEROR_SLAYER', score: 86400 },
+            { player: 'CAPTAIN_SAM_16B', score: 68200 },
+            { player: 'TEN_RINGS_MASTER', score: 54900 }
+        ], 'avengers-doomsday');
         return;
     }
     _origRenderFallbackLeaderboard(gameId);

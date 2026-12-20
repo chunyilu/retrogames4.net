@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVENGERS: DOOMSDAY // 16-Bit Multiverse Beat 'Em Up - RetroGames4.net</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307120e'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='monospace' font-weight='900' font-size='20' fill='%23fde047'%3EA%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-void: #05080d;
+      --cabinet-dark: #0e131b;
+      --cabinet-mid: #17202c;
+      --cabinet-edge: #29384a;
+      --doom-emerald: #10b981;
+      --doom-emerald-bright: #34d399;
+      --doom-gold: #f59e0b;
+      --doom-gold-bright: #fde047;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #06090f 0%, #0b111a 55%, #04070b 100%);
+      color: var(--text-main);
+      font-family: "Courier New", Consolas, "Lucida Console", monospace;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .cabinet {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      width: min(96vw, calc((96vh - 108px) * 16 / 9), 1160px);
+      min-width: 520px;
+      background: linear-gradient(180deg, #1b2432 0%, #101620 14%, #0c1119 86%, #17202c 100%);
+      border: 2px solid #2b3b4e;
+      border-radius: 14px;
+      box-shadow:
+        0 0 0 1px rgba(16, 185, 129, 0.25),
+        0 0 42px rgba(16, 185, 129, 0.14),
+        0 24px 64px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    /* Top Arcade Marquee Header */
+    .marquee {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      background:
+        linear-gradient(90deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.92) 32%, rgba(15, 23, 42, 0.92) 68%, rgba(245, 158, 11, 0.14) 100%);
+      border-bottom: 2px solid #243447;
+    }
+
+    .marquee-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #05120d;
+      background: linear-gradient(145deg, var(--doom-gold-bright) 0%, var(--doom-gold) 52%, var(--doom-emerald) 100%);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-title strong {
+      font-size: 14px;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #fffbeb 0%, #fcd34d 48%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-title span {
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .marquee-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .cab-btn {
+      appearance: none;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 5px 10px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    .cab-btn:hover {
+      border-color: var(--doom-emerald);
+      color: #f8fafc;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .cab-btn:active {
+      transform: translateY(1px);
+    }
+
+    .cab-btn.active {
+      border-color: var(--doom-emerald-bright);
+      color: #ecfdf5;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.32) 0%, rgba(6, 78, 59, 0.6) 100%);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.32);
+    }
+
+    .cab-btn.vault-link {
+      text-decoration: none;
+      border-color: #38bdf8;
+      color: #7dd3fc;
+      background: linear-gradient(180deg, rgba(14, 116, 144, 0.35) 0%, rgba(15, 23, 42, 0.85) 100%);
+    }
+
+    .cab-btn.vault-link:hover {
+      border-color: #67e8f9;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    .cab-btn.muted {
+      border-color: #ef4444;
+      color: #fecaca;
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.32) 0%, rgba(69, 10, 10, 0.65) 100%);
+    }
+
+    .led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #475569;
+      display: inline-block;
+    }
+
+    .cab-btn.active .led {
+      background: #34d399;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    .cab-btn.muted .led {
+      background: #f87171;
+      box-shadow: 0 0 6px #f87171;
+    }
+
+    /* Recessed CRT Bezel */
+    .bezel {
+      position: relative;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, #090d14 0%, #101622 50%, #090d14 100%);
+    }
+
+    .screen-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020408;
+      border: 3px solid #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(245, 158, 11, 0.16);
+    }
+
+    canvas#game {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: #02040a;
+    }
+
+    /* Optional CRT Scanlines & Phosphor Vignette Modes: crt-arcade | crt-scanlines | crt-off */
+    .crt-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .screen-frame.crt-arcade canvas#game {
+      filter: contrast(1.04) saturate(1.07);
+    }
+
+    .screen-frame.crt-arcade .crt-overlay {
+      opacity: 1;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.24) 0px,
+          rgba(0, 0, 0, 0.24) 1px,
+          rgba(52, 211, 153, 0.025) 1px,
+          rgba(255, 255, 255, 0.02) 3px
+        ),
+        radial-gradient(ellipse at center, rgba(16, 185, 129, 0.03) 0%, transparent 58%, rgba(0, 0, 0, 0.48) 100%);
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.60),
+        inset 0 0 8px rgba(16, 185, 129, 0.14);
+    }
+
+    .screen-frame.crt-scanlines .crt-overlay,
+    .screen-frame.crt-on .crt-overlay {
+      opacity: 0.85;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          rgba(255, 255, 255, 0.015) 1px,
+          rgba(255, 255, 255, 0.015) 3px
+        );
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .screen-frame.crt-off .crt-overlay {
+      opacity: 0;
+    }
+
+    /* Bottom Arcade Control Deck Strip */
+    .controls-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 12px;
+      padding: 8px 12px 10px;
+      background: linear-gradient(180deg, #121a26 0%, #0a0f17 100%);
+      border-top: 2px solid #243447;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .ctrl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .ctrl-label {
+      color: var(--doom-gold-bright);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #273549 0%, #151e2c 100%);
+      border: 1px solid #475569;
+      border-bottom-width: 2px;
+      color: #f8fafc;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    @media (max-width: 680px) {
+      .cabinet {
+        min-width: 0;
+        width: 98vw;
+      }
+      .brand-title span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="cabinet" role="application" aria-label="Avengers: Doomsday Arcade Cabinet">
+    <header class="marquee">
+      <div class="marquee-brand">
+        <a href="../../index.html#catalog" class="cab-btn vault-link" title="Return to RetroGames4.net Games Vault">&larr; BACK TO VAULT</a>
+        <div class="brand-emblem" aria-hidden="true">A</div>
+        <div class="brand-title">
+          <strong>AVENGERS: DOOMSDAY</strong>
+          <span>System 16B &bull; Multiverse Arcade Beat 'Em Up</span>
+        </div>
+      </div>
+      <div class="marquee-actions">
+        <button id="res-toggle" class="cab-btn active" type="button" aria-pressed="true" title="Toggle 2x HD / 1x Pixel resolution">
+          <span class="led"></span>HD: 2X
+        </button>
+        <button id="crt-toggle" class="cab-btn active" type="button" aria-pressed="true" title="Cycle CRT display mode (Arcade / Scanlines / Off)">
+          <span class="led"></span>CRT: ARCADE
+        </button>
+        <button id="mute-toggle" class="cab-btn active" type="button" aria-pressed="false" title="Toggle Web Audio sound &amp; music">
+          <span class="led"></span>AUDIO: ON
+        </button>
+      </div>
+    </header>
+
+    <section class="bezel">
+      <div id="screen-frame" class="screen-frame crt-arcade">
+        <canvas id="game" width="480" height="270"></canvas>
+        <div id="crt-overlay" class="crt-overlay" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <footer class="controls-strip" aria-label="Arcade Controls">
+      <div class="ctrl-item"><span class="ctrl-label">Move</span><span class="kbd">Arrows / WASD</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Attack</span><span class="kbd">Z / J</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Signature</span><span class="kbd">Hold Z / J</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Jump</span><span class="kbd">X / K</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Magic</span><span class="kbd">C / L</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Rear Sweep</span><span class="kbd">V / U</span><span>or</span><span class="kbd">Atk+Jump</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Dash</span><span class="kbd">2x L/R</span><span>or</span><span class="kbd">Shift</span></div>
+      <div class="ctrl-item"><span class="ctrl-label">Pause</span><span class="kbd">P / Esc</span></div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
