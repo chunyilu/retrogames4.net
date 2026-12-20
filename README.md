@@ -1,109 +1,116 @@
-# 🎮 retrogames4.net — 霓虹街機懷舊遊戲大廳
+# 🎮 retrogames4.net — Neon Synthwave Retro Arcade Portal
 
-基於 HTML5、CSS3、JavaScript、HTML5 `<canvas>` 與 Tailwind CSS 建構的網頁端復古霓虹街機（Neon Synthwave）遊戲大廳。
+> 🌐 **Language:** **English** | [繁體中文](./README.zh-TW.md)
 
----
-
-## ✨ 專案簡介
-
-`retrogames4.net` 是一個可在瀏覽器中直接暢玩的復古街機遊戲平台，融合了 80/90 年代 CRT 掃描線、霓虹發光美學與 Web Audio 合成器音效（Tone.js），並提供帳號註冊登入、個人戰績統計以及全球積分排行榜（Hall of Fame）。
-
-### 🕹️ 收錄的可玩遊戲
-
-1. **內嵌街機房（Arcade Room）：**
-   - **Retro Breakout（霓虹打磚塊）：** 經典擋板彈球擊碎霓虹磚塊，支援全螢幕與觸控操作。
-   - **Cyber Maze（賽博迷宮 - 街機內嵌版）：** 可在街機框體內一鍵切換遊玩的霓虹迷宮逃脫遊戲。
-2. **遊戲寶庫（Games Vault）獨立遊戲：**
-   - **🚀 Raiden（雷電：星際空襲）** `games/raiden/` — 縱向捲軸空戰射擊遊戲，包含 8 個關卡、武器升級系統、全畫面炸彈與巨型 Boss 戰。
-   - **🥊 Streets of Neon（霓虹街頭）** `games/streets-of-neon/` — 2.5D 街機橫向捲軸動作格鬥遊戲，支援三連擊、跳躍飛踢與旋風必殺技（AoE）。
-   - **🎤 HUNTRIX: K-Pop Demon Hunters（韓流惡魔獵人）** `games/kpop-demon-hunters/` — 4 大關卡 16-Bit 像素風橫向捲軸清版動作遊戲（首爾屋頂、弘大霓虹夜市、首爾空中特快車、魂門王座），可操作 Rumi、Mira、Zoey 三位獵人，善用互動道具與雙向機關、對戰雙人 Boss 與最終魔王 Gwi-Ma。
-   - **⚔️ LCM Hero Adventure（最小公倍數勇者大冒險）** `games/lcm-hero/` — 2D 數學教育 JRPG，包含四大數學關卡區域、數學護盾回合制戰鬥、**短除法（Short Division）教學仙子**、裝備商店與 **Adaptive Edge AI** 離線自適應難度模型。
-   - **🌕 Moon Festival: Jade Rabbit（中秋保衛戰：玉兔戰柚子怪）** `games/moon-festival/` — 玉兔太空射擊遊戲，橫跨多個星系保衛滿月。
-   - **🧱 Block Stacker（霓虹俄羅斯方塊）** `games/block-stacker/` — 經典多格骨牌消除益智遊戲，支援暫存佇列（Hold）、連擊與加速挑戰。
-   - **👻 Cyber Maze（賽博迷宮獨立版）** `games/cyber-maze/` — 穿越霓虹網格迷宮並抵達終點記錄高分。
+A browser-based retro neon synthwave arcade games portal built with HTML5, CSS3, JavaScript, HTML5 `<canvas>`, and Tailwind CSS.
 
 ---
 
-## 📂 專案目錄結構
+## ✨ Overview
+
+`retrogames4.net` is an instant-play browser retro arcade platform blending 80s/90s CRT scanlines, neon glow aesthetics, and Web Audio synthesizer sound effects (Tone.js), complete with user registration & login, personal score history, and global leaderboards (Hall of Fame).
+
+### 🕹️ Playable Games
+
+1. **Embedded Arcade Room:**
+   - **Retro Breakout:** Classic neon brick-breaker with paddle physics, fullscreen mode, and touch controls.
+   - **Cyber Maze (Arcade Edition):** Switch directly inside the arcade cabinet to play a neon maze escape challenge.
+2. **Games Vault (Standalone Games):**
+   - **🛡️ Avengers: Doomsday** `games/avengers-doomsday/` — Golden Axe-inspired 16-bit Marvel multiverse beat 'em up featuring Captain America (Sam Wilson), Shang-Chi, The Thing, and Cyclops across 4 colliding realities (New York Incursion, X-Mansion Ruins, Latverian Citadel & Collection Vault, and Yggdrasil) to defeat 3-phase God Emperor Doom, complete with unique combos, Hold-Z signatures, rideable mounts, tiered Magic ultimates, and Nexus Campfire Bonus Rounds.
+   - **🚀 Raiden** `games/raiden/` — Vertical-scrolling shoot-'em-up across 8 stages featuring weapon upgrades, screen-clearing bombs, and giant boss battles.
+   - **🥊 Streets of Neon** `games/streets-of-neon/` — 2.5D retro arcade belt-scrolling beat 'em up supporting 3-hit combos, jump kicks, and whirlwind AoE specials.
+   - **🎤 HUNTRIX: K-Pop Demon Hunters** `games/kpop-demon-hunters/` — 4-stage 16-bit pixel-art belt-scrolling beat 'em up (Seoul Rooftops, Hongdae Neon Night Market, Seoul Sky Express, Honmoon Throne) starring Rumi, Mira, and Zoey with interactive props, two-way stage hazards, duo bosses, and final boss Gwi-Ma.
+   - **⚔️ LCM Hero Adventure** `games/lcm-hero/` — 2D educational math JRPG featuring 4 math zones, math-shield turn-based combat, a **Short Division tutorial fairy**, equipment shop, and an offline **Adaptive Edge AI** difficulty model.
+   - **🌕 Moon Festival: Jade Rabbit** `games/moon-festival/` — Jade Rabbit space shooter defending the full moon across multiple star systems against Grapefruit Monsters.
+   - **🧱 Block Stacker** `games/block-stacker/` — Classic neon polyomino puzzle game with Hold queue, combos, and accelerating speed challenges.
+   - **👻 Cyber Maze (Standalone)** `games/cyber-maze/` — Navigate the neon grid labyrinth to reach the exit and post high scores.
+
+---
+
+## 📂 Project Structure
 
 ```text
 .
-├── index.html                  # 主頁面：主題橫幅、內嵌街機房、遊戲寶庫、排行榜與登入/註冊彈窗
-├── AGENTS.md                   # AI 編碼代理開發規範與架構說明文件
-├── package.json                # NPM 腳本與 Tailwind CSS 套件設定
-├── tailwind.config.js          # Tailwind 主題設定（自訂 neon 配色與字型）
+├── index.html                      # Main portal: themed hero banner, embedded arcade room, Games Vault, leaderboards & auth modals
+├── README.md                       # Project documentation (English)
+├── README.zh-TW.md                 # Project documentation (Traditional Chinese)
+├── AGENTS.md                       # AI coding agent guidelines and architecture reference
+├── package.json                    # NPM scripts and Tailwind CSS devDependencies
+├── tailwind.config.js              # Tailwind theme configuration (custom neon palette & fonts)
 ├── css/
-│   ├── input.css               # Tailwind 指令入口檔案
-│   ├── styles.css              # 自訂樣式：CRT 掃描線、霓虹光效、流星雨動畫與網格背景
-│   └── tailwind.css            # 編譯產生的 Tailwind CSS 檔案
+│   ├── input.css                   # Tailwind directives entry point
+│   ├── styles.css                  # Custom styles: CRT scanlines, neon glows, meteor shower animations & synth grid
+│   └── tailwind.css                # Compiled Tailwind CSS output
 ├── js/
-│   ├── main.js                 # 核心大廳邏輯：音效、分類篩選、使用者驗證、排行榜 API 與內嵌迷宮
-│   └── game.js                 # 內嵌 Retro Breakout 畫布遊戲與全螢幕切換控制
-├── games/                      # 獨立可玩遊戲目錄
-│   ├── raiden/                 # 雷電縱向射擊遊戲及貼圖資源
-│   ├── streets-of-neon/        # 2.5D 街頭橫向格鬥遊戲
-│   ├── kpop-demon-hunters/     # 16-Bit 韓流惡魔獵人橫向清版格鬥遊戲
-│   ├── lcm-hero/               # 2D 最小公倍數數學 JRPG
-│   ├── moon-festival/          # 玉兔星際保衛戰射擊遊戲
-│   ├── block-stacker/          # 霓虹方塊益智遊戲
-│   └── cyber-maze/             # 賽博迷宮獨立版
+│   ├── main.js                     # Core portal logic: audio, genre filters, authentication, leaderboard API & embedded Cyber Maze
+│   └── game.js                     # Embedded Retro Breakout canvas game & fullscreen controls
+├── games/                          # Standalone playable games
+│   ├── avengers-doomsday/          # 16-bit Marvel multiverse beat 'em up
+│   ├── raiden/                     # Vertical-scrolling shoot-'em-up & sprite assets
+│   ├── streets-of-neon/            # 2.5D retro arcade beat 'em up
+│   ├── kpop-demon-hunters/         # 16-bit K-Pop Demon Hunters beat 'em up
+│   ├── lcm-hero/                   # 2D educational math JRPG
+│   ├── moon-festival/              # Mid-Autumn Festival space shooter
+│   ├── block-stacker/              # Neon polyomino puzzle game
+│   └── cyber-maze/                 # Standalone Cyber Maze game
 └── docs/
-    └── REGISTER_TROUBLESHOOTING.md # 後端服務冷啟動、CORS 與註冊 API 疑難排解指南
+    ├── BEAT_EM_UP_STAGE_DESIGN.md  # Design & engineering blueprint for 2.5D beat 'em up stages
+    └── REGISTER_TROUBLESHOOTING.md # Backend cold start, CORS, and registration API troubleshooting guide
 ```
 
 ---
 
-## 🚀 快速開始
+## 🚀 Getting Started
 
-### 環境需求
+### Prerequisites
 
-請確保本機已安裝 [Node.js](https://nodejs.org/) 與 `npm`。
+Make sure [Node.js](https://nodejs.org/) and `npm` are installed locally.
 
-### 1. 安裝相依套件
+### 1. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. 編譯 Tailwind CSS
+### 2. Build Tailwind CSS
 
 ```bash
 npm run build:css
 ```
-*（編譯 `./css/input.css` 並輸出至 `./css/tailwind.css`）*
+*(Compiles `./css/input.css` into `./css/tailwind.css`)*
 
-### 3. 開發模式監聽 CSS 變更
+### 3. Watch CSS Changes During Development
 
 ```bash
 npm run watch:css
 ```
 
-### 4. 執行網站
+### 4. Run Locally
 
-直接在瀏覽器中開啟 `index.html`，或使用任意靜態伺服器啟動本機預覽：
+Open `index.html` directly in your browser, or start any static HTTP server for local preview:
 
 ```bash
 python3 -m http.server 8080
-# 接著在瀏覽器造訪 http://localhost:8080
+# Then visit http://localhost:8080 in your browser
 ```
 
 ---
 
-## 🛠️ 技術堆疊
+## 🛠️ Tech Stack
 
-- **前端核心：** HTML5、CSS3、JavaScript (ES6+)、HTML5 `<canvas>`
-- **樣式與圖示：** Tailwind CSS、FontAwesome 6.4.0、Google Fonts (`Press Start 2P`、`Rajdhani`)
-- **音訊合成：** Tone.js (`14.8.49`) & 原生 Web Audio API 合成器音效
-- **後端介面：** 串接 `retrogames-service` REST API（支援離線 `localStorage` 自動降級快取）
+- **Frontend Core:** HTML5, CSS3, JavaScript (ES6+), HTML5 `<canvas>`
+- **Styling & Icons:** Tailwind CSS, FontAwesome 6.4.0, Google Fonts (`Press Start 2P`, `Rajdhani`)
+- **Audio Synthesis:** Tone.js (`14.8.49`) & native Web Audio API synth sound effects
+- **Backend Integration:** Connects to the `retrogames-service` REST API (with automatic offline `localStorage` fallback caching)
 
 ---
 
-## 🔗 程式碼儲存庫
+## 🔗 Repository
 
 GitHub: [https://github.com/chunyilu/retrogames4.net](https://github.com/chunyilu/retrogames4.net)
 
 ---
 
-## 📄 開源授權條款 (License)
+## 📄 License
 
-本專案採用 **GNU General Public License v3.0 (GPLv3)** 授權條款開源。
+This project is open-sourced under the **GNU General Public License v3.0 (GPLv3)**.
