@@ -74,8 +74,8 @@ function init() {
   };
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
 
-  // Bind multi-touch on-screen arcade controls (mobile/tablet)
-  initTouchControls(engine, canvas);
+  // Bind adaptive multi-input controller (Touch + Physical Gamepad + Keyboard)
+  const inputController = initTouchControls(engine, canvas);
 
   // Wire CRT mode cycler: crt-arcade -> crt-scanlines -> crt-off
   const crtToggle = document.getElementById('crt-toggle');
@@ -136,6 +136,8 @@ function init() {
     lastTime = now;
     const clampedDt = Math.min(rawDt, 0.05);
     accumulator += clampedDt;
+
+    inputController.sync();
 
     let steps = 0;
     while (accumulator >= FIXED_DT && steps < 4) {

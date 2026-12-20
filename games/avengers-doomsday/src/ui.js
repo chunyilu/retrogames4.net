@@ -6,6 +6,14 @@ import { getAsset } from './assets.js';
 
 const FONT_STACK = '"Courier New", Consolas, monospace';
 
+function getInputMode(state) {
+  return (
+    state?.inputMode ||
+    (typeof document !== 'undefined' && document.documentElement?.dataset?.inputMode) ||
+    'keyboard'
+  );
+}
+
 const FALLBACK_MAP_POS = [
   { x: 76, y: 146 },
   { x: 186, y: 98 },
@@ -559,7 +567,27 @@ export function drawTitleScreen(ctx, state, time = 0) {
     drawSafePortrait(ctx, hid, px, stripY + bob, 28);
   });
 
-  // Pulsing "INSERT COIN / PRESS ENTER OR Z TO START" (always visible, pulsing brightness/alpha)
+  // Pulsing start prompt adapts dynamically to Touch / Gamepad / Keyboard
+  const inputMode = getInputMode(state);
+  const startPrompt =
+    inputMode === 'touch'
+      ? 'TAP SCREEN TO START'
+      : inputMode === 'gamepad'
+        ? 'PRESS START OR A TO PLAY'
+        : 'INSERT COIN  \u2022  PRESS ENTER OR Z TO START';
+  const ctrlLine1 =
+    inputMode === 'touch'
+      ? 'LEFT THUMB: FLOATING STICK   |   ATK / HOLD SIG   |   JUMP   |   MAGIC'
+      : inputMode === 'gamepad'
+        ? 'STICK / DPAD: MOVE   |   X: ATK   |   A: JUMP   |   B: MAGIC   |   Y: SWEEP'
+        : 'MOVE: ARROWS / WASD   |   ATK: Z / J   |   JUMP: X / K   |   MAGIC: C / L';
+  const ctrlLine2 =
+    inputMode === 'touch'
+      ? 'PUSH STICK TO RIM: DASH   |   SWEEP OR ATK+JUMP: 360   |   GEAR: HUD SIZE'
+      : inputMode === 'gamepad'
+        ? 'RB / LB: DASH   |   HOLD X: SIGNATURE   |   START: PAUSE'
+        : 'DASH: 2x L/R or SHIFT   |   REAR SWEEP: V / ATK+JUMP   |   PLUNGE: AIR DOWN+ATK';
+
   const pulse = 0.5 + 0.5 * Math.sin(time * 4.8);
   const textAlpha = 0.58 + pulse * 0.42;
   drawPanel(
@@ -577,7 +605,7 @@ export function drawTitleScreen(ctx, state, time = 0) {
   ctx.font = `bold 11px ${FONT_STACK}`;
   drawOutlinedText(
     ctx,
-    'INSERT COIN  \u2022  PRESS ENTER OR Z TO START',
+    startPrompt,
     GAME_W / 2,
     201,
     pulse > 0.45 ? '#fef08a' : '#34d399',
@@ -593,7 +621,7 @@ export function drawTitleScreen(ctx, state, time = 0) {
   ctx.font = `bold 8px ${FONT_STACK}`;
   drawOutlinedText(
     ctx,
-    'MOVE: ARROWS / WASD   |   ATK: Z / J   |   JUMP: X / K   |   MAGIC: C / L',
+    ctrlLine1,
     GAME_W / 2,
     234,
     '#cbd5e1',
@@ -604,7 +632,7 @@ export function drawTitleScreen(ctx, state, time = 0) {
   );
   drawOutlinedText(
     ctx,
-    'DASH: 2x L/R or SHIFT   |   REAR SWEEP: V / ATK+JUMP   |   PLUNGE: AIR DOWN+ATK',
+    ctrlLine2,
     GAME_W / 2,
     247,
     '#94a3b8',
@@ -859,10 +887,13 @@ export function drawSelectScreen(ctx, state, time = 0) {
   );
   drawOutlinedText(ctx, headerText, 53, 228, '#fde047', '#020617', 'left', 'top', 1.5);
 
+  const selectInputMode = getInputMode(state);
+  const holdPrefix =
+    selectInputMode === 'touch' ? 'HOLD ATK' : selectInputMode === 'gamepad' ? 'HOLD X' : 'HOLD Z';
   ctx.font = `bold 7.2px ${FONT_STACK}`;
   const sigLine = fitText(
     ctx,
-    `HOLD Z: ${chargeName}${activeHero.chargeMove?.desc ? ` \u2014 ${activeHero.chargeMove.desc}` : ''}`,
+    `${holdPrefix}: ${chargeName}${activeHero.chargeMove?.desc ? ` \u2014 ${activeHero.chargeMove.desc}` : ''}`,
     textMaxW
   );
   drawOutlinedText(ctx, sigLine, 53, 239, '#34d399', '#020617', 'left', 'top', 1.2);
@@ -1161,10 +1192,17 @@ export function drawMapScreen(ctx, state, time = 0) {
   const objText = STAGE_OBJECTIVES[stageIdx] || "DEFEAT DOCTOR DOOM'S FORCES";
   drawOutlinedText(ctx, `OBJECTIVE: ${objText}`, 64, 226, '#e2e8f0', '#020617', 'left', 'top', 1.2);
 
+  const mapMode = getInputMode(state);
+  const deployPrompt =
+    mapMode === 'touch'
+      ? 'TAP TO DEPLOY \u25B6'
+      : mapMode === 'gamepad'
+        ? 'PRESS A TO DEPLOY \u25B6'
+        : 'PRESS ENTER OR Z TO DEPLOY \u25B6';
   ctx.save();
   ctx.globalAlpha = 0.6 + 0.4 * Math.abs(Math.sin(time * 4));
   ctx.font = `bold 8px ${FONT_STACK}`;
-  drawOutlinedText(ctx, 'PRESS ENTER OR Z TO DEPLOY \u25B6', GAME_W - 22, 245, '#fef08a', '#020617', 'right', 'top', 1.5);
+  drawOutlinedText(ctx, deployPrompt, GAME_W - 22, 245, '#fef08a', '#020617', 'right', 'top', 1.5);
   ctx.restore();
 
   ctx.restore();
@@ -1624,15 +1662,35 @@ export function drawOverlayScreen(ctx, state, time = 0) {
     ctx.fillStyle = '#1e293b';
     ctx.fillRect(GAME_W / 2 - 96, 110, 192, 1);
 
+    const ovMode = getInputMode(state);
+    const pauseCtrl1 =
+      ovMode === 'touch'
+        ? 'STICK: MOVE/RIM-DASH  |  ATK (HOLD SIG)  |  JUMP'
+        : ovMode === 'gamepad'
+          ? 'X: ATK  A: JUMP  B: MAGIC  Y: SWEEP'
+          : 'Z: ATK  X: JUMP  C: MAGIC  V: SWEEP';
+    const pauseCtrl2 =
+      ovMode === 'touch'
+        ? 'MAGIC: ULTIMATE  |  SWEEP: 360  |  GEAR: HUD OPTIONS'
+        : ovMode === 'gamepad'
+          ? 'RB/LB: DASH  |  HOLD X: SIGNATURE  |  AIR DOWN+X: PLUNGE'
+          : '2x L/R OR SHIFT: DASH  |  AIR DOWN+Z: PLUNGE';
+    const resumePrompt =
+      ovMode === 'touch'
+        ? 'TAP RESUME TO CONTINUE'
+        : ovMode === 'gamepad'
+          ? 'PRESS START TO RESUME'
+          : 'PRESS P OR ESC TO RESUME';
+
     ctx.font = `bold 9px ${FONT_STACK}`;
     drawOutlinedText(ctx, `SCORE: ${padScore(state.score)}   STAGE: ${(state.stageIndex ?? 0) + 1}`, GAME_W / 2, 120, '#e2e8f0', '#020617', 'center', 'top', 1.5);
     ctx.font = `8px ${FONT_STACK}`;
-    drawOutlinedText(ctx, 'Z: ATK  X: JUMP  C: MAGIC  V: SWEEP', GAME_W / 2, 140, '#94a3b8', '#020617', 'center', 'top', 1);
-    drawOutlinedText(ctx, '2x L/R OR SHIFT: DASH  |  AIR DOWN+Z: PLUNGE', GAME_W / 2, 154, '#94a3b8', '#020617', 'center', 'top', 1);
+    drawOutlinedText(ctx, pauseCtrl1, GAME_W / 2, 140, '#94a3b8', '#020617', 'center', 'top', 1);
+    drawOutlinedText(ctx, pauseCtrl2, GAME_W / 2, 154, '#94a3b8', '#020617', 'center', 'top', 1);
 
     if (Math.sin(time * 5) > -0.45) {
       ctx.font = `bold 9px ${FONT_STACK}`;
-      drawOutlinedText(ctx, 'PRESS P OR ESC TO RESUME', GAME_W / 2, 176, '#34d399', '#020617', 'center', 'top', 1.8);
+      drawOutlinedText(ctx, resumePrompt, GAME_W / 2, 176, '#34d399', '#020617', 'center', 'top', 1.8);
     }
     ctx.restore();
     return;
@@ -1694,8 +1752,10 @@ export function drawOverlayScreen(ctx, state, time = 0) {
     const nextMsg = stageIdx < 3 ? 'ENTERING NEXUS CAMPFIRE BONUS...' : 'FINAL REALITY RESTORED!';
     drawOutlinedText(ctx, nextMsg, GAME_W / 2, 190, '#7dd3fc', '#020617', 'center', 'top', 1.5);
     if (Math.sin(time * 6) > -0.4) {
+      const m = getInputMode(state);
+      const txt = m === 'touch' ? 'TAP TO PROCEED' : m === 'gamepad' ? 'PRESS A TO PROCEED' : 'PRESS ENTER OR Z TO PROCEED';
       ctx.font = `bold 8px ${FONT_STACK}`;
-      drawOutlinedText(ctx, 'PRESS ENTER OR Z TO PROCEED', GAME_W / 2, 208, '#fde047', '#020617', 'center', 'top', 1.5);
+      drawOutlinedText(ctx, txt, GAME_W / 2, 208, '#fde047', '#020617', 'center', 'top', 1.5);
     }
 
     ctx.restore();
@@ -1747,9 +1807,11 @@ export function drawOverlayScreen(ctx, state, time = 0) {
 
     if (credits > 0) {
       if (Math.sin(time * 8) > -0.4) {
+        const m = getInputMode(state);
+        const txt = m === 'touch' ? 'TAP SCREEN TO CONTINUE' : m === 'gamepad' ? 'PRESS A OR START TO CONTINUE' : 'PRESS ENTER OR Z TO CONTINUE';
         drawPanel(ctx, 118, 190, GAME_W - 236, 26, 'rgba(6, 78, 59, 0.85)', '#fde047', null);
         ctx.font = `bold 9.5px ${FONT_STACK}`;
-        drawOutlinedText(ctx, 'PRESS ENTER OR Z TO CONTINUE', GAME_W / 2, 198, '#fef08a', '#020617', 'center', 'top', 1.8);
+        drawOutlinedText(ctx, txt, GAME_W / 2, 198, '#fef08a', '#020617', 'center', 'top', 1.8);
       }
     } else {
       ctx.font = `bold 9px ${FONT_STACK}`;
@@ -1800,8 +1862,10 @@ export function drawOverlayScreen(ctx, state, time = 0) {
     });
 
     if (Math.sin(time * 5.5) > -0.45) {
+      const m = getInputMode(state);
+      const txt = m === 'touch' ? 'TAP TO RETURN TO TITLE' : m === 'gamepad' ? 'PRESS A OR START FOR TITLE' : 'PRESS ENTER OR Z TO RETURN TO TITLE';
       ctx.font = `bold 10px ${FONT_STACK}`;
-      drawOutlinedText(ctx, 'PRESS ENTER OR Z TO RETURN TO TITLE', GAME_W / 2, 218, '#fde047', '#020617', 'center', 'top', 2);
+      drawOutlinedText(ctx, txt, GAME_W / 2, 218, '#fde047', '#020617', 'center', 'top', 2);
     }
 
     ctx.restore();
@@ -1896,9 +1960,11 @@ export function drawOverlayScreen(ctx, state, time = 0) {
     });
 
     if (Math.sin(time * 5.5) > -0.45) {
+      const m = getInputMode(state);
+      const txt = m === 'touch' ? 'TAP TO PLAY AGAIN' : m === 'gamepad' ? 'PRESS A OR START TO PLAY AGAIN' : 'PRESS ENTER OR Z TO PLAY AGAIN';
       drawPanel(ctx, GAME_W / 2 - 126, 234, 252, 22, 'rgba(6, 78, 59, 0.88)', '#fde047', null);
       ctx.font = `bold 9.5px ${FONT_STACK}`;
-      drawOutlinedText(ctx, 'PRESS ENTER OR Z TO PLAY AGAIN', GAME_W / 2, 240, '#fef08a', '#020617', 'center', 'top', 1.8);
+      drawOutlinedText(ctx, txt, GAME_W / 2, 240, '#fef08a', '#020617', 'center', 'top', 1.8);
     }
 
     ctx.restore();
